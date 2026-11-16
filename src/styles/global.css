@@ -4,6 +4,7 @@
  * cornice doppia delle carte stampate. Un'unica famiglia tipografica: Fira Sans.
  */
 :root {
+  color-scheme: only light;
   --paper: #f4f6f3;
   --snow: #ffffff;
   --ink: #1d2a30;
