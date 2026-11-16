@@ -1,5 +1,6 @@
 import type { DataProvider, ProviderId } from './types';
 import { epiProvider } from './epi/provider';
+import { eurostatProvider } from './eurostat/provider';
 import { rsfProvider } from './rsf/provider';
 import { worldBankProvider } from './worldbank/provider';
 
@@ -8,6 +9,7 @@ export const providers: Record<ProviderId, DataProvider> = {
   worldbank: worldBankProvider,
   rsf: rsfProvider,
   epi: epiProvider,
+  eurostat: eurostatProvider,
 };
 
 export const activeProviders = Object.values(providers);
@@ -66,7 +68,8 @@ export const sourceCatalog: SourceInfo[] = [
     organization: 'Ufficio statistico dell\'Unione europea',
     scope: 'Statistiche europee nazionali e regionali (NUTS), incluse Svizzera ed EFTA per molti temi.',
     url: 'https://ec.europa.eu/eurostat',
-    status: 'prevista',
+    status: 'attiva',
+    notes: 'Collegata una raccolta di indicatori regionali (NUTS 0–3) su popolazione, età e migrazioni, economia e lavoro, territorio. Confini: GISCO, © EuroGeographics.',
   },
   {
     id: 'bfs',

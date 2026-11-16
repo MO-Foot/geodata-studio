@@ -8,11 +8,12 @@ import { sourceLines } from '../lib/attribution';
 import { computeBreaks, METHOD_LABELS, PALETTES, paletteColors, type ClassMethod, type PaletteId } from '../lib/classify';
 import { exportCsv, exportPng, exportSvg, slug } from '../lib/export';
 import { fmtNumber } from '../lib/format';
-import { useAsync, useDetails, useSeries, useSeriesStats, useTerritories } from '../lib/hooks';
+import { computeStats, useAsync, useDetails, useSeries, useTerritories } from '../lib/hooks';
+import { framesFor, LEVEL_LABELS, loadLevel, type GeoLevel } from '../geo/levels';
 import { indParam, parseIndParam } from '../lib/indicatorRef';
 import { isAggregateCode, territoryName } from '../lib/territories';
 import { ChoroplethMap, type ChoroplethHandle } from '../map/ChoroplethMap';
-import { loadWorld, REGIONS } from '../map/worldGeo';
+import { REGIONS } from '../map/worldGeo';
 import { canEdit, projectStore, type MapConfig, type MapRegion, type Projection } from '../store/projects';
 import { useSettings } from '../store/settings';
 
@@ -64,11 +65,27 @@ export function MapLab() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params]);
 
-  const world = useAsync(loadWorld, []);
   const terr = useTerritories();
   const details = useDetails(cfg?.indicator.provider, cfg?.indicator.code);
   const series = useSeries(cfg?.indicator.provider, cfg?.indicator.code);
-  const stats = useSeriesStats(series.data, terr.data);
+
+  // Livello geografico: quelli offerti dall'indicatore (paesi per le fonti mondiali)
+  const levels: GeoLevel[] = details.data?.levels ?? ['paesi'];
+  const level: GeoLevel = cfg?.level && levels.includes(cfg.level) ? cfg.level : levels.includes('nuts2') ? 'nuts2' : levels[0];
+  const isWorld = level === 'paesi';
+  const geo = useAsync(() => loadLevel(level), [level]);
+  const featureKeys = useMemo(() => new Set(geo.data?.features.map((f) => f.properties.key) ?? []), [geo.data]);
+
+  // Osservazioni del livello scelto (per le regioni: solo i codici presenti nella geometria)
+  const levelObs = useMemo(() => {
+    if (!series.data) return undefined;
+    if (isWorld) return series.data.observations;
+    return series.data.observations.filter((o) => featureKeys.has(o.geo));
+  }, [series.data, isWorld, featureKeys]);
+  const stats = useMemo(
+    () => (levelObs && (!isWorld || terr.data) ? computeStats(levelObs, isWorld ? terr.data : undefined) : undefined),
+    [levelObs, isWorld, terr.data],
+  );
 
   // Completa il nome dell'indicatore (se arrivato solo come codice) e sceglie l'anno iniziale
   useEffect(() => {
@@ -86,33 +103,45 @@ export function MapLab() {
 
   const values = useMemo(() => {
     const m = new Map<string, number>();
-    if (!series.data || !terr.data || cfg?.year == null) return m;
-    for (const o of series.data.observations) {
+    if (!levelObs || cfg?.year == null || (isWorld && !terr.data)) return m;
+    for (const o of levelObs) {
       if (o.year !== cfg.year || o.value == null) continue;
-      if (!isAggregateCode(o.geo, terr.data)) m.set(o.geo, o.value);
+      if (!isWorld || !isAggregateCode(o.geo, terr.data!)) m.set(o.geo, o.value);
     }
     return m;
-  }, [series.data, terr.data, cfg?.year]);
+  }, [levelObs, isWorld, terr.data, cfg?.year]);
 
   const names = useMemo(() => {
+    if (!isWorld) {
+      const m = new Map<string, string>();
+      // per i Comuni il nome arriva dai dati; per NUTS e Cantoni dalla geometria
+      geo.data?.features.forEach((f) => m.set(f.properties.key, f.properties.name));
+      levelObs?.forEach((o) => (level === 'comuni' || !m.get(o.geo) || m.get(o.geo) === o.geo) && o.geoNameSource && m.set(o.geo, o.geoNameSource));
+      return m;
+    }
     const m = new Map(terr.data?.countries.map((t) => [t.code, t.nameIt]) ?? []);
     series.data?.observations.forEach((o) => !m.has(o.geo) && m.set(o.geo, territoryName(o.geo, terr.data, o.geoNameSource)));
     return m;
-  }, [terr.data, series.data]);
+  }, [isWorld, level, geo.data, levelObs, terr.data, series.data]);
+
+  // Inquadratura e proiezione adatte al livello
+  const frames = framesFor(level);
+  const frame = isWorld ? null : frames.find((f) => f.id === cfg?.region) ?? frames[0];
+  const bbox = isWorld ? (cfg?.region === 'mondo' && cfg.projection !== 'mercator' ? null : REGIONS[(cfg?.region ?? 'mondo') as keyof typeof REGIONS]?.bbox ?? null) : frame!.bbox;
+  const projection = isWorld ? cfg?.projection ?? 'equalEarth' : level.startsWith('nuts') && frame?.id === 'europa' ? 'laea' : 'swiss';
   const breaks = useMemo(() => (cfg ? computeBreaks([...values.values()], cfg.classes, cfg.method) : []), [values, cfg?.classes, cfg?.method]);
   const colors = useMemo(() => (cfg ? paletteColors(cfg.palette, Math.max(1, breaks.length - 1), cfg.reverse) : []), [cfg?.palette, cfg?.reverse, breaks.length]);
 
   const unit = details.data ? details.data.unit ?? details.data.unitFromName : undefined;
   const title = cfg?.title.trim() || details.data?.name || cfg?.indicator.name || '';
   const subtitle = cfg?.subtitle.trim() || [cfg?.year, unit].filter(Boolean).join(', ');
-  const lines = cfg ? sourceLines(cfg.indicator, series.data, settings.author, true, details.data?.dataset) : [];
+  const lines = cfg ? [...sourceLines(cfg.indicator, series.data, settings.author, false, details.data?.dataset), ...(geo.data ? [geo.data.attribution] : [])] : [];
 
   // Paesi presenti nei dati ma senza geometria corrispondente (piccoli stati, territori)
   const missingShapes = useMemo(() => {
-    if (!world.data) return [];
-    const have = new Set(world.data.map((f) => f.properties.iso3));
-    return [...values.keys()].filter((k) => !have.has(k));
-  }, [world.data, values]);
+    if (!geo.data || !isWorld) return [];
+    return [...values.keys()].filter((k) => !featureKeys.has(k));
+  }, [geo.data, isWorld, featureKeys, values]);
 
   const ranking = useMemo(() => {
     const arr = [...values.entries()].map(([k, v]) => ({ code: k, name: names.get(k) ?? k, value: v })).sort((a, b) => b.value - a.value);
@@ -162,12 +191,12 @@ export function MapLab() {
 
           {cfg && stats && stats.years.length === 1 && (
             <div className="field">
-              <label>Anno: <strong>{stats.years[0]}</strong> <span className="muted small">({stats.countriesPerYear.get(stats.years[0]) ?? 0} paesi con dati)</span></label>
+              <label>Anno: <strong>{stats.years[0]}</strong> <span className="muted small">({stats.countriesPerYear.get(stats.years[0]) ?? 0} territori con dati)</span></label>
             </div>
           )}
           {cfg && stats && stats.years.length > 1 && (
             <div className="field">
-              <label>Anno: <strong>{cfg.year}</strong> <span className="muted small">({stats.countriesPerYear.get(cfg.year ?? 0) ?? 0} paesi con dati)</span></label>
+              <label>Anno: <strong>{cfg.year}</strong> <span className="muted small">({stats.countriesPerYear.get(cfg.year ?? 0) ?? 0} territori con dati)</span></label>
               <input
                 type="range"
                 min={stats.years[0]}
@@ -210,19 +239,39 @@ export function MapLab() {
                 {paletteColors(cfg.palette, cfg.classes, cfg.reverse).map((c) => <span key={c} style={{ background: c }} />)}
                 <label className="check"><input type="checkbox" checked={cfg.reverse} onChange={(e) => set({ reverse: e.target.checked })} /> inverti</label>
               </div>
+              {levels.length > 1 && (
+                <div className="field">
+                  <label>Livello geografico</label>
+                  <select value={level} onChange={(e) => set({ level: e.target.value as GeoLevel, year: null })}>
+                    {levels.map((l) => <option key={l} value={l}>{LEVEL_LABELS[l]}</option>)}
+                  </select>
+                </div>
+              )}
               <div className="field">
                 <label>Inquadratura</label>
-                <select value={cfg.region} onChange={(e) => set({ region: e.target.value as MapRegion })}>
-                  {Object.entries(REGIONS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
-                </select>
+                {isWorld ? (
+                  <select value={cfg.region} onChange={(e) => set({ region: e.target.value as MapRegion })}>
+                    {Object.entries(REGIONS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
+                  </select>
+                ) : (
+                  <select value={frame!.id} onChange={(e) => set({ region: e.target.value as MapRegion })}>
+                    {frames.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
+                  </select>
+                )}
               </div>
-              <div className="field">
-                <label>Proiezione</label>
-                <select value={cfg.projection} onChange={(e) => set({ projection: e.target.value as Projection })}>
-                  {Object.entries(PROJECTIONS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                </select>
-                {cfg.projection === 'mercator' && <div className="hint">La proiezione di Mercatore ingrandisce molto le alte latitudini: sconsigliata per confrontare superfici.</div>}
-              </div>
+              {isWorld ? (
+                <div className="field">
+                  <label>Proiezione</label>
+                  <select value={cfg.projection} onChange={(e) => set({ projection: e.target.value as Projection })}>
+                    {Object.entries(PROJECTIONS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                  </select>
+                  {cfg.projection === 'mercator' && <div className="hint">La proiezione di Mercatore ingrandisce molto le alte latitudini: sconsigliata per confrontare superfici.</div>}
+                </div>
+              ) : (
+                <div className="hint" style={{ marginTop: -8, marginBottom: 14 }}>
+                  Proiezione: {projection === 'laea' ? 'azimutale equivalente di Lambert, centrata sull\'Europa (come le carte ufficiali europee)' : 'conforme, adatta alla scala della Svizzera'}.
+                </div>
+              )}
               <div className="field">
                 <label>Titolo</label>
                 <input className="input" value={cfg.title} placeholder={details.data?.name ?? 'Titolo automatico'} onChange={(e) => set({ title: e.target.value })} />
@@ -242,7 +291,7 @@ export function MapLab() {
                     disabled={!values.size}
                     onClick={() =>
                       exportCsv(
-                        [['codice', 'paese', 'anno', 'valore'], ...[...values.entries()].map(([k, v]) => [k, names.get(k) ?? k, cfg.year, v])],
+                        [['codice', 'territorio', 'anno', 'valore'], ...[...values.entries()].map(([k, v]) => [k, names.get(k) ?? k, cfg.year, v])],
                         `${fileBase}.csv`,
                       )
                     }
@@ -256,17 +305,18 @@ export function MapLab() {
 
         <section className="canvas">
           {!cfg && <Empty title="Scegli un indicatore per iniziare">Ad esempio «densità di popolazione» o «PIL pro capite». Puoi anche partire da una scheda in Esplora dati.</Empty>}
-          {cfg && (world.loading || terr.loading || series.loading) && <Loading label="Preparazione della carta…" />}
-          {cfg && (world.error || terr.error || series.error) && <ErrorBox message={(world.error || terr.error || series.error)!} />}
-          {cfg && world.data && terr.data && series.data && (
+          {cfg && (geo.loading || terr.loading || series.loading) && <Loading label="Preparazione della carta…" />}
+          {cfg && (geo.error || terr.error || series.error) && <ErrorBox message={(geo.error || terr.error || series.error)!} />}
+          {cfg && geo.data && terr.data && series.data && (
             <>
               {values.size === 0 ? (
-                <Empty title="Nessun valore per i paesi">Questo indicatore non contiene dati a livello di paese per l'anno selezionato.</Empty>
+                <Empty title="Nessun valore per questo livello">L'indicatore non contiene dati per il livello geografico e l'anno selezionati. Prova un altro livello o un altro anno.</Empty>
               ) : (
                 <div className="map-frame">
                   <ChoroplethMap
                     ref={mapRef}
-                    features={world.data}
+                    features={geo.data.features}
+                    lakes={geo.data.lakes}
                     values={values}
                     names={names}
                     breaks={breaks}
@@ -275,8 +325,8 @@ export function MapLab() {
                     subtitle={subtitle}
                     unitLabel={unit}
                     sourceLines={lines}
-                    projection={cfg.projection}
-                    region={cfg.region}
+                    projection={projection}
+                    bbox={bbox}
                   />
                   <div className="map-tools">
                     <span className="muted small">Trascina per spostare la carta. Per ingrandire: doppio clic, oppure Ctrl/⌘ e rotella.</span>
@@ -296,7 +346,10 @@ export function MapLab() {
                   </div>
                   <div className="panel">
                     <div className="panel-title">Controllo dei dati</div>
-                    <p className="small">{ranking.n} paesi con un valore nel {cfg.year}. Gli aggregati (Mondo, regioni, gruppi di reddito) sono esclusi dalla carta.</p>
+                    <p className="small">
+                      {ranking.n} territori con un valore nel {cfg.year} ({LEVEL_LABELS[level].toLowerCase()}).
+                      {isWorld ? ' Gli aggregati (Mondo, regioni, gruppi di reddito) sono esclusi dalla carta.' : ' I territori senza dati sono in grigio.'}
+                    </p>
                     {missingShapes.length > 0 && (
                       <p className="small muted">
                         {missingShapes.length} territori hanno dati ma sono troppo piccoli per la scala della carta:{' '}

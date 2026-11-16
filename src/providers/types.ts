@@ -4,7 +4,9 @@
  * e viene registrata in providers/registry.ts.
  */
 
-export type ProviderId = 'worldbank' | 'rsf' | 'epi';
+import type { GeoLevel } from '../geo/levels';
+
+export type ProviderId = 'worldbank' | 'rsf' | 'epi' | 'eurostat';
 
 /** Voce del catalogo: ciò che la fonte dichiara di avere. Nessun dato inventato. */
 export interface IndicatorMeta {
@@ -28,6 +30,8 @@ export interface IndicatorMeta {
   datasetId?: string;
   /** Pagina ufficiale dell'indicatore. */
   url: string;
+  /** Livelli geografici disponibili (assente = solo paesi del mondo). */
+  levels?: GeoLevel[];
 }
 
 /** Metadati estesi, letti dalle API di metadati della fonte. */

@@ -1,4 +1,5 @@
 import type { ClassMethod, PaletteId } from '../lib/classify';
+import type { GeoLevel } from '../geo/levels';
 import type { ProviderId } from '../providers/types';
 
 /**
@@ -13,7 +14,7 @@ export interface IndicatorRef {
 }
 
 export type Projection = 'equalEarth' | 'naturalEarth' | 'mercator';
-export type MapRegion = 'mondo' | 'europa' | 'africa' | 'asia' | 'americhe' | 'nordamerica' | 'sudamerica' | 'oceania';
+export type MapRegion = 'mondo' | 'europa' | 'africa' | 'asia' | 'americhe' | 'nordamerica' | 'sudamerica' | 'oceania' | 'svizzera' | 'ticino';
 
 export interface MapConfig {
   indicator: IndicatorRef;
@@ -24,6 +25,8 @@ export interface MapConfig {
   reverse: boolean;
   projection: Projection;
   region: MapRegion;
+  /** Livello geografico (assente nei progetti salvati prima del livello regionale = paesi). */
+  level?: GeoLevel;
   title: string;
   subtitle: string;
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { fmtDate, fmtDateTime } from '../lib/format';
 import type { SeriesStats } from '../lib/hooks';
+import { LEVEL_LABELS } from '../geo/levels';
 import { getProvider } from '../providers/registry';
 import type { IndicatorDetails, SeriesData } from '../providers/types';
 import { IconExternal, IconWarning } from './Icons';
@@ -62,10 +63,16 @@ export function MetaCard({
           {!details.unit && details.unitFromName && <span className="muted small"> (indicata nel nome ufficiale)</span>}
         </dd>
 
+        {details.levels && !details.levels.includes('paesi') && (
+          <>
+            <dt>Livelli geografici</dt>
+            <dd>{details.levels.map((l) => LEVEL_LABELS[l]).join('; ')}</dd>
+          </>
+        )}
         <dt>Copertura geografica</dt>
         <dd>
           {stats
-            ? `${stats.countriesWithData} paesi con almeno un valore` +
+            ? `${stats.countriesWithData} ${details.levels && !details.levels.includes('paesi') ? 'territori' : 'paesi'} con almeno un valore` +
               (aggregatesWithData ? `; ${aggregatesWithData} aggregati (Mondo, regioni, gruppi di reddito)` : '')
             : 'Mondiale (paesi e aggregati) — dettaglio in caricamento'}
         </dd>

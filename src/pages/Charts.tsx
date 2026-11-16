@@ -16,9 +16,10 @@ import { canEdit, projectStore, type ChartConfig, type IndicatorRef } from '../s
 import { useSettings } from '../store/settings';
 
 const DEFAULT_TERRITORIES = ['WLD', 'CHE', 'ITA', 'DEU', 'FRA'];
+const DEFAULT_EUROPE = ['CH', 'IT', 'DE', 'FR', 'EU27_2020'];
 
 function defaults(ind: IndicatorRef): ChartConfig {
-  return { indicator: ind, kind: 'linea', territories: DEFAULT_TERRITORIES, fromYear: null, toYear: null, year: null, topN: 15, rankingMode: 'primi', title: '' };
+  return { indicator: ind, kind: 'linea', territories: ind.provider === 'eurostat' ? DEFAULT_EUROPE : DEFAULT_TERRITORIES, fromYear: null, toYear: null, year: null, topN: 15, rankingMode: 'primi', title: '' };
 }
 
 export function Charts() {
@@ -81,7 +82,22 @@ export function Charts() {
   const title = cfg?.title.trim() || details.data?.name || cfg?.indicator.name || '';
   const lines = cfg ? sourceLines(cfg.indicator, series.data, settings.author, false, details.data?.dataset) : [];
   const sourceNames = useMemo(() => new Map(series.data?.observations.map((o) => [o.geo, o.geoNameSource]) ?? []), [series.data]);
-  const nameOf = (code: string) => territoryName(code, terr.data, sourceNames.get(code));
+  const nameOf = (code: string) => (regional ? sourceNames.get(code) ?? code : territoryName(code, terr.data, sourceNames.get(code)));
+  // Indicatori regionali: elenco dei territori costruito dai dati stessi (regioni NUTS, Cantoni, Comuni)
+  const regional = !!details.data?.levels && !details.data.levels.includes('paesi');
+  const pickerIndex = useMemo(() => {
+    if (!regional || !series.data) return undefined;
+    const seen = new Map<string, string>();
+    series.data.observations.forEach((o) => o.value != null && !seen.has(o.geo) && seen.set(o.geo, o.geoNameSource));
+    const list = [...seen.entries()].map(([code, name]) => ({ code, nameSource: name, nameIt: `${name} (${code})`, isAggregate: code.length <= 2 || code.startsWith('EU') || code.startsWith('EA') }));
+    const sorter = (a: { code: string }, b: { code: string }) => a.code.localeCompare(b.code);
+    return {
+      list,
+      byCode: new Map(list.map((t) => [t.code, t])),
+      countries: list.filter((t) => !t.isAggregate).sort(sorter),
+      aggregates: list.filter((t) => t.isAggregate).sort(sorter),
+    };
+  }, [regional, series.data]);
 
   const built = useMemo(() => {
     if (!cfg || !series.data || !terr.data || cfg.fromYear == null || cfg.toYear == null) return null;
@@ -107,7 +123,10 @@ export function Charts() {
       .map((o) => ({ code: o.geo, name: nameOf(o.geo), value: o.value as number, agg: isAggregateCode(o.geo, terr.data!) }));
     if (cfg.rankingMode === 'selezione') rows = rows.filter((r) => cfg.territories.includes(r.code)).sort((a, b) => b.value - a.value);
     else {
-      rows = rows.filter((r) => !r.agg).sort((a, b) => b.value - a.value);
+      rows = rows.filter((r) => !r.agg);
+      // regioni europee: la classifica confronta regioni dello stesso livello (NUTS 2 se disponibile)
+      if (regional && rows.some((r) => r.code.length === 4)) rows = rows.filter((r) => r.code.length === 4);
+      rows.sort((a, b) => b.value - a.value);
       rows = cfg.rankingMode === 'primi' ? rows.slice(0, cfg.topN) : rows.slice(-cfg.topN).reverse();
     }
     const mode = cfg.rankingMode === 'primi' ? `primi ${cfg.topN} paesi` : cfg.rankingMode === 'ultimi' ? `ultimi ${cfg.topN} paesi` : 'territori selezionati';
@@ -216,7 +235,7 @@ export function Charts() {
               {(cfg.kind === 'linea' || cfg.rankingMode === 'selezione') && terr.data && (
                 <div className="field">
                   <label>Territori</label>
-                  <TerritoryPicker territories={terr.data} selected={cfg.territories} onChange={(t) => set({ territories: t })} available={series.data ? available : undefined} />
+                  <TerritoryPicker territories={pickerIndex ?? terr.data} selected={cfg.territories} onChange={(t) => set({ territories: t })} available={series.data ? available : undefined} />
                 </div>
               )}
 

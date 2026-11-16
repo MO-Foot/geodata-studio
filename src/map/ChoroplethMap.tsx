@@ -1,11 +1,12 @@
-import { geoEqualEarth, geoMercator, geoNaturalEarth1, geoPath, geoGraticule10, type GeoProjection } from 'd3-geo';
+import { geoAzimuthalEqualArea, geoEqualEarth, geoMercator, geoNaturalEarth1, geoPath, geoGraticule10, type GeoProjection } from 'd3-geo';
+import type { Feature, Geometry } from 'geojson';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { classOf } from '../lib/classify';
 import { fmtCompact, fmtNumber } from '../lib/format';
-import type { MapRegion, Projection } from '../store/projects';
-import { REGIONS, type CountryFeature } from './worldGeo';
+import type { MapFeature } from '../geo/levels';
+import type { Projection } from '../store/projects';
 
 export const MAP_W = 1200;
 export const MAP_H = 780;
@@ -16,7 +17,9 @@ const NO_DATA = '#e4e6e9';
 const FONT = "'Fira Sans', 'Helvetica Neue', Arial, sans-serif";
 
 export interface ChoroplethProps {
-  features: CountryFeature[];
+  features: MapFeature[];
+  /** Laghi o altri elementi di sfondo da disegnare sopra le aree (carte svizzere). */
+  lakes?: Feature<Geometry>[];
   values: Map<string, number>;
   names: Map<string, string>;
   breaks: number[];
@@ -25,8 +28,10 @@ export interface ChoroplethProps {
   subtitle: string;
   unitLabel?: string;
   sourceLines: string[];
-  projection: Projection;
-  region: MapRegion;
+  /** Proiezione: quelle mondiali, oppure 'laea' (Europa, equivalente) e 'swiss' (Svizzera). */
+  projection: Projection | 'laea' | 'swiss';
+  /** Estensione da inquadrare [ovest, sud, est, nord]; null = intero globo. */
+  bbox: readonly [number, number, number, number] | null;
 }
 
 export interface ChoroplethHandle {
@@ -34,8 +39,9 @@ export interface ChoroplethHandle {
   resetZoom: () => void;
 }
 
-function makeProjection(kind: Projection): GeoProjection {
-  if (kind === 'mercator') return geoMercator();
+function makeProjection(kind: ChoroplethProps['projection']): GeoProjection {
+  if (kind === 'laea') return geoAzimuthalEqualArea().rotate([-10, -52]);
+  if (kind === 'swiss' || kind === 'mercator') return geoMercator();
   if (kind === 'naturalEarth') return geoNaturalEarth1();
   return geoEqualEarth();
 }
@@ -55,20 +61,24 @@ export const ChoroplethMap = forwardRef<ChoroplethHandle, ChoroplethProps>(funct
   const svgRef = useRef<SVGSVGElement>(null);
   const gRef = useRef<SVGGElement>(null);
   const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
-  const [hover, setHover] = useState<{ x: number; y: number; iso3: string | null; name: string } | null>(null);
+  const [hover, setHover] = useState<{ x: number; y: number; key: string; name: string } | null>(null);
 
   const { path, graticule, outline } = useMemo(() => {
     const proj = makeProjection(p.projection);
     const extent: [[number, number], [number, number]] = [[PAD, TOP], [MAP_W - PAD, BOTTOM]];
-    if (p.region === 'mondo' && p.projection !== 'mercator') proj.fitExtent(extent, { type: 'Sphere' });
-    else proj.fitExtent(extent, bboxPoints(REGIONS[p.region].bbox));
+    const globe = p.bbox == null && p.projection !== 'mercator';
+    if (globe) proj.fitExtent(extent, { type: 'Sphere' });
+    else proj.fitExtent(extent, bboxPoints(p.bbox ?? [-180, -58, 180, 84]));
     const path = geoPath(proj);
+    const worldMap = p.projection !== 'laea' && p.projection !== 'swiss';
     return {
       path,
-      graticule: path(geoGraticule10()) ?? '',
-      outline: p.projection !== 'mercator' && p.region === 'mondo' ? path({ type: 'Sphere' }) ?? '' : '',
+      graticule: worldMap ? path(geoGraticule10()) ?? '' : '',
+      outline: globe ? path({ type: 'Sphere' }) ?? '' : '',
     };
-  }, [p.projection, p.region]);
+  }, [p.projection, p.bbox?.join(',')]);
+
+  const lakePaths = useMemo(() => (p.lakes ?? []).map((f) => path(f) ?? '').filter(Boolean), [p.lakes, path]);
 
   const shapes = useMemo(
     () => p.features.map((f) => ({ f, d: path(f) ?? '' })).filter((s) => s.d),
@@ -97,7 +107,7 @@ export const ChoroplethMap = forwardRef<ChoroplethHandle, ChoroplethProps>(funct
 
   useEffect(() => {
     if (svgRef.current && zoomRef.current) select(svgRef.current).call(zoomRef.current.transform, zoomIdentity);
-  }, [p.projection, p.region]);
+  }, [p.projection, p.bbox?.join(',')]);
 
   useImperativeHandle(ref, () => ({
     get svg() {
@@ -108,9 +118,8 @@ export const ChoroplethMap = forwardRef<ChoroplethHandle, ChoroplethProps>(funct
     },
   }));
 
-  const colorFor = (iso3: string | null) => {
-    if (!iso3) return NO_DATA;
-    const v = p.values.get(iso3);
+  const colorFor = (key: string) => {
+    const v = p.values.get(key);
     if (v == null || p.breaks.length < 2) return NO_DATA;
     return p.colors[Math.min(classOf(v, p.breaks), p.colors.length - 1)];
   };
@@ -118,7 +127,7 @@ export const ChoroplethMap = forwardRef<ChoroplethHandle, ChoroplethProps>(funct
   const nClasses = Math.max(0, p.breaks.length - 1);
   const legendY = BOTTOM + 30;
   const boxW = Math.min(150, (MAP_W - 2 * PAD - 190) / Math.max(1, nClasses));
-  const hoverValue = hover?.iso3 ? p.values.get(hover.iso3) : undefined;
+  const hoverValue = hover ? p.values.get(hover.key) : undefined;
 
   return (
     <div className="map-wrap">
@@ -143,17 +152,20 @@ export const ChoroplethMap = forwardRef<ChoroplethHandle, ChoroplethProps>(funct
             <path d={graticule} fill="none" stroke="#dde3ea" strokeWidth={0.5} vectorEffect="non-scaling-stroke" />
             {shapes.map(({ f, d }, i) => (
               <path
-                key={(f.properties.iso3 ?? f.properties.name) + i}
+                key={f.properties.key + i}
                 d={d}
-                fill={colorFor(f.properties.iso3)}
+                fill={colorFor(f.properties.key)}
                 stroke="#ffffff"
                 strokeWidth={0.5}
                 vectorEffect="non-scaling-stroke"
                 onMouseMove={(e) => {
                   const box = svgRef.current!.getBoundingClientRect();
-                  setHover({ x: e.clientX - box.left, y: e.clientY - box.top, iso3: f.properties.iso3, name: f.properties.name });
+                  setHover({ x: e.clientX - box.left, y: e.clientY - box.top, key: f.properties.key, name: f.properties.name });
                 }}
               />
+            ))}
+            {lakePaths.map((d, i) => (
+              <path key={'lake' + i} d={d} fill="#cfe2ea" stroke="#9fbfcc" strokeWidth={0.4} vectorEffect="non-scaling-stroke" pointerEvents="none" />
             ))}
           </g>
         </g>
@@ -186,7 +198,7 @@ export const ChoroplethMap = forwardRef<ChoroplethHandle, ChoroplethProps>(funct
       </svg>
       {hover && (
         <div className="map-tooltip" style={{ left: hover.x + 14, top: hover.y + 10 }}>
-          <strong>{(hover.iso3 && p.names.get(hover.iso3)) || hover.name}</strong>
+          <strong>{p.names.get(hover.key) || hover.name}</strong>
           <span>{hoverValue != null ? fmtNumber(hoverValue) : 'Dati non disponibili'}</span>
         </div>
       )}
