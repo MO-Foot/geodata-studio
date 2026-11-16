@@ -12,7 +12,21 @@
 // Fonti consentite: prefisso → host ufficiale. Per aggiungere Eurostat, UST ecc. basta una riga.
 const UPSTREAMS = {
   wb: 'https://api.worldbank.org',
+  sdg: 'https://unstats.un.org',
 };
+
+// Feed RSS/Atom delle pubblicazioni consigliate: /feed?u=<indirizzo completo>, solo da questi siti.
+const FEED_HOSTS = [
+  'ec.europa.eu',
+  'www.swissinfo.ch',
+  'www.news.admin.ch',
+  'www.newsd.admin.ch',
+  'www.uvek.admin.ch',
+  'www4.ti.ch',
+  'www.ti.ch',
+  'unric.org',
+  'www.unric.org',
+];
 
 // Siti autorizzati a usare il proxy dal browser.
 const ALLOWED_ORIGINS = [
@@ -40,14 +54,27 @@ export default {
     const [, key, ...rest] = url.pathname.split('/');
     if (!key) return new Response('GeoData Studio proxy: attivo.', { headers: { ...cors, 'Content-Type': 'text/plain; charset=utf-8' } });
 
-    const upstream = UPSTREAMS[key];
-    if (!upstream) return new Response('Fonte non riconosciuta', { status: 404, headers: cors });
-
-    const target = `${upstream}/${rest.join('/')}${url.search}`;
+    let target;
+    if (key === 'feed') {
+      let feedUrl;
+      try {
+        feedUrl = new URL(url.searchParams.get('u') || '');
+      } catch {
+        return new Response('Indirizzo del feed non valido', { status: 400, headers: cors });
+      }
+      if (feedUrl.protocol !== 'https:' || !FEED_HOSTS.includes(feedUrl.hostname)) {
+        return new Response('Sito non autorizzato', { status: 403, headers: cors });
+      }
+      target = feedUrl.toString();
+    } else {
+      const upstream = UPSTREAMS[key];
+      if (!upstream) return new Response('Fonte non riconosciuta', { status: 404, headers: cors });
+      target = `${upstream}/${rest.join('/')}${url.search}`;
+    }
     let upstreamRes;
     try {
       upstreamRes = await fetch(target, {
-        headers: { Accept: 'application/json' },
+        headers: { Accept: key === 'feed' ? 'application/rss+xml, application/atom+xml, application/xml, text/xml' : 'application/json' },
         cf: { cacheTtl: CACHE_SECONDS, cacheEverything: true },
       });
     } catch {
