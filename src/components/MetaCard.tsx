@@ -6,6 +6,7 @@ import { getProvider } from '../providers/registry';
 import type { IndicatorDetails, SeriesData } from '../providers/types';
 import { IconExternal, IconWarning } from './Icons';
 import { linksForIndicator } from '../sources/expertLinks';
+import { explanationFor } from '../explore/explanations';
 
 const PERIODICITY_IT: Record<string, string> = {
   annual: 'Annuale',
@@ -46,6 +47,7 @@ export function MetaCard({
         <span className="code">{details.code}</span>
       </div>
       <h2 className="meta-title">{details.name}</h2>
+      <Brief details={details} />
       <p className="meta-desc">{details.longDefinition || details.description || 'Nessuna descrizione fornita dalla fonte.'}</p>
 
       <dl className="meta-grid">
@@ -160,6 +162,17 @@ function ExpertLinks({ details }: { details: IndicatorDetails }) {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+function Brief({ details }: { details: IndicatorDetails }) {
+  const ex = explanationFor(details.provider, details.code);
+  if (!ex) return null;
+  return (
+    <div className="meta-brief">
+      <p><strong>In breve:</strong> {ex.what}</p>
+      {ex.read && <p><strong>Come leggerlo:</strong> {ex.read}</p>}
     </div>
   );
 }

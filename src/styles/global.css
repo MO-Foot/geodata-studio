@@ -172,7 +172,7 @@ input[type='range'] { width: 100%; accent-color: var(--lake); }
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .result-foot { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); margin-top: 6px; }
-.detail { position: sticky; top: 18px; }
+.detail { position: sticky; top: 18px; max-height: calc(100vh - 36px); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
 .detail-inner { display: flex; flex-direction: column; gap: 16px; }
 .detail-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -389,3 +389,47 @@ input[type='range'] { width: 100%; accent-color: var(--lake); }
 .tile-grid-scala .tile { border-top-color: var(--forest); }
 .back-link { margin-bottom: 6px; }
 .tile-title { font-family: var(--font-narrow); font-size: 24px; margin: 4px 0 12px; padding-left: 10px; border-left: 5px solid var(--lake); }
+
+/* Suggerimenti nella scelta dell'indicatore */
+.picker-list { max-height: 460px; }
+.picker-list ul { list-style: none; margin: 0; padding: 0; }
+.picker-themes { padding: 6px; border-bottom: 1px solid var(--rule-soft); }
+.picker-themes select { width: 100%; }
+.picker-themes .muted { width: 100%; margin-bottom: 2px; }
+.chip.small { font-size: 12px; padding: 2px 8px; }
+.picker-group { font-size: 12px; font-weight: 600; color: var(--lake-deep); padding: 8px 9px 2px; }
+
+/* Pulsante «?» con la spiegazione dell'indicatore */
+.title-action { position: absolute; z-index: 5; }
+.chart-frame { position: relative; }
+.chart-frame > .info-btn { position: absolute; top: 14px; right: 14px; z-index: 5; }
+.info-btn { position: relative; display: inline-block; }
+.info-q { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--lake); background: var(--snow); color: var(--lake);
+  font: 600 14px/1 var(--font); cursor: pointer; padding: 0; }
+.info-q:hover, .info-q[aria-expanded='true'] { background: var(--lake); color: var(--snow); }
+.info-q:focus-visible { outline: 2px solid var(--lake); outline-offset: 2px; }
+.info-pop { position: absolute; top: 30px; left: 0; width: min(420px, 80vw); background: var(--snow); border: 1px solid var(--rule);
+  border-top: 3px solid var(--lake); border-radius: 3px; box-shadow: 0 10px 28px rgba(29, 42, 48, 0.18); padding: 12px 14px; font-size: 14px; line-height: 1.45; text-align: left; }
+.chart-frame > .info-btn .info-pop { left: auto; right: 0; }
+.info-pop p { margin: 2px 0 10px; }
+.info-h { font-weight: 600; font-size: 12px; color: var(--lake-deep); }
+.info-official { color: var(--muted); font-size: 13px; }
+.info-link { font-size: 13px; }
+.meta-brief { background: var(--lake-wash); border-left: 3px solid var(--lake); padding: 10px 12px; margin: 10px 0 14px; font-size: 14px; }
+.meta-brief p { margin: 2px 0; }
+@media print { .no-print { display: none !important; } }
+
+/* Profilo paese */
+.profile-controls { display: flex; flex-wrap: wrap; gap: 14px; margin: 6px 0 18px; }
+.profile-controls label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 14px; min-width: 240px; }
+.profile-summary { background: var(--snow); border: 1px solid var(--rule); border-top: 3px solid var(--lake); padding: 14px 18px; margin-bottom: 14px; max-width: 980px; }
+.profile-lead { font-size: 17px; margin: 0 0 6px; }
+.profile-table { width: 100%; max-width: 1180px; border-collapse: collapse; background: var(--snow); font-size: 14px; margin-bottom: 14px; }
+.profile-table th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 8px 10px; border-bottom: 2px solid var(--ink); }
+.profile-table td { padding: 9px 10px; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+.profile-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.profile-table .rank { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.profile-table .rank strong { font-size: 16px; }
+.profile-table .few { font-size: 11px; color: var(--ochre); }
+.profile-table .actions { white-space: nowrap; }
+.profile-table .actions .btn + .btn { margin-left: 4px; }

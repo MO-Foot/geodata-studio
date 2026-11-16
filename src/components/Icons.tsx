@@ -52,3 +52,6 @@ export const IconSave = (p: P) => (
 export const IconWarning = (p: P) => (
   <svg {...base({ width: 16, height: 16, ...p })}><path d="M12 3 2 21h20z" /><path d="M12 10v5M12 18h.01" /></svg>
 );
+export const IconRank = (p: P) => (
+  <svg {...base(p)}><path d="M4 21V12h4v9M10 21V5h4v16M16 21v-6h4v6" /><path d="M3 21h18" /></svg>
+);

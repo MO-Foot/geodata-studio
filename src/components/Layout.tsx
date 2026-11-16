@@ -2,7 +2,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../firebase/auth';
 import { useSettings } from '../store/settings';
 import {
-  IconArchive, IconChart, IconDashboard, IconMap, IconSearch, IconSettings, IconSources, IconTime, IconUsers,
+  IconArchive, IconChart, IconRank, IconDashboard, IconMap, IconSearch, IconSettings, IconSources, IconTime, IconUsers,
 } from './Icons';
 
 const NAV = [
@@ -11,6 +11,7 @@ const NAV = [
   { to: '/carte', label: 'Laboratorio cartografico', icon: IconMap },
   { to: '/evoluzione', label: 'Evoluzione temporale', icon: IconTime },
   { to: '/grafici', label: 'Grafici', icon: IconChart },
+  { to: '/profilo', label: 'Profilo paese', icon: IconRank },
   { to: '/archivio', label: 'Archivio', icon: IconArchive },
   { to: '/fonti', label: 'Fonti', icon: IconSources },
   { to: '/impostazioni', label: 'Impostazioni', icon: IconSettings },

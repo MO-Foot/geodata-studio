@@ -5,6 +5,7 @@ import { barOption, lineOption } from '../charts/options';
 import { Empty, ErrorBox, Loading } from '../components/Feedback';
 import { IconDownload, IconSave } from '../components/Icons';
 import { IndicatorPicker } from '../components/IndicatorPicker';
+import { InfoButton } from '../components/InfoButton';
 import { PageHeader } from '../components/Layout';
 import { TerritoryPicker } from '../components/TerritoryPicker';
 import { sourceLines } from '../lib/attribution';
@@ -46,7 +47,8 @@ export function Charts() {
       });
     } else if (ind && (cfg?.indicator.code !== ind.code || cfg?.indicator.provider !== ind.provider)) {
       setProjectId(undefined);
-      setCfg(defaults({ ...ind, name: ind.code }));
+      const d = defaults({ ...ind, name: ind.code });
+      setCfg(params.get('tipo') === 'barre' ? { ...d, kind: 'barre' } : d);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params]);
@@ -269,6 +271,7 @@ export function Charts() {
           {built && built.empty && <Empty title="Nessun dato da mostrare">Seleziona almeno un territorio con dati disponibili o cambia anno.</Empty>}
           {built && !built.empty && (
             <div className="chart-frame">
+              <InfoButton details={details.data} />
               <Chart ref={chartRef} option={built.option} height={chartHeight} />
             </div>
           )}

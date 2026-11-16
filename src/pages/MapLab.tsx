@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Empty, ErrorBox, Loading } from '../components/Feedback';
 import { IconDownload, IconSave } from '../components/Icons';
 import { IndicatorPicker } from '../components/IndicatorPicker';
+import { InfoButton } from '../components/InfoButton';
 import { PageHeader } from '../components/Layout';
 import { sourceLines } from '../lib/attribution';
 import { computeBreaks, METHOD_LABELS, PALETTES, paletteColors, type ClassMethod, type PaletteId } from '../lib/classify';
@@ -322,6 +323,7 @@ export function MapLab() {
                     breaks={breaks}
                     colors={colors}
                     title={title}
+                    titleAction={<InfoButton details={details.data} />}
                     subtitle={subtitle}
                     unitLabel={unit}
                     sourceLines={lines}

@@ -7,6 +7,7 @@ import { Admin } from './pages/Admin';
 import { Archive } from './pages/Archive';
 import { Charts } from './pages/Charts';
 import { Compare } from './pages/Compare';
+import { CountryProfile } from './pages/CountryProfile';
 import { Dashboard } from './pages/Dashboard';
 import { Explore } from './pages/Explore';
 import { Login } from './pages/Login';
@@ -31,6 +32,7 @@ function Gate() {
         <Route path="evoluzione" element={<TimeEvolution />} />
         <Route path="grafici" element={<Charts />} />
         <Route path="grafici/confronto" element={<Compare />} />
+        <Route path="profilo" element={<CountryProfile />} />
         <Route path="archivio" element={<Archive />} />
         <Route path="fonti" element={<Sources />} />
         <Route path="impostazioni" element={<Settings />} />

@@ -2,7 +2,7 @@ import { geoAzimuthalEqualArea, geoEqualEarth, geoMercator, geoNaturalEarth1, ge
 import type { Feature, Geometry } from 'geojson';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, type ZoomBehavior } from 'd3-zoom';
-import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { classOf } from '../lib/classify';
 import { fmtCompact, fmtNumber } from '../lib/format';
 import type { MapFeature } from '../geo/levels';
@@ -25,6 +25,8 @@ export interface ChoroplethProps {
   breaks: number[];
   colors: string[];
   title: string;
+  /** Elemento HTML accanto al titolo (es. il pulsante «?»): non entra nelle esportazioni né nella stampa. */
+  titleAction?: ReactNode;
   subtitle: string;
   unitLabel?: string;
   sourceLines: string[];
@@ -124,6 +126,20 @@ export const ChoroplethMap = forwardRef<ChoroplethHandle, ChoroplethProps>(funct
     return p.colors[Math.min(classOf(v, p.breaks), p.colors.length - 1)];
   };
 
+  const titleRef = useRef<SVGTextElement>(null);
+  const [titlePos, setTitlePos] = useState<{ left: number; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const place = () => {
+      const svg = svgRef.current, t = titleRef.current;
+      if (!svg || !t) return;
+      const k = svg.clientWidth / MAP_W;
+      setTitlePos({ left: (PAD + t.getBBox().width + 10) * k, top: 18 * k });
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [p.title]);
+
   const nClasses = Math.max(0, p.breaks.length - 1);
   const legendY = BOTTOM + 30;
   const boxW = Math.min(150, (MAP_W - 2 * PAD - 190) / Math.max(1, nClasses));
@@ -171,7 +187,7 @@ export const ChoroplethMap = forwardRef<ChoroplethHandle, ChoroplethProps>(funct
         </g>
 
         {/* Titolo */}
-        <text x={PAD} y={42} fontSize={27} fontWeight={600} fill="#1d2a30">{p.title}</text>
+        <text ref={titleRef} x={PAD} y={42} fontSize={27} fontWeight={600} fill="#1d2a30">{p.title}</text>
         <text x={PAD} y={72} fontSize={17} fill="#3f4e56">{p.subtitle}</text>
 
         {/* Legenda */}
@@ -196,6 +212,9 @@ export const ChoroplethMap = forwardRef<ChoroplethHandle, ChoroplethProps>(funct
           <text key={i} x={PAD} y={MAP_H - 50 + i * 18} fontSize={13} fill="#56656e">{line}</text>
         ))}
       </svg>
+      {p.titleAction && titlePos && (
+        <div className="title-action no-print" style={{ left: titlePos.left, top: titlePos.top }}>{p.titleAction}</div>
+      )}
       {hover && (
         <div className="map-tooltip" style={{ left: hover.x + 14, top: hover.y + 10 }}>
           <strong>{p.names.get(hover.key) || hover.name}</strong>
