@@ -34,20 +34,27 @@ export function Compare() {
   };
 
   // Le serie complete sono già in cache se usate altrove; il primo download può richiedere tempo.
-  const data = useAsync<SeriesData[]>(
+  const [attempt, setAttempt] = useState(0);
+  // Ogni indicatore è indipendente: se uno non arriva, gli altri vengono comunque mostrati.
+  const data = useAsync<(SeriesData | null)[]>(
     () =>
-      Promise.all(
+      Promise.allSettled(
         col.indicators.map((i) => {
           const p = getProvider(i.provider);
           return p.getDataFor ? p.getDataFor(i.code, territories) : p.getData(i.code);
         }),
-      ),
-    [col.id, territories.join(',')],
+      ).then((r) => {
+        if (r.every((x) => x.status === 'rejected')) throw (r[0] as PromiseRejectedResult).reason;
+        return r.map((x) => (x.status === 'fulfilled' ? x.value : null));
+      }),
+    [col.id, territories.join(','), attempt],
   );
+  const failed = data.data ? col.indicators.filter((_, i) => !data.data![i]) : [];
 
   const built = useMemo(() => {
     if (!data.data || !terr.data) return null;
-    const toYear = Math.max(...data.data.flatMap((s) => s.observations.filter((o) => o.value != null).map((o) => o.year)));
+    const ok = data.data.filter((s): s is SeriesData => !!s);
+    const toYear = Math.max(...ok.flatMap((s) => s.observations.filter((o) => o.value != null).map((o) => o.year)));
     const years: number[] = [];
     for (let y = from; y <= toYear; y++) years.push(y);
     const names = territories.map((t) => territoryName(t, terr.data));
@@ -71,6 +78,10 @@ export function Compare() {
       xAxis.push({ gridIndex: i, type: 'category', data: years.map(String), boundaryGap: false, axisLabel: { color: '#56656e', fontSize: 11 }, axisLine: { lineStyle: { color: '#9aa6ad' } } });
       yAxis.push({ gridIndex: i, type: 'value', scale: true, axisLabel: { formatter: (v: number) => fmtCompact(v), color: '#56656e', fontSize: 11 }, splitLine: { lineStyle: { color: '#e6eae7' } } });
       const s = data.data![i];
+      if (!s) {
+        titles.push({ text: 'Dati non disponibili al momento', left: c === 0 ? '12%' : '62%', top: y0 + cellH / 2, textStyle: { fontFamily: FONT, fontSize: 13, fontWeight: 400, color: '#9c3550' } });
+        return;
+      }
       territories.forEach((t, k) => {
         const m = new Map(s.observations.filter((o) => o.geo === t).map((o) => [o.year, o.value]));
         series.push({
@@ -81,11 +92,11 @@ export function Compare() {
       });
     });
 
-    const lastUpdated = data.data.map((s) => s.lastUpdated).filter(Boolean).sort().pop();
+    const lastUpdated = ok.map((s) => s.lastUpdated).filter(Boolean).sort().pop();
     const sourceLines = [
       `Fonte: World Bank Open Data, World Development Indicators.`,
       `Indicatori: ${col.indicators.map((i) => i.code).join(', ')}.`,
-      `Dati aggiornati dalla fonte il ${fmtDate(lastUpdated)}; consultati il ${fmtDate(data.data[0].retrievedAt)}; elaborazione: ${settings.author.trim() || 'GeoData Studio'}.`,
+      `Dati aggiornati dalla fonte il ${fmtDate(lastUpdated)}; consultati il ${fmtDate(ok[0].retrievedAt)}; elaborazione: ${settings.author.trim() || 'GeoData Studio'}.`,
     ];
 
     const option: EChartsCoreOption = {
@@ -105,7 +116,7 @@ export function Compare() {
     const table = col.indicators.map((ind, i) => ({
       ind,
       cells: territories.map((t) => {
-        const last = data.data![i].observations.filter((o) => o.geo === t && o.value != null).sort((a, b) => b.year - a.year)[0];
+        const last = data.data![i]?.observations.filter((o) => o.geo === t && o.value != null).sort((a, b) => b.year - a.year)[0];
         return last ? { value: last.value as number, year: last.year } : null;
       }),
     }));
@@ -166,7 +177,13 @@ export function Compare() {
         </aside>
         <section className="canvas">
           {(data.loading || terr.loading) && <Loading label="Download dei cinque indicatori dalla World Bank…" />}
-          {data.error && <ErrorBox message={data.error} />}
+          {data.error && <ErrorBox message={data.error} onRetry={() => setAttempt((a) => a + 1)} />}
+          {failed.length > 0 && (
+            <ErrorBox
+              message={`Non è stato possibile scaricare: ${failed.map((f) => f.label).join(', ')}. Il server della World Bank può essere temporaneamente sovraccarico.`}
+              onRetry={() => setAttempt((a) => a + 1)}
+            />
+          )}
           {built && (
             <>
               <div className="chart-frame">

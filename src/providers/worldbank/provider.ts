@@ -39,11 +39,20 @@ function normalizeUnit(u?: string): string | undefined {
 
 async function getJson(url: string): Promise<unknown> {
   let res: Response;
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 90_000);
   try {
-    res = await fetch(url);
+    res = await fetch(url, { signal: ctl.signal });
   } catch {
-    throw new Error('Impossibile contattare la World Bank. Verifica la connessione.');
+    clearTimeout(timer);
+    throw new Error(
+      ctl.signal.aborted
+        ? 'La World Bank non ha risposto entro 90 secondi. Il servizio è probabilmente sovraccarico: riprova più tardi.'
+        : 'Impossibile contattare la World Bank. Verifica la connessione.',
+    );
   }
+  clearTimeout(timer);
+  if (res.status >= 500) throw new Error(`Il server della World Bank ha un problema temporaneo (errore ${res.status}). Riprova tra qualche minuto.`);
   if (!res.ok) throw new Error(`World Bank: risposta HTTP ${res.status}`);
   return res.json();
 }
