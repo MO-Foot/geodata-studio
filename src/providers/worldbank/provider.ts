@@ -1,3 +1,4 @@
+import { PROXY_URL } from '../../config';
 import { cached, DAY } from '../../lib/cache';
 import type { DataProvider, IndicatorDetails, IndicatorMeta, SeriesData, Territory } from '../types';
 import {
@@ -17,7 +18,7 @@ import {
  * World Bank Indicators API v2 — pubblica, senza chiave, richiamabile dal browser.
  * Documentazione: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392
  */
-const BASE = 'https://api.worldbank.org/v2';
+const BASE = PROXY_URL ? `${PROXY_URL.replace(/\/$/, '')}/wb/v2` : 'https://api.worldbank.org/v2';
 /** Source 2 = World Development Indicators. */
 const WDI = 2;
 

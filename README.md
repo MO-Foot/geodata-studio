@@ -37,3 +37,11 @@ npm run build
 ```
 
 La pubblicazione su GitHub Pages avviene automaticamente a ogni push su `main` (`.github/workflows/deploy.yml`). Nelle impostazioni del repository: *Settings → Pages → Source: GitHub Actions*.
+
+## Proxy (Cloudflare Worker)
+
+Le API World Bank non accettano richieste dirette dal browser (CORS). La cartella `proxy/` contiene un Worker che inoltra solo richieste GET verso le fonti autorizzate.
+
+- Pubblicazione: dashboard Cloudflare → Workers & Pages → Create → Worker `geodata-proxy` → *Edit code* → incollare `proxy/worker.js` → *Deploy*.
+- L'indirizzo del Worker va indicato in `VITE_PROXY_URL` nel workflow `.github/workflows/deploy.yml`.
+- Test locale: `node proxy/test.mjs`.
