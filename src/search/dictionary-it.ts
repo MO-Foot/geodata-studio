@@ -31,6 +31,8 @@ export const DICTIONARY: DictEntry[] = [
   { it: ['uomin', 'maschi'], en: ['male', 'men'] },
   { it: ['dipendenz'], en: ['dependency'] },
   { it: ['migra', 'emigra', 'immigra'], en: ['migration', 'migrant', 'migrants'], related: ['refugee', 'remittances'] },
+  { it: ['stranier', 'ester'], en: ['foreign', 'international migrant', 'straniera', 'stranieri', 'estero'], related: ['migration'] },
+  { it: ['svizzer', 'elvetic', 'canton', 'comun'], en: ['switzerland', 'swiss', 'svizzera', 'cantoni', 'comuni'] },
   { it: ['rifugiat', 'profug', 'asilo'], en: ['refugee', 'refugees', 'asylum'] },
   { it: ['rimess'], en: ['remittances'] },
 

@@ -4,7 +4,7 @@ import * as chromatic from 'd3-scale-chromatic';
 export type ClassMethod = 'quantili' | 'intervalli' | 'naturali';
 
 export const METHOD_LABELS: Record<ClassMethod, string> = {
-  quantili: 'Quantili (stesso numero di paesi per classe)',
+  quantili: 'Quantili (stesso numero di territori per classe)',
   intervalli: 'Intervalli uguali',
   naturali: 'Interruzioni naturali (Jenks / ckmeans)',
 };

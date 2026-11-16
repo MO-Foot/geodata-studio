@@ -66,6 +66,18 @@ export const BFS_DEFS: BfsDef[] = [
     name: 'Popolazione nata all\'estero (Cantoni e Comuni)', unit: '% della popolazione residente permanente',
     description: 'Calcolato da GeoData Studio: residenti permanenti nati all\'estero diviso il totale dei residenti permanenti (STATPOP).',
     notes: 'Nati all\'estero e stranieri non coincidono: molti svizzeri sono nati all\'estero e molti stranieri sono nati in Svizzera.' },
+  ...([
+    ['BFS.Y019', 'Giovani da 0 a 19 anni', ['0', '5', '10', '15']],
+    ['BFS.Y65', 'Persone di 65 anni e più', ['65', '70', '75', '80', '85', '90', '95', '100']],
+    ['BFS.Y80', 'Persone di 80 anni e più', ['80', '85', '90', '95', '100']],
+  ] as const).map(([code, label, classes]) => ({
+    code, table: 'px-x-0102010000_103', geoDim: GEO_104, timeDim: 'Jahr',
+    fixed: { 'Bevölkerungstyp': ['1'], 'Geschlecht': ['-99999'], 'Zivilstand': ['-99999'] },
+    ratio: { dim: 'Altersklasse', num: [...classes], den: ['-99999'] },
+    theme: 'Età e migrazioni' as Theme, levels: ['cantoni', 'comuni'] as GeoLevel[],
+    name: `${label} (Cantoni e Comuni)`, unit: '% della popolazione residente permanente',
+    description: `Calcolato da GeoData Studio: residenti permanenti nelle classi d'età corrispondenti diviso il totale dei residenti permanenti (STATPOP).`,
+  })),
   { code: 'BFS.JOBS', table: 'px-x-0602010000_102', geoDim: 'Gemeinde', timeDim: 'Jahr',
     fixed: { 'Wirtschaftssektor': ['999'], 'Beobachtungseinheit': ['2'] },
     theme: 'Economia e lavoro', levels: ['comuni'],
@@ -216,18 +228,28 @@ export const bfsProvider: DataProvider = {
     if (!d) throw new Error(`Indicatore UST ${code} sconosciuto.`);
     return cached(`bfs:data:${code}`, 7 * DAY, async () => {
       const m = (await px(d.table)) as PxMeta;
-      const years = m.variables.find((v) => v.code === d.timeDim)?.values ?? [];
-      const query = m.variables.map((v) => {
-        if (v.code === d.timeDim) return { code: v.code, selection: { filter: 'item', values: d.lastYears ? years.slice(-d.lastYears) : years } };
-        if (v.code === d.geoDim) return { code: v.code, selection: { filter: 'all', values: ['*'] } };
-        if (d.ratio && v.code === d.ratio.dim) return { code: v.code, selection: { filter: 'item', values: [...new Set([...d.ratio.num, ...d.ratio.den])] } };
-        const f = d.fixed[v.code];
-        if (!f) throw new Error(`Configurazione UST incompleta: manca la dimensione «${v.code}».`);
-        return { code: v.code, selection: { filter: 'item', values: f } };
-      });
-      const j = (await px(d.table, { query, response: { format: 'json-stat2' } })) as JsonStat;
-      const labels = geoLabels(j, d.geoDim);
-      const cells = readCells(j, d.ratio?.dim, d.geoDim, d.timeDim);
+      const allYears = m.variables.find((v) => v.code === d.timeDim)?.values ?? [];
+      const years = d.lastYears ? allYears.slice(-d.lastYears) : allYears;
+      const selFor = (code: string, nValues: number): { filter: string; values: string[] } => {
+        if (code === d.geoDim) return { filter: 'all', values: ['*'] };
+        if (d.ratio && code === d.ratio.dim) return { filter: 'item', values: [...new Set([...d.ratio.num, ...d.ratio.den])] };
+        const f = d.fixed[code];
+        if (!f) throw new Error(`Configurazione UST incompleta: manca la dimensione «${code}» (${nValues} valori).`);
+        return { filter: 'item', values: f };
+      };
+      // l'API accetta al massimo 100 000 celle per richiesta: si scarica a blocchi di anni
+      let cellsPerYear = 1;
+      for (const v of m.variables) if (v.code !== d.timeDim) cellsPerYear *= v.code === d.geoDim ? v.values.length : selFor(v.code, v.values.length).values.length;
+      const perChunk = Math.max(1, Math.floor(90000 / cellsPerYear));
+      const cells: ReturnType<typeof readCells> = [];
+      let labels: Record<string, string> = {};
+      for (let i = 0; i < years.length; i += perChunk) {
+        const chunk = years.slice(i, i + perChunk);
+        const query = m.variables.map((v) => ({ code: v.code, selection: v.code === d.timeDim ? { filter: 'item', values: chunk } : selFor(v.code, v.values.length) }));
+        const j = (await px(d.table, { query, response: { format: 'json-stat2' } })) as JsonStat;
+        labels = { ...labels, ...geoLabels(j, d.geoDim) };
+        cells.push(...readCells(j, d.ratio?.dim, d.geoDim, d.timeDim));
+      }
       const clean = (s: string) => s.replace(/^[-\s>.]+/, '').replace(/^\d{1,4}\s+/, '').trim();
       const observations: Observation[] = [];
       if (d.ratio) {
