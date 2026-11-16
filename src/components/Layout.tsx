@@ -66,7 +66,6 @@ export function PageHeader({ title, intro, actions }: { title: string; intro?: s
     <header className="page-header">
       <div>
         <h1>{title}</h1>
-        <span className="scalebar" aria-hidden><i /><i /><i /><i /></span>
         {intro && <p className="intro">{intro}</p>}
       </div>
       {actions && <div className="page-actions">{actions}</div>}

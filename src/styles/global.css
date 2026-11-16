@@ -68,7 +68,6 @@ button, input, select { font: inherit; color: inherit; }
 .page.narrow { max-width: 860px; }
 .page-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 26px; }
 .page-header h1 { font-size: 30px; line-height: 1.15; letter-spacing: -0.015em; }
-.scalebar { display: none; }
 .page-header .intro { color: var(--ink-2); margin: 8px 0 0; max-width: 68ch; }
 .page-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
 
@@ -338,10 +337,6 @@ input[type='range'] { width: 100%; accent-color: var(--lake); }
   .theme-cartografico .page-header { display: flex; }
 }
 /* Scala grafica sotto il titolo */
-.theme-cartografico .scalebar { display: flex; margin: 12px 0 2px; height: 7px; width: 168px; border: 1px solid var(--ink); }
-.theme-cartografico .scalebar i { flex: 1; }
-.theme-cartografico .scalebar i:nth-child(odd) { background: var(--ink); }
-.theme-cartografico .scalebar i:nth-child(1) { flex: 0.5; }
 
 .theme-cartografico .panel, .theme-cartografico .controls, .theme-cartografico .meta-card,
 .theme-cartografico .result-list, .theme-cartografico .source-card {
