@@ -13,9 +13,9 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  palette: 'Blues',
-  classes: 5,
-  method: 'quantili',
+  palette: 'Reds',
+  classes: 7,
+  method: 'naturali',
   projection: 'equalEarth',
   pngScale: 2,
   author: '',
@@ -26,7 +26,14 @@ const KEY = 'geodata-studio:settings:v1';
 
 function load(): Settings {
   try {
-    return { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>) };
+    const stored = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings> & { mapDefaults?: number };
+    // 16.11.2026: nuove impostazioni predefinite delle carte (Jenks, 7 classi, Rossi) applicate una volta a tutti
+    if ((stored.mapDefaults ?? 1) < 2) {
+      delete stored.palette; delete stored.classes; delete stored.method; delete stored.projection;
+      stored.mapDefaults = 2;
+      localStorage.setItem(KEY, JSON.stringify(stored));
+    }
+    return { ...DEFAULT_SETTINGS, ...stored };
   } catch {
     return DEFAULT_SETTINGS;
   }
