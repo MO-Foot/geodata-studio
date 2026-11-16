@@ -13,6 +13,8 @@ import { isAggregateCode, territoryName } from '../lib/territories';
 import { getProvider } from '../providers/registry';
 import type { ProviderId } from '../providers/types';
 import { search } from '../search/searchEngine';
+import { AGENDA_TILES, ALL_TILES, PROVIDER_ORDER, SCALE_TILES, SDG_COLORS, THEME_TILES, tileContent, type Tile } from '../explore/themes';
+import type { IndicatorMeta } from '../providers/types';
 
 const EXAMPLES = ['Popolazione mondiale', 'PIL pro capite', 'Speranza di vita', 'Emissioni di CO2', 'Energia rinnovabile', 'Alfabetizzazione', 'Popolazione urbana', 'Superficie forestale'];
 const PAGE = 30;
@@ -25,7 +27,22 @@ export function Explore() {
   const [input, setInput] = useState(q);
   const [topic, setTopic] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE);
+  const [src, setSrc] = useState<ProviderId | null>(null);
   const cat = useCatalog();
+  const tile = ALL_TILES.find((t) => t.id === params.get('tema'));
+  const content = useMemo(() => (tile && cat.data ? tileContent(tile, cat.data.catalog, cat.data.index) : null), [tile, cat.data]);
+  const counts = useMemo(() => {
+    if (!cat.data) return new Map<string, number>();
+    return new Map(ALL_TILES.map((t) => [t.id, tileContent(t, cat.data!.catalog, cat.data!.index).total]));
+  }, [cat.data]);
+  const openTile = (id: string | null) => {
+    const next = new URLSearchParams();
+    if (id) next.set('tema', id);
+    setInput('');
+    setSrc(null);
+    setShown(PAGE);
+    setParams(next);
+  };
 
   const hits = useMemo(() => (cat.data && q ? search(cat.data.index, q) : []), [cat.data, q]);
   const topics = useMemo(() => {
@@ -43,6 +60,7 @@ export function Explore() {
     if (text.trim()) next.set('q', text.trim());
     else next.delete('q');
     next.delete('ind');
+    next.delete('tema');
     setParams(next);
   };
   const select = (value: string) => {
@@ -73,17 +91,53 @@ export function Explore() {
       {cat.loading && <Loading label="Caricamento del catalogo World Bank (la prima volta può richiedere qualche secondo)…" />}
       {cat.error && <ErrorBox message={cat.error} onRetry={() => location.reload()} />}
 
-      {cat.data && !q && (
+      {cat.data && !q && !tile && (
+        <TileGrid counts={counts} onOpen={openTile} />
+      )}
+
+      {cat.data && !q && !tile && (
         <div className="examples">
           <span className="muted">Esempi:</span>
           {EXAMPLES.map((e) => (
             <button key={e} className="chip" onClick={() => runSearch(e)}>{e}</button>
           ))}
           <div className="muted small catalog-count">
-            Cataloghi attivi: World Bank (WDI, Education Statistics, Worldwide Governance Indicators)
-            {cat.data.catalog.some((i) => i.provider === 'epi') && ', Environmental Performance Index 2026'}
-            {cat.data.catalog.some((i) => i.provider === 'rsf') && ', RSF (file importati)'} — {cat.data.catalog.length.toLocaleString('it-CH')} indicatori.
+            Cataloghi attivi: {[...new Set(cat.data.catalog.map((i) => i.provider))].map((p) => getProvider(p).shortName).join(', ')} — {cat.data.catalog.length.toLocaleString('it-CH')} indicatori.
           </div>
+        </div>
+      )}
+
+      {cat.data && !q && tile && content && (
+        <div className="explore-grid">
+          <section className="results">
+            <button className="link-btn back-link" onClick={() => openTile(null)}>← Tutti i temi</button>
+            <h2 className="tile-title" style={tile.goal ? { borderColor: SDG_COLORS[tile.goal - 1] } : undefined}>{tile.label}</h2>
+            {tile.id === 'ticino' && (
+              <p className="muted small">Apri un indicatore e, nel Laboratorio cartografico, scegli «Svizzera: Comuni» e l'inquadratura «Ticino».</p>
+            )}
+            {content.featured.length > 0 && (
+              <>
+                <div className="results-head"><strong>Indicatori di base</strong> <span className="muted small">selezione di partenza, verificata sul catalogo</span></div>
+                <ul className="result-list">{content.featured.map((m) => <ResultItem key={m.provider + m.code} meta={m} selected={selected} onSelect={select} />)}</ul>
+              </>
+            )}
+            <div className="results-head">
+              <strong>{content.others.length}</strong> {content.featured.length ? (content.others.length === 1 ? 'altro indicatore del tema' : 'altri indicatori del tema') : content.others.length === 1 ? 'indicatore' : 'indicatori'}
+            </div>
+            <ProviderChips list={content.others} value={src} onChange={(v) => { setSrc(v); setShown(PAGE); }} />
+            {(() => {
+              const list = src ? content.others.filter((m) => m.provider === src) : content.others;
+              return (
+                <>
+                  <ul className="result-list">{list.slice(0, shown).map((m) => <ResultItem key={m.provider + m.code} meta={m} selected={selected} onSelect={select} />)}</ul>
+                  {list.length > shown && <button className="btn" onClick={() => setShown((x) => x + PAGE)}>Mostra altri {Math.min(PAGE, list.length - shown)}</button>}
+                </>
+              );
+            })()}
+          </section>
+          <section className="detail">
+            {selectedRef ? <IndicatorDetail provider={selectedRef.provider} code={selectedRef.code} /> : <Empty title="Seleziona un indicatore">La scheda mostrerà fonte, unità, copertura, anni disponibili e avvertenze metodologiche.</Empty>}
+          </section>
         </div>
       )}
 
@@ -107,23 +161,7 @@ export function Explore() {
               <Empty title="Nessun indicatore trovato">Prova con un sinonimo, un termine più generico o il nome in inglese.</Empty>
             )}
             <ul className="result-list">
-              {filtered.slice(0, shown).map(({ meta }) => (
-                <li key={meta.provider + meta.code}>
-                  <button className={'result' + (selected === indParam(meta.provider, meta.code) ? ' selected' : '')} onClick={() => select(indParam(meta.provider, meta.code))}>
-                    <div className="result-top">
-                      <span className="badge">{getProvider(meta.provider).shortName}</span>
-                      <span className="code">{meta.code}</span>
-                      {meta.datasetId !== '2' && <span className="muted small">{meta.dataset}</span>}
-                    </div>
-                    <div className="result-name">{meta.name}</div>
-                    {meta.description && <div className="result-desc">{meta.description}</div>}
-                    <div className="result-foot">
-                      {unitLabel(meta) && <span>Unità: {unitLabel(meta)}</span>}
-                      {meta.topics.length > 0 && <span>{meta.topics.slice(0, 3).join(', ')}</span>}
-                    </div>
-                  </button>
-                </li>
-              ))}
+              {filtered.slice(0, shown).map(({ meta }) => <ResultItem key={meta.provider + meta.code} meta={meta} selected={selected} onSelect={select} />)}
             </ul>
             {filtered.length > shown && (
               <button className="btn" onClick={() => setShown((s) => s + PAGE)}>Mostra altri {Math.min(PAGE, filtered.length - shown)}</button>
@@ -201,6 +239,73 @@ function IndicatorDetail({ provider, code }: { provider: ProviderId; code: strin
         )}
         {preview && preview.lines.length === 0 && <p className="muted">Nessun valore per questi territori.</p>}
       </div>
+    </div>
+  );
+}
+
+function ResultItem({ meta, selected, onSelect }: { meta: IndicatorMeta; selected?: string; onSelect: (v: string) => void }) {
+  const v = indParam(meta.provider, meta.code);
+  return (
+    <li>
+      <button className={'result' + (selected === v ? ' selected' : '')} onClick={() => onSelect(v)}>
+        <div className="result-top">
+          <span className="badge">{getProvider(meta.provider).shortName}</span>
+          <span className="code">{meta.code}</span>
+          {meta.datasetId !== '2' && meta.provider === 'worldbank' && <span className="muted small">{meta.dataset}</span>}
+        </div>
+        <div className="result-name">{meta.name}</div>
+        {meta.description && <div className="result-desc">{meta.description}</div>}
+        <div className="result-foot">
+          {unitLabel(meta) && <span>Unità: {unitLabel(meta)}</span>}
+          {meta.topics.length > 0 && <span>{meta.topics.slice(0, 3).join(', ')}</span>}
+        </div>
+      </button>
+    </li>
+  );
+}
+
+function ProviderChips({ list, value, onChange }: { list: IndicatorMeta[]; value: ProviderId | null; onChange: (v: ProviderId | null) => void }) {
+  const counts = new Map<ProviderId, number>();
+  list.forEach((m) => counts.set(m.provider, (counts.get(m.provider) ?? 0) + 1));
+  const ids = PROVIDER_ORDER.filter((p) => counts.has(p));
+  if (ids.length < 2) return null;
+  return (
+    <div className="chips topic-chips">
+      <button className={'chip' + (value === null ? ' on' : '')} onClick={() => onChange(null)}>Tutte le fonti</button>
+      {ids.map((p) => (
+        <button key={p} className={'chip' + (value === p ? ' on' : '')} onClick={() => onChange(p)}>
+          {getProvider(p).shortName} <span className="muted">{counts.get(p)}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function TileGrid({ counts, onOpen }: { counts: Map<string, number>; onOpen: (id: string) => void }) {
+  const group = (title: string, intro: string, tiles: Tile[], kind: string) => (
+    <section className={`tile-group tile-group-${kind}`}>
+      <h2>{title}</h2>
+      <p className="muted small">{intro}</p>
+      <div className={`tile-grid tile-grid-${kind}`}>
+        {tiles.map((t) => {
+          const n = counts.get(t.id) ?? 0;
+          return (
+            <button key={t.id} className="tile" disabled={n === 0} onClick={() => onOpen(t.id)}
+              style={t.goal ? { borderTopColor: SDG_COLORS[t.goal - 1] } : undefined}>
+              <span className="tile-label">{t.label}</span>
+              {t.hint && <span className="tile-hint">{t.hint}</span>}
+              <span className="tile-count">{n === 0 ? 'nessun indicatore' : n === 1 ? '1 indicatore' : `${n.toLocaleString('it-CH')} indicatori`}</span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+  return (
+    <div className="tiles">
+      {group('Temi geografici', 'Per ogni tema: una selezione di indicatori di base e tutti gli altri disponibili, per fonte.', THEME_TILES, 'temi')}
+      {group('Agenda 2030', 'I 17 obiettivi di sviluppo sostenibile, con le serie della banca dati ONU.', AGENDA_TILES, 'agenda')}
+      {group('Scala territoriale', 'Cosa è disponibile per ogni livello geografico.', SCALE_TILES, 'scala')}
     </div>
   );
 }

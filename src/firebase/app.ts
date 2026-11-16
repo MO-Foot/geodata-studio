@@ -3,7 +3,7 @@ import { getAuth, type Auth } from 'firebase/auth';
 import { initializeFirestore, type Firestore } from 'firebase/firestore';
 import { FIREBASE_CONFIG } from './config';
 
-export const firebaseEnabled = FIREBASE_CONFIG != null;
+export const firebaseEnabled = FIREBASE_CONFIG != null && import.meta.env.VITE_NO_FIREBASE !== '1';
 
 let app: FirebaseApp | null = null;
 let auth: Auth | null = null;
