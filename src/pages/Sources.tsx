@@ -2,6 +2,7 @@ import { IconExternal } from '../components/Icons';
 import { RsfImporter } from '../components/RsfImporter';
 import { PageHeader } from '../components/Layout';
 import { sourceCatalog, type SourceInfo } from '../providers/registry';
+import { EXPERT_LINKS, THEME_LABELS } from '../sources/expertLinks';
 
 const STATUS_LABEL: Record<SourceInfo['status'], string> = {
   attiva: 'Collegata',
@@ -17,6 +18,29 @@ export function Sources() {
         title="Fonti"
         intro="Banche dati istituzionali previste per GeoData Studio. Solo le fonti «collegate» alimentano oggi la ricerca: nessun dato viene mostrato senza provenire da una di esse."
       />
+      <section className="source-group">
+        <h2>Pubblicazioni consigliate dal gruppo di materia</h2>
+        <p className="muted small expert-intro">
+          Siti istituzionali con pubblicazioni regolari, segnalati dagli esperti di geografia. Servono per approfondire e
+          contestualizzare: non forniscono dati alle carte e ai grafici.
+        </p>
+        <div className="source-grid">
+          {EXPERT_LINKS.map((l) => (
+            <article key={l.id} className="source-card expert-card">
+              <div className="source-head">
+                <strong>{l.title}</strong>
+                <span className="status status-esperti">{l.scope}</span>
+              </div>
+              <div className="muted small">{l.organization}</div>
+              <p>{l.description}</p>
+              <div className="theme-tags">{l.themes.map((t) => <span key={t} className="tag">{THEME_LABELS[t]}</span>)}</div>
+              <div className="source-links">
+                <a href={l.url} target="_blank" rel="noreferrer" className="ext-link">Apri il sito <IconExternal /></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
       {groups.map((g) => (
         <section key={g} className="source-group">
           <h2>{STATUS_LABEL[g]}</h2>

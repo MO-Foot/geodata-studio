@@ -5,6 +5,7 @@ import { LEVEL_LABELS } from '../geo/levels';
 import { getProvider } from '../providers/registry';
 import type { IndicatorDetails, SeriesData } from '../providers/types';
 import { IconExternal, IconWarning } from './Icons';
+import { linksForIndicator } from '../sources/expertLinks';
 
 const PERIODICITY_IT: Record<string, string> = {
   annual: 'Annuale',
@@ -139,7 +140,26 @@ export function MetaCard({
           {showMethod && <p>{details.methodology}</p>}
         </div>
       )}
+      <ExpertLinks details={details} />
       <p className="muted small note-lang">Nomi e note metodologiche sono riportati nella lingua originale della fonte.</p>
+    </div>
+  );
+}
+
+function ExpertLinks({ details }: { details: IndicatorDetails }) {
+  const links = linksForIndicator(details);
+  if (!links.length) return null;
+  return (
+    <div className="expert-links">
+      <strong>Per approfondire (siti consigliati dal gruppo di materia)</strong>
+      <ul>
+        {links.map((l) => (
+          <li key={l.id}>
+            <a href={l.url} target="_blank" rel="noreferrer" className="ext-link">{l.title} <IconExternal /></a>
+            <span className="muted small"> — {l.organization}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
