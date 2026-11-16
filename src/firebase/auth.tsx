@@ -3,7 +3,7 @@ import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { localProjects, projectStore } from '../store/projects';
 import { fb, fbError, firebaseEnabled } from './app';
-import { ADMIN_EMAIL } from './config';
+import { ADMIN_UID } from './config';
 import { FirestoreProjectStore } from './projects';
 
 export interface Member {
@@ -23,8 +23,8 @@ export type AuthState =
 
 const Ctx = createContext<AuthState>({ status: 'local' });
 
-export function isAdminEmail(email: string | null | undefined) {
-  return !!email && !!ADMIN_EMAIL && email.trim().toLowerCase() === ADMIN_EMAIL.trim().toLowerCase();
+export function isAdminUid(uid: string | null | undefined) {
+  return !!uid && !!ADMIN_UID && uid === ADMIN_UID;
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -41,7 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       try {
         const email = user.email ?? '';
-        const admin = isAdminEmail(email);
+        const admin = isAdminUid(user.uid);
         const ref = doc(db, 'users', user.uid);
         let snap = await getDoc(ref).catch(() => null);
         if (admin && !snap?.exists()) {

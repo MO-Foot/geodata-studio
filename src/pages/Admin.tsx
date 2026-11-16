@@ -5,7 +5,7 @@ import { collection, doc, getDocs, serverTimestamp, setDoc, updateDoc } from 'fi
 import { Empty } from '../components/Feedback';
 import { PageHeader } from '../components/Layout';
 import { fb, fbError } from '../firebase/app';
-import { isAdminEmail, useAuth } from '../firebase/auth';
+import { useAuth } from '../firebase/auth';
 import { FIREBASE_CONFIG } from '../firebase/config';
 import { fmtDateTime } from '../lib/format';
 
@@ -56,7 +56,7 @@ export function Admin() {
     e.preventDefault();
     setMsg(null);
     const mail = email.trim().toLowerCase();
-    if (isAdminEmail(mail)) return setMsg({ ok: false, text: 'Questo è l\'indirizzo dell\'amministratore.' });
+    if (users.some((u) => u.email === mail)) return setMsg({ ok: false, text: 'Esiste già un utente con questo indirizzo.' });
     setBusy(true);
     // Un'istanza separata di Firebase crea l'utente senza far uscire l'amministratore
     const secondary = initializeApp(FIREBASE_CONFIG!, `crea-utente-${Date.now()}`);

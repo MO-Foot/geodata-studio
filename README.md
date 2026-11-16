@@ -51,3 +51,10 @@ Le API World Bank non accettano richieste dirette dal browser (CORS). La cartell
 - `public/data/epi-2026.json`: Environmental Performance Index 2026, generato con `scripts/build_epi.py` dai file ufficiali di https://epi.yale.edu/downloads.
   Wendling, Z. A., Emerson, J. W., Esty, D. C., de Sherbinin, A., Block, S., et al. (2026). *2026 Environmental Performance Index*. New Haven, CT: Yale Center for Environmental Law & Policy. Licenza CC BY-NC-SA 4.0.
 - L'Indice RSF della libertà di stampa **non** è incluso nel repository: le condizioni d'uso di RSF non ne consentono la ridistribuzione. Va importato dall'utente nella pagina Fonti.
+
+## Accesso e archivio condiviso (Firebase)
+
+- Progetto Firebase `geodata-studio` (piano Spark), Firestore in `europe-west6` (Zurigo), accesso Email/password.
+- Configurazione web in `src/firebase/config.ts` (valori pubblici per natura); l'amministratore è identificato dal suo UID.
+- Regole di sicurezza in `firestore.rules`: da incollare in Firestore → Regole a ogni modifica.
+- Gli utenti li crea l'amministratore nella scheda «Amministrazione» dell'app.

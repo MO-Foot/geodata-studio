@@ -2,14 +2,14 @@ rules_version = '2';
 
 // GeoData Studio — regole di sicurezza di Cloud Firestore.
 // Da incollare nella console Firebase → Firestore Database → Regole → Pubblica.
-// Sostituire ADMIN_EMAIL con l'indirizzo dell'amministratore (in minuscolo).
+// ADMIN_UID è il codice utente (UID) dell'amministratore, visibile in Authentication → Utenti.
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function signedIn() { return request.auth != null; }
 
     function isAdmin() {
-      return signedIn() && request.auth.token.email.lower() == 'ADMIN_EMAIL';
+      return signedIn() && request.auth.uid == 'Y7xJLDwUIUQchxv2LsRd3SwaM1z1';
     }
 
     function userDoc() {

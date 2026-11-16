@@ -6,7 +6,17 @@ import type { FirebaseOptions } from 'firebase/app';
  * La protezione dei dati è garantita dalle regole di sicurezza (firestore.rules).
  * Se FIREBASE_CONFIG è null l'app funziona in modalità locale, senza accesso.
  */
-export const FIREBASE_CONFIG: FirebaseOptions | null = null;
+export const FIREBASE_CONFIG: FirebaseOptions | null = {
+  apiKey: 'AIzaSyAofguNkOeKrkcKYqSjTFujDRgcTaPchJU',
+  authDomain: 'geodata-studio.firebaseapp.com',
+  projectId: 'geodata-studio',
+  storageBucket: 'geodata-studio.firebasestorage.app',
+  messagingSenderId: '344934950170',
+  appId: '1:344934950170:web:c0215d68c0040b9dc3b8a3',
+};
 
-/** Unico indirizzo con diritti di amministrazione (deve coincidere con firestore.rules). */
-export const ADMIN_EMAIL: string = '';
+/**
+ * Codice utente (UID) dell'unico amministratore: deve coincidere con firestore.rules.
+ * Si usa l'UID e non l'email per non pubblicare indirizzi personali nel repository.
+ */
+export const ADMIN_UID: string = 'Y7xJLDwUIUQchxv2LsRd3SwaM1z1';
