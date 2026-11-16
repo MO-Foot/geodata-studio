@@ -305,7 +305,7 @@ export function MapLab() {
 
         <section className="canvas">
           {!cfg && <Empty title="Scegli un indicatore per iniziare">Ad esempio «densità di popolazione» o «PIL pro capite». Puoi anche partire da una scheda in Esplora dati.</Empty>}
-          {cfg && (geo.loading || terr.loading || series.loading) && <Loading label="Preparazione della carta…" />}
+          {cfg && (geo.loading || terr.loading || series.loading) && <Loading label={cfg.indicator.provider === 'bfs' && series.loading ? 'Scaricamento dei dati UST: la prima volta può richiedere fino a un minuto, poi restano in memoria per 7 giorni…' : 'Preparazione della carta…'} />}
           {cfg && (geo.error || terr.error || series.error) && <ErrorBox message={(geo.error || terr.error || series.error)!} />}
           {cfg && geo.data && terr.data && series.data && (
             <>
