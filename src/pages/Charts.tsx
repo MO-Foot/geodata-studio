@@ -92,7 +92,7 @@ export function Charts() {
         return { code: g, name: nameOf(g), values: years.map((y) => m.get(y) ?? null) };
       });
       return {
-        option: lineOption({ title, subtitle: [`${cfg.fromYear}–${cfg.toYear}`, unit].filter(Boolean).join(' · '), sourceLines: lines, years, series: ser, unit }),
+        option: lineOption({ title, subtitle: [`${cfg.fromYear}–${cfg.toYear}`, unit].filter(Boolean).join(', '), sourceLines: lines, years, series: ser, unit }),
         csv: [['anno', ...ser.map((s) => s.name)], ...years.map((y, i) => [y, ...ser.map((s) => s.values[i])])],
         empty: ser.length === 0,
       };
@@ -109,7 +109,7 @@ export function Charts() {
     }
     const mode = cfg.rankingMode === 'primi' ? `primi ${cfg.topN} paesi` : cfg.rankingMode === 'ultimi' ? `ultimi ${cfg.topN} paesi` : 'territori selezionati';
     return {
-      option: barOption({ title, subtitle: [year, mode, unit].filter(Boolean).join(' · '), sourceLines: lines, items: rows.map((r) => ({ name: r.name, value: r.value, highlight: r.code === 'CHE' })), unit }),
+      option: barOption({ title, subtitle: [year, mode, unit].filter(Boolean).join(', '), sourceLines: lines, items: rows.map((r) => ({ name: r.name, value: r.value, highlight: r.code === 'CHE' })), unit }),
       csv: [['codice', 'territorio', 'anno', 'valore'], ...rows.map((r) => [r.code, r.name, year, r.value])],
       empty: rows.length === 0,
       count: rows.length,
@@ -186,7 +186,7 @@ export function Charts() {
                       <label>Anno</label>
                       <select value={cfg.year ?? ''} onChange={(e) => set({ year: Number(e.target.value) })}>
                         {[...stats.years].reverse().map((y) => (
-                          <option key={y} value={y}>{y} · {stats.countriesPerYear.get(y)} paesi</option>
+                          <option key={y} value={y}>{y} ({stats.countriesPerYear.get(y)} paesi)</option>
                         ))}
                       </select>
                     </div>

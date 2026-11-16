@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
+import { useSettings } from '../store/settings';
 import {
   IconArchive, IconChart, IconDashboard, IconMap, IconSearch, IconSettings, IconSources, IconTime,
 } from './Icons';
@@ -15,8 +16,9 @@ const NAV = [
 ];
 
 export function Layout() {
+  const { settings } = useSettings();
   return (
-    <div className="app">
+    <div className={`app theme-${settings.theme}`}>
       <aside className="sidebar">
         <div className="brand">
           <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden>
@@ -37,7 +39,7 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
-        <div className="sidebar-foot">v0.1 · fase 1</div>
+        <div className="sidebar-foot">Versione 0.1</div>
       </aside>
       <main className="main">
         <Outlet />
@@ -51,6 +53,7 @@ export function PageHeader({ title, intro, actions }: { title: string; intro?: s
     <header className="page-header">
       <div>
         <h1>{title}</h1>
+        <span className="scalebar" aria-hidden><i /><i /><i /><i /></span>
         {intro && <p className="intro">{intro}</p>}
       </div>
       {actions && <div className="page-actions">{actions}</div>}

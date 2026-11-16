@@ -119,7 +119,7 @@ export function Explore() {
                     {meta.description && <div className="result-desc">{meta.description}</div>}
                     <div className="result-foot">
                       {unitLabel(meta) && <span>Unità: {unitLabel(meta)}</span>}
-                      {meta.topics.length > 0 && <span>{meta.topics.slice(0, 3).join(' · ')}</span>}
+                      {meta.topics.length > 0 && <span>{meta.topics.slice(0, 3).join(', ')}</span>}
                     </div>
                   </button>
                 </li>

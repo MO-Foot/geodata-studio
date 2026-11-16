@@ -8,6 +8,6 @@ echarts.use([LineChart, BarChart, GridComponent, TooltipComponent, LegendCompone
 export { echarts };
 
 /** Palette categoriale sobria, leggibile anche in proiezione in aula. */
-export const SERIES_COLORS = ['#1f5f99', '#c2562a', '#2f8a5b', '#7a4fa3', '#b38a00', '#2a8a9e', '#a3344d', '#5a6b7b', '#6b8e23', '#d17a00', '#3f4fa0', '#8c564b'];
+export const SERIES_COLORS = ['#1f5f7a', '#b4552d', '#4e7a5a', '#6b4f8f', '#a67c00', '#2f8f9d', '#9c3550', '#56656e', '#7a8f2c', '#c77800', '#3b4f9a', '#7d5a46'];
 
-export const FONT = "'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif";
+export const FONT = "'Fira Sans', 'Helvetica Neue', Arial, sans-serif";

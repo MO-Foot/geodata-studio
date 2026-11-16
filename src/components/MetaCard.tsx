@@ -66,7 +66,7 @@ export function MetaCard({
         <dd>
           {stats
             ? `${stats.countriesWithData} paesi con almeno un valore` +
-              (aggregatesWithData ? ` · ${aggregatesWithData} aggregati (Mondo, regioni, gruppi di reddito)` : '')
+              (aggregatesWithData ? `; ${aggregatesWithData} aggregati (Mondo, regioni, gruppi di reddito)` : '')
             : 'Mondiale (paesi e aggregati) — dettaglio in caricamento'}
         </dd>
 
@@ -96,7 +96,7 @@ export function MetaCard({
         <dd>{series ? fmtDateTime(series.retrievedAt) : '…'}</dd>
 
         <dt>Argomenti</dt>
-        <dd>{details.topics.length ? details.topics.join(' · ') : <span className="muted">—</span>}</dd>
+        <dd>{details.topics.length ? details.topics.join(', ') : <span className="muted">—</span>}</dd>
 
         {details.license && (
           <>

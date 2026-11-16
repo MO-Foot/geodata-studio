@@ -83,7 +83,7 @@ export function barOption(
     series: [
       {
         type: 'bar',
-        data: items.map((i) => ({ value: i.value, itemStyle: { color: i.highlight ? '#c2562a' : '#1f5f99' } })),
+        data: items.map((i) => ({ value: i.value, itemStyle: { color: i.highlight ? '#b4552d' : '#1f5f7a' } })),
         barMaxWidth: 26,
         label: { show: true, position: 'right', formatter: (p: { value: number }) => fmtCompact(p.value), color: '#22303d', fontSize: 11 },
       },

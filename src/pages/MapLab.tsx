@@ -101,7 +101,7 @@ export function MapLab() {
 
   const unit = details.data ? details.data.unit ?? details.data.unitFromName : undefined;
   const title = cfg?.title.trim() || details.data?.name || cfg?.indicator.name || '';
-  const subtitle = cfg?.subtitle.trim() || [cfg?.year, unit].filter(Boolean).join(' · ');
+  const subtitle = cfg?.subtitle.trim() || [cfg?.year, unit].filter(Boolean).join(', ');
   const lines = cfg ? sourceLines(cfg.indicator, series.data, settings.author, true, details.data?.dataset) : [];
 
   // Paesi presenti nei dati ma senza geometria corrispondente (piccoli stati, territori)
@@ -156,7 +156,12 @@ export function MapLab() {
             />
           </div>
 
-          {cfg && stats && stats.years.length > 0 && (
+          {cfg && stats && stats.years.length === 1 && (
+            <div className="field">
+              <label>Anno: <strong>{stats.years[0]}</strong> <span className="muted small">({stats.countriesPerYear.get(stats.years[0]) ?? 0} paesi con dati)</span></label>
+            </div>
+          )}
+          {cfg && stats && stats.years.length > 1 && (
             <div className="field">
               <label>Anno: <strong>{cfg.year}</strong> <span className="muted small">({stats.countriesPerYear.get(cfg.year ?? 0) ?? 0} paesi con dati)</span></label>
               <input
@@ -220,7 +225,7 @@ export function MapLab() {
               </div>
               <div className="field">
                 <label>Sottotitolo</label>
-                <input className="input" value={cfg.subtitle} placeholder={subtitle || 'Anno · unità'} onChange={(e) => set({ subtitle: e.target.value })} />
+                <input className="input" value={cfg.subtitle} placeholder={subtitle || 'Anno, unità'} onChange={(e) => set({ subtitle: e.target.value })} />
               </div>
 
               <div className="export-box">
@@ -270,7 +275,7 @@ export function MapLab() {
                     region={cfg.region}
                   />
                   <div className="map-tools">
-                    <span className="muted small">Trascina per spostare · Ctrl/⌘ + rotella o doppio clic per ingrandire</span>
+                    <span className="muted small">Trascina per spostare la carta. Per ingrandire: doppio clic, oppure Ctrl/⌘ e rotella.</span>
                     <button className="btn btn-small" onClick={() => mapRef.current?.resetZoom()}>Reimposta vista</button>
                   </div>
                 </div>

@@ -19,6 +19,14 @@ export function Settings() {
       <PageHeader title="Impostazioni" intro="Preferenze predefinite per carte, grafici ed esportazioni." />
 
       <section className="panel settings">
+        <div className="panel-title">Aspetto</div>
+        <div className="segmented">
+          <button className={settings.theme === 'sobrio' ? 'on' : ''} onClick={() => update({ theme: 'sobrio' })}>Sobrio</button>
+          <button className={settings.theme === 'cartografico' ? 'on' : ''} onClick={() => update({ theme: 'cartografico' })}>Cartografico</button>
+        </div>
+      </section>
+
+      <section className="panel settings">
         <div className="panel-title">Carte</div>
         <div className="field">
           <label>Classificazione predefinita</label>

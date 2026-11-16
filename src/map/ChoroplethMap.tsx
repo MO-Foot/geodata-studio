@@ -13,7 +13,7 @@ const TOP = 96;
 const BOTTOM = 640;
 const PAD = 24;
 const NO_DATA = '#e4e6e9';
-const FONT = "'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif";
+const FONT = "'Fira Sans', 'Helvetica Neue', Arial, sans-serif";
 
 export interface ChoroplethProps {
   features: CountryFeature[];
@@ -116,8 +116,8 @@ export const ChoroplethMap = forwardRef<ChoroplethHandle, ChoroplethProps>(funct
   };
 
   const nClasses = Math.max(0, p.breaks.length - 1);
-  const legendY = BOTTOM + 34;
-  const boxW = Math.min(120, (MAP_W - 2 * PAD - 140) / Math.max(1, nClasses));
+  const legendY = BOTTOM + 30;
+  const boxW = Math.min(150, (MAP_W - 2 * PAD - 190) / Math.max(1, nClasses));
   const hoverValue = hover?.iso3 ? p.values.get(hover.iso3) : undefined;
 
   return (
@@ -159,29 +159,29 @@ export const ChoroplethMap = forwardRef<ChoroplethHandle, ChoroplethProps>(funct
         </g>
 
         {/* Titolo */}
-        <text x={PAD} y={42} fontSize={26} fontWeight={600} fill="#14212e">{p.title}</text>
-        <text x={PAD} y={70} fontSize={15} fill="#4a5866">{p.subtitle}</text>
+        <text x={PAD} y={42} fontSize={27} fontWeight={600} fill="#1d2a30">{p.title}</text>
+        <text x={PAD} y={72} fontSize={17} fill="#3f4e56">{p.subtitle}</text>
 
         {/* Legenda */}
         {p.unitLabel && (
-          <text x={PAD} y={legendY - 10} fontSize={12} fill="#4a5866">{p.unitLabel}</text>
+          <text x={PAD} y={legendY - 10} fontSize={14} fill="#3f4e56">{p.unitLabel}</text>
         )}
         {Array.from({ length: nClasses }, (_, i) => (
           <g key={i} transform={`translate(${PAD + i * boxW}, ${legendY})`}>
             <rect width={boxW - 2} height={14} fill={p.colors[i]} />
-            <text y={30} fontSize={11.5} fill="#22303d">
+            <text y={32} fontSize={14} fill="#1d2a30">
               {fmtCompact(p.breaks[i])}–{fmtCompact(p.breaks[i + 1])}
             </text>
           </g>
         ))}
-        <g transform={`translate(${PAD + nClasses * boxW + 18}, ${legendY})`}>
+        <g transform={`translate(${PAD + nClasses * boxW + 24}, ${legendY})`}>
           <rect width={28} height={14} fill={NO_DATA} />
-          <text y={30} fontSize={11.5} fill="#22303d">Dati non disponibili</text>
+          <text y={32} fontSize={14} fill="#1d2a30">Dati non disponibili</text>
         </g>
 
         {/* Fonti */}
         {p.sourceLines.map((line, i) => (
-          <text key={i} x={PAD} y={MAP_H - 46 + i * 16} fontSize={11} fill="#5b6876">{line}</text>
+          <text key={i} x={PAD} y={MAP_H - 50 + i * 18} fontSize={13} fill="#56656e">{line}</text>
         ))}
       </svg>
       {hover && (

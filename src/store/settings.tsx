@@ -9,6 +9,7 @@ export interface Settings {
   projection: Projection;
   pngScale: 1 | 2 | 3 | 4;
   author: string;
+  theme: 'sobrio' | 'cartografico';
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -18,6 +19,7 @@ export const DEFAULT_SETTINGS: Settings = {
   projection: 'equalEarth',
   pngScale: 2,
   author: '',
+  theme: 'cartografico',
 };
 
 const KEY = 'geodata-studio:settings:v1';

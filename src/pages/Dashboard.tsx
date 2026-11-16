@@ -36,7 +36,7 @@ export function Dashboard() {
 
   return (
     <div className="page">
-      <PageHeader title="Dashboard" intro="Cerca un dato, costruisci una carta o un grafico, ritrova i progetti salvati." />
+      <PageHeader title="Dashboard" intro="Cerca un indicatore, costruisci una carta o un grafico, riprendi un progetto salvato." />
 
       <form className="search-input large" onSubmit={(e) => { e.preventDefault(); if (q.trim()) nav(`/esplora?q=${encodeURIComponent(q.trim())}`); }}>
         <IconSearch />
@@ -48,10 +48,10 @@ export function Dashboard() {
         <section className="panel">
           <div className="panel-title">Progetti recenti</div>
           {projects.length === 0 ? (
-            <p className="muted">Nessun progetto salvato. Le carte e i grafici che salvi compariranno qui.</p>
+            <p className="muted">Ancora nessun progetto. Le carte e i grafici che salvi nel laboratorio compaiono qui.</p>
           ) : (
             <ul className="project-list">
-              {projects.slice(0, 6).map((p) => (
+              {projects.slice(0, 8).map((p) => (
                 <li key={p.id}>
                   <Link to={projectHref(p)}>
                     {p.type === 'carta' ? <IconMap /> : <IconChart />}
@@ -62,34 +62,32 @@ export function Dashboard() {
               ))}
             </ul>
           )}
-          {projects.length > 6 && <Link to="/archivio" className="small">Tutti i progetti →</Link>}
+          {projects.length > 8 && <Link to="/archivio" className="small">Apri l'archivio completo</Link>}
         </section>
 
-        <section className="panel">
-          <div className="panel-title">Accesso rapido</div>
-          {cat.loading && <p className="muted">Caricamento del catalogo…</p>}
-          {cat.error && <p className="error-text">{cat.error}</p>}
-          <ul className="quick-list">
-            {quick.map((i) => (
-              <li key={i.code}>
-                <span className="grow">{i.name}</span>
-                <Link className="btn btn-small" to={`/esplora?q=${encodeURIComponent(i.code)}&ind=${encodeURIComponent(i.code)}`}>Scheda</Link>
-                <Link className="btn btn-small" to={`/carte?ind=${encodeURIComponent(i.code)}`}>Carta</Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <div className="dash-side">
+          <section className="panel">
+            <div className="panel-title">Indicatori di partenza</div>
+            {cat.loading && <p className="muted">Caricamento del catalogo…</p>}
+            {cat.error && <p className="error-text">{cat.error}</p>}
+            <ul className="quick-list">
+              {quick.map((i) => (
+                <li key={i.code}>
+                  <span className="grow">{i.name}</span>
+                  <Link className="btn btn-small" to={`/esplora?q=${encodeURIComponent(i.code)}&ind=${encodeURIComponent(i.code)}`}>Scheda</Link>
+                  <Link className="btn btn-small" to={`/carte?ind=${encodeURIComponent(i.code)}`}>Carta</Link>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-        <section className="panel">
-          <div className="panel-title">Fonti</div>
-          <p className="small">
-            <strong>Collegate:</strong> {active.map((s) => s.name).join(', ')}.
-          </p>
-          <p className="small muted">
-            <strong>Prossime:</strong> {planned.map((s) => s.name.split(' (')[0].split(' —')[0]).join(', ')}.
-          </p>
-          <Link to="/fonti" className="small">Dettagli sulle fonti →</Link>
-        </section>
+          <section className="panel">
+            <div className="panel-title">Fonti</div>
+            <p className="small">Collegate: {active.map((s) => s.name).join(', ')}.</p>
+            <p className="small muted">In preparazione: {planned.map((s) => s.name.split(' (')[0].split(' —')[0]).join(', ')}.</p>
+            <Link to="/fonti" className="small">Vedi tutte le fonti</Link>
+          </section>
+        </div>
       </div>
     </div>
   );
