@@ -1,0 +1,84 @@
+/**
+ * Contratto comune per tutte le fonti statistiche.
+ * Ogni nuova banca dati (Eurostat, UST/BFS, UNSD, SDG…) implementa DataProvider
+ * e viene registrata in providers/registry.ts.
+ */
+
+export type ProviderId = 'worldbank';
+
+/** Voce del catalogo: ciò che la fonte dichiara di avere. Nessun dato inventato. */
+export interface IndicatorMeta {
+  /** Codice ufficiale dell'indicatore presso la fonte (es. SP.POP.TOTL). */
+  code: string;
+  provider: ProviderId;
+  /** Nome ufficiale, nella lingua della fonte. */
+  name: string;
+  /** Descrizione ufficiale (sourceNote per la World Bank). */
+  description: string;
+  /** Unità dichiarata dalla fonte, se presente. */
+  unit?: string;
+  /** Unità ricavata dal nome ufficiale (testo tra parentesi), se la fonte non la dichiara. */
+  unitFromName?: string;
+  topics: string[];
+  /** Organizzazione che produce il dato originale. */
+  organization?: string;
+  /** Banca dati / dataset di appartenenza. */
+  dataset: string;
+  /** Pagina ufficiale dell'indicatore. */
+  url: string;
+}
+
+/** Metadati estesi, letti dalle API di metadati della fonte. */
+export interface IndicatorDetails extends IndicatorMeta {
+  periodicity?: string;
+  limitations?: string;
+  longDefinition?: string;
+  methodology?: string;
+  license?: string;
+  licenseUrl?: string;
+  aggregationMethod?: string;
+  /** Tutti i campi di metadati ricevuti, così come forniti dalla fonte. */
+  rawMetadata: Record<string, string>;
+}
+
+export interface Observation {
+  /** Codice ISO 3166-1 alpha-3 (o codice aggregato della fonte, es. WLD). */
+  geo: string;
+  /** Nome del territorio fornito dalla fonte. */
+  geoNameSource: string;
+  year: number;
+  value: number | null;
+}
+
+export interface SeriesData {
+  provider: ProviderId;
+  code: string;
+  observations: Observation[];
+  /** Data di aggiornamento dichiarata dalla fonte. */
+  lastUpdated?: string;
+  /** Momento in cui GeoData Studio ha scaricato i dati (ISO). */
+  retrievedAt: string;
+}
+
+export interface Territory {
+  /** ISO alpha-3 o codice aggregato. */
+  code: string;
+  iso2?: string;
+  nameSource: string;
+  isAggregate: boolean;
+  region?: string;
+  incomeLevel?: string;
+}
+
+export interface DataProvider {
+  id: ProviderId;
+  name: string;
+  shortName: string;
+  datasetName: string;
+  homepage: string;
+  /** Catalogo completo degli indicatori disponibili (con cache). */
+  getCatalog(): Promise<IndicatorMeta[]>;
+  getDetails(code: string): Promise<IndicatorDetails>;
+  getData(code: string): Promise<SeriesData>;
+  getTerritories(): Promise<Territory[]>;
+}

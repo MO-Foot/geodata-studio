@@ -1,0 +1,59 @@
+import { NavLink, Outlet } from 'react-router-dom';
+import {
+  IconArchive, IconChart, IconDashboard, IconMap, IconSearch, IconSettings, IconSources, IconTime,
+} from './Icons';
+
+const NAV = [
+  { to: '/', label: 'Dashboard', icon: IconDashboard, end: true },
+  { to: '/esplora', label: 'Esplora dati', icon: IconSearch },
+  { to: '/carte', label: 'Laboratorio cartografico', icon: IconMap },
+  { to: '/evoluzione', label: 'Evoluzione temporale', icon: IconTime },
+  { to: '/grafici', label: 'Grafici', icon: IconChart },
+  { to: '/archivio', label: 'Archivio', icon: IconArchive },
+  { to: '/fonti', label: 'Fonti', icon: IconSources },
+  { to: '/impostazioni', label: 'Impostazioni', icon: IconSettings },
+];
+
+export function Layout() {
+  return (
+    <div className="app">
+      <aside className="sidebar">
+        <div className="brand">
+          <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden>
+            <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" strokeWidth="1.6" />
+            <ellipse cx="16" cy="16" rx="6" ry="13" fill="none" stroke="currentColor" strokeWidth="1.2" />
+            <path d="M3 16h26M5 9.5h22M5 22.5h22" stroke="currentColor" strokeWidth="1.2" />
+          </svg>
+          <div>
+            <div className="brand-name">GeoData Studio</div>
+            <div className="brand-sub">Laboratorio di dati geografici</div>
+          </div>
+        </div>
+        <nav>
+          {NAV.map(({ to, label, icon: Icon, end }) => (
+            <NavLink key={to} to={to} end={end} className={({ isActive }) => 'nav-item' + (isActive ? ' active' : '')}>
+              <Icon />
+              <span>{label}</span>
+            </NavLink>
+          ))}
+        </nav>
+        <div className="sidebar-foot">v0.1 · fase 1</div>
+      </aside>
+      <main className="main">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
+
+export function PageHeader({ title, intro, actions }: { title: string; intro?: string; actions?: React.ReactNode }) {
+  return (
+    <header className="page-header">
+      <div>
+        <h1>{title}</h1>
+        {intro && <p className="intro">{intro}</p>}
+      </div>
+      {actions && <div className="page-actions">{actions}</div>}
+    </header>
+  );
+}

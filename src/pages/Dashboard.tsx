@@ -1,0 +1,96 @@
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { IconChart, IconMap, IconSearch } from '../components/Icons';
+import { PageHeader } from '../components/Layout';
+import { fmtDateTime } from '../lib/format';
+import { useCatalog } from '../lib/hooks';
+import { sourceCatalog } from '../providers/registry';
+import { CORE_CODES } from '../search/searchEngine';
+import { projectStore, type Project } from '../store/projects';
+
+export function useProjects() {
+  const [list, setList] = useState<Project[]>([]);
+  useEffect(() => {
+    const load = () => projectStore.list().then(setList);
+    load();
+    window.addEventListener('geodata:projects', load);
+    return () => window.removeEventListener('geodata:projects', load);
+  }, []);
+  return list;
+}
+
+export function projectHref(p: Project) {
+  return `${p.type === 'carta' ? '/carte' : '/grafici'}?progetto=${encodeURIComponent(p.id)}`;
+}
+
+const QUICK = ['SP.POP.TOTL', 'EN.POP.DNST', 'SP.URB.TOTL.IN.ZS', 'SP.DYN.LE00.IN', 'SP.DYN.TFRT.IN', 'NY.GDP.PCAP.CD', 'EG.FEC.RNEW.ZS', 'AG.LND.FRST.ZS'];
+
+export function Dashboard() {
+  const nav = useNavigate();
+  const [q, setQ] = useState('');
+  const projects = useProjects();
+  const cat = useCatalog();
+  const quick = cat.data ? QUICK.filter((c) => CORE_CODES.includes(c)).map((c) => cat.data!.catalog.find((i) => i.code === c)).filter((x) => !!x) : [];
+  const active = sourceCatalog.filter((s) => s.status === 'attiva');
+  const planned = sourceCatalog.filter((s) => s.status === 'prevista');
+
+  return (
+    <div className="page">
+      <PageHeader title="Dashboard" intro="Cerca un dato, costruisci una carta o un grafico, ritrova i progetti salvati." />
+
+      <form className="search-input large" onSubmit={(e) => { e.preventDefault(); if (q.trim()) nav(`/esplora?q=${encodeURIComponent(q.trim())}`); }}>
+        <IconSearch />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Che cosa stai cercando? Es. popolazione urbana, emissioni di CO2…" />
+        <button className="btn btn-primary" type="submit">Cerca</button>
+      </form>
+
+      <div className="dash-grid">
+        <section className="panel">
+          <div className="panel-title">Progetti recenti</div>
+          {projects.length === 0 ? (
+            <p className="muted">Nessun progetto salvato. Le carte e i grafici che salvi compariranno qui.</p>
+          ) : (
+            <ul className="project-list">
+              {projects.slice(0, 6).map((p) => (
+                <li key={p.id}>
+                  <Link to={projectHref(p)}>
+                    {p.type === 'carta' ? <IconMap /> : <IconChart />}
+                    <span className="grow">{p.title}</span>
+                    <span className="muted small">{fmtDateTime(p.updatedAt)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          {projects.length > 6 && <Link to="/archivio" className="small">Tutti i progetti →</Link>}
+        </section>
+
+        <section className="panel">
+          <div className="panel-title">Accesso rapido</div>
+          {cat.loading && <p className="muted">Caricamento del catalogo…</p>}
+          {cat.error && <p className="error-text">{cat.error}</p>}
+          <ul className="quick-list">
+            {quick.map((i) => (
+              <li key={i.code}>
+                <span className="grow">{i.name}</span>
+                <Link className="btn btn-small" to={`/esplora?q=${encodeURIComponent(i.code)}&ind=${encodeURIComponent(i.code)}`}>Scheda</Link>
+                <Link className="btn btn-small" to={`/carte?ind=${encodeURIComponent(i.code)}`}>Carta</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="panel">
+          <div className="panel-title">Fonti</div>
+          <p className="small">
+            <strong>Collegate:</strong> {active.map((s) => s.name).join(', ')}.
+          </p>
+          <p className="small muted">
+            <strong>Prossime:</strong> {planned.map((s) => s.name.split(' (')[0].split(' —')[0]).join(', ')}.
+          </p>
+          <Link to="/fonti" className="small">Dettagli sulle fonti →</Link>
+        </section>
+      </div>
+    </div>
+  );
+}
