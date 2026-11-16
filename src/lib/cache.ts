@@ -26,6 +26,17 @@ export async function cached<T>(key: string, maxAgeMs: number, loader: () => Pro
   return value;
 }
 
+/** Legge dalla cache senza scaricare (undefined se assente o scaduto). */
+export async function peek<T>(key: string, maxAgeMs: number): Promise<T | undefined> {
+  try {
+    const hit = await get<Entry<T>>(key, store);
+    if (hit && Date.now() - hit.savedAt < maxAgeMs) return hit.value;
+  } catch {
+    /* ignora */
+  }
+  return undefined;
+}
+
 export async function clearCache(): Promise<number> {
   const all = await keys(store);
   await Promise.all(all.map((k) => del(k, store)));

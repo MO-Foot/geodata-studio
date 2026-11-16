@@ -1,5 +1,5 @@
 import { PROXY_URL } from '../../config';
-import { cached, DAY } from '../../lib/cache';
+import { cached, DAY, peek } from '../../lib/cache';
 import type { DataProvider, IndicatorDetails, IndicatorMeta, SeriesData, Territory } from '../types';
 import {
   flattenMetadata,
@@ -131,6 +131,29 @@ export const worldBankProvider: DataProvider = {
       const { meta, rows } = await getAllPages<WbObservationRaw>(
         `${BASE}/country/all/indicator/${encodeURIComponent(code)}?source=${src}&date=1960:${to}`,
         20000,
+      );
+      return {
+        provider: 'worldbank',
+        code,
+        observations: toObservations(rows),
+        lastUpdated: meta.lastupdated,
+        retrievedAt: new Date().toISOString(),
+      } satisfies SeriesData;
+    });
+  },
+
+  async getDataFor(code: string, geos: string[]): Promise<SeriesData> {
+    const catalog = await this.getCatalog().catch(() => [] as IndicatorMeta[]);
+    const src = catalog.find((i) => i.code === code)?.datasetId ?? '2';
+    // Se la serie completa è già in cache, la si usa
+    const full = await peek<SeriesData>(`wb:data:${src}:${code}`, 1 * DAY);
+    if (full) return { ...full, observations: full.observations.filter((o) => geos.includes(o.geo)) };
+    const list = [...geos].sort();
+    const to = new Date().getFullYear();
+    return cached(`wb:data:${src}:${code}:${list.join(';')}`, 1 * DAY, async () => {
+      const { meta, rows } = await getAllPages<WbObservationRaw>(
+        `${BASE}/country/${list.map(encodeURIComponent).join(';')}/indicator/${encodeURIComponent(code)}?source=${src}&date=1960:${to}`,
+        5000,
       );
       return {
         provider: 'worldbank',

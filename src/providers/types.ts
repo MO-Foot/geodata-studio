@@ -82,5 +82,7 @@ export interface DataProvider {
   getCatalog(): Promise<IndicatorMeta[]>;
   getDetails(code: string): Promise<IndicatorDetails>;
   getData(code: string): Promise<SeriesData>;
+  /** Solo alcuni territori: più rapido quando non serve la serie completa. */
+  getDataFor?(code: string, geos: string[]): Promise<SeriesData>;
   getTerritories?(): Promise<Territory[]>;
 }

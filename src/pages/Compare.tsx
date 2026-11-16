@@ -35,8 +35,14 @@ export function Compare() {
 
   // Le serie complete sono già in cache se usate altrove; il primo download può richiedere tempo.
   const data = useAsync<SeriesData[]>(
-    () => Promise.all(col.indicators.map((i) => getProvider(i.provider).getData(i.code))),
-    [col.id],
+    () =>
+      Promise.all(
+        col.indicators.map((i) => {
+          const p = getProvider(i.provider);
+          return p.getDataFor ? p.getDataFor(i.code, territories) : p.getData(i.code);
+        }),
+      ),
+    [col.id, territories.join(',')],
   );
 
   const built = useMemo(() => {
@@ -159,7 +165,7 @@ export function Compare() {
           </div>
         </aside>
         <section className="canvas">
-          {(data.loading || terr.loading) && <Loading label="Download dei cinque indicatori dalla World Bank (la prima volta può richiedere fino a un minuto)…" />}
+          {(data.loading || terr.loading) && <Loading label="Download dei cinque indicatori dalla World Bank…" />}
           {data.error && <ErrorBox message={data.error} />}
           {built && (
             <>
