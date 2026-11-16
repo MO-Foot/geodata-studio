@@ -17,21 +17,14 @@ Nessun servizio esterno a pagamento, nessuna chiave segreta. Il server deve pote
 (HTTPS) verso `api.worldbank.org` e `unstats.un.org`. Le altre fonti (Eurostat, UST, confini GISCO)
 sono chiamate direttamente dal browser degli utenti.
 
-## 1. Ottenere l'immagine
-
-**A. Immagine pronta** (consigliata): a ogni aggiornamento del codice GitHub pubblica
-`ghcr.io/mo-foot/geodata-studio:latest`.
-Se il pacchetto è privato, il proprietario del repository lo rende pubblico in
-GitHub → profilo → Packages → geodata-studio → Package settings → Change visibility, oppure
-il server deve fare `docker login ghcr.io` con un token in sola lettura.
-
-**B. Compilare dal codice sorgente**:
+## 1. Scaricare il codice
 
 ```bash
 git clone https://github.com/MO-Foot/geodata-studio.git
 cd geodata-studio
-docker build -t geodata-studio .
 ```
+
+`docker compose` compila l'immagine direttamente da questo codice (non serve nessun registro).
 
 ## 2. Avviare il container
 
@@ -46,12 +39,14 @@ Modificare in `docker-compose.yml`:
 Poi:
 
 ```bash
-docker compose up -d
+docker compose up -d --build
 docker compose logs -f   # deve comparire «GeoData Studio in ascolto sulla porta 8080»
 ```
 
-**TrueNAS SCALE (24.10 o successivo)**: Apps → Discover Apps → menu ⋮ → **Install via YAML**,
-incollare il contenuto di `docker-compose.yml` (con i valori modificati).
+**TrueNAS SCALE (24.10 o successivo)**: il modo più semplice è eseguire i comandi qui sopra dalla shell
+del TrueNAS (o di una macchina/VM Docker), nella cartella del repository. «Install via YAML» nell'interfaccia
+non può compilare dal codice: in quel caso si compila prima l'immagine (`docker build -t geodata-studio:local .`)
+e nello YAML si lascia solo `image: geodata-studio:local` (senza la riga `build`).
 
 Verifica: `curl http://IP-DEL-SERVER:8080/api/health` → `{"ok":true}`.
 
@@ -76,8 +71,7 @@ Variabili utili:
 ## 4. Aggiornare
 
 ```bash
-docker compose pull && docker compose up -d     # immagine pronta
-# oppure: git pull && docker compose up -d --build
+git pull && docker compose up -d --build
 ```
 
 Il database non viene toccato dagli aggiornamenti (le tabelle si creano/estendono da sole).

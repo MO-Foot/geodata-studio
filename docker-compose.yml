@@ -3,8 +3,8 @@
 # e il percorso del volume dei dati.
 services:
   geodata-studio:
-    image: ghcr.io/mo-foot/geodata-studio:latest
-    # in alternativa, per compilare dal codice sorgente: build: .
+    build: .                   # compila l'app dal codice di questo repository
+    image: geodata-studio:local
     container_name: geodata-studio
     restart: unless-stopped
     ports:
