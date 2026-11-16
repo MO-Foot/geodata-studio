@@ -2,6 +2,7 @@ import { HashRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Archive } from './pages/Archive';
 import { Charts } from './pages/Charts';
+import { Compare } from './pages/Compare';
 import { Dashboard } from './pages/Dashboard';
 import { Explore } from './pages/Explore';
 import { MapLab } from './pages/MapLab';
@@ -22,6 +23,7 @@ export default function App() {
             <Route path="carte" element={<MapLab />} />
             <Route path="evoluzione" element={<TimeEvolution />} />
             <Route path="grafici" element={<Charts />} />
+            <Route path="grafici/confronto" element={<Compare />} />
             <Route path="archivio" element={<Archive />} />
             <Route path="fonti" element={<Sources />} />
             <Route path="impostazioni" element={<Settings />} />

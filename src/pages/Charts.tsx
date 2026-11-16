@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Chart, type ChartHandle } from '../charts/Chart';
 import { barOption, lineOption } from '../charts/options';
 import { Empty, ErrorBox, Loading } from '../components/Feedback';
@@ -135,12 +135,11 @@ export function Charts() {
         title="Grafici"
         intro="Serie storiche a confronto o classifiche per un anno. Fonte e date di consultazione sono incluse nell'immagine esportata."
         actions={
-          cfg && (
-            <>
-              {notice && <span className="notice">{notice}</span>}
-              <button className="btn" onClick={save}><IconSave /> {projectId ? 'Aggiorna progetto' : 'Salva nell\'archivio'}</button>
-            </>
-          )
+          <>
+            {notice && <span className="notice">{notice}</span>}
+            <Link className="btn" to="/grafici/confronto?raccolta=competitivita">Confronto: competitività</Link>
+            {cfg && <button className="btn" onClick={save}><IconSave /> {projectId ? 'Aggiorna progetto' : 'Salva nell\'archivio'}</button>}
+          </>
         }
       />
       <div className="lab-grid">

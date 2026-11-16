@@ -7,6 +7,7 @@ import { useCatalog } from '../lib/hooks';
 import { sourceCatalog } from '../providers/registry';
 import { CORE_CODES } from '../search/searchEngine';
 import { projectStore, type Project } from '../store/projects';
+import { COLLECTIONS } from '../collections';
 
 export function useProjects() {
   const [list, setList] = useState<Project[]>([]);
@@ -80,6 +81,23 @@ export function Dashboard() {
               ))}
             </ul>
           </section>
+
+          {COLLECTIONS.map((c) => (
+            <section className="panel" key={c.id}>
+              <div className="panel-title">Raccolta: {c.name.toLowerCase()}</div>
+              <p className="small muted">{c.description}</p>
+              <ul className="quick-list">
+                {c.indicators.map((i) => (
+                  <li key={i.code}>
+                    <span className="grow">{i.label}<span className="muted small">, {i.unit}</span></span>
+                    <Link className="btn btn-small" to={`/grafici?ind=${encodeURIComponent(i.code)}`}>Grafico</Link>
+                    <Link className="btn btn-small" to={`/carte?ind=${encodeURIComponent(i.code)}`}>Carta</Link>
+                  </li>
+                ))}
+              </ul>
+              <Link className="btn btn-primary btn-small" to={`/grafici/confronto?raccolta=${c.id}`}>Confronta i paesi su tutti gli indicatori</Link>
+            </section>
+          ))}
 
           <section className="panel">
             <div className="panel-title">Fonti</div>
