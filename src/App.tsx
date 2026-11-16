@@ -1,36 +1,56 @@
 import { HashRouter, Route, Routes } from 'react-router-dom';
+import { Loading } from './components/Feedback';
 import { Layout } from './components/Layout';
+import { AuthProvider, useAuth } from './firebase/auth';
+import { Account } from './pages/Account';
+import { Admin } from './pages/Admin';
 import { Archive } from './pages/Archive';
 import { Charts } from './pages/Charts';
 import { Compare } from './pages/Compare';
 import { Dashboard } from './pages/Dashboard';
 import { Explore } from './pages/Explore';
+import { Login } from './pages/Login';
 import { MapLab } from './pages/MapLab';
 import { Settings } from './pages/Settings';
 import { Sources } from './pages/Sources';
 import { TimeEvolution } from './pages/TimeEvolution';
 import { SettingsProvider } from './store/settings';
 
+function Gate() {
+  const auth = useAuth();
+  if (auth.status === 'loading') return <div className="login-page"><Loading label="Verifica dell'accesso…" /></div>;
+  if (auth.status === 'signedOut') return <Login />;
+  if (auth.status === 'inactive') return <Login inactiveEmail={auth.email} />;
+  if (auth.status === 'error') return <Login error={auth.message} />;
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Dashboard />} />
+        <Route path="esplora" element={<Explore />} />
+        <Route path="carte" element={<MapLab />} />
+        <Route path="evoluzione" element={<TimeEvolution />} />
+        <Route path="grafici" element={<Charts />} />
+        <Route path="grafici/confronto" element={<Compare />} />
+        <Route path="archivio" element={<Archive />} />
+        <Route path="fonti" element={<Sources />} />
+        <Route path="impostazioni" element={<Settings />} />
+        <Route path="account" element={<Account />} />
+        <Route path="amministrazione" element={<Admin />} />
+        <Route path="*" element={<Dashboard />} />
+      </Route>
+    </Routes>
+  );
+}
+
 // HashRouter: compatibile con GitHub Pages senza configurazioni lato server.
 export default function App() {
   return (
     <SettingsProvider>
-      <HashRouter>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route index element={<Dashboard />} />
-            <Route path="esplora" element={<Explore />} />
-            <Route path="carte" element={<MapLab />} />
-            <Route path="evoluzione" element={<TimeEvolution />} />
-            <Route path="grafici" element={<Charts />} />
-            <Route path="grafici/confronto" element={<Compare />} />
-            <Route path="archivio" element={<Archive />} />
-            <Route path="fonti" element={<Sources />} />
-            <Route path="impostazioni" element={<Settings />} />
-            <Route path="*" element={<Dashboard />} />
-          </Route>
-        </Routes>
-      </HashRouter>
+      <AuthProvider>
+        <HashRouter>
+          <Gate />
+        </HashRouter>
+      </AuthProvider>
     </SettingsProvider>
   );
 }

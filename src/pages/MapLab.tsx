@@ -13,7 +13,7 @@ import { indParam, parseIndParam } from '../lib/indicatorRef';
 import { isAggregateCode, territoryName } from '../lib/territories';
 import { ChoroplethMap, type ChoroplethHandle } from '../map/ChoroplethMap';
 import { loadWorld, REGIONS } from '../map/worldGeo';
-import { projectStore, type MapConfig, type MapRegion, type Projection } from '../store/projects';
+import { canEdit, projectStore, type MapConfig, type MapRegion, type Projection } from '../store/projects';
 import { useSettings } from '../store/settings';
 
 const PROJECTIONS: Record<Projection, string> = {
@@ -26,6 +26,8 @@ export function MapLab() {
   const [params, setParams] = useSearchParams();
   const { settings } = useSettings();
   const [projectId, setProjectId] = useState<string | undefined>();
+  const [projectOwner, setProjectOwner] = useState<string | undefined>();
+  const readOnly = !!projectId && !canEdit({ ownerUid: projectOwner }, projectStore);
   const [cfg, setCfg] = useState<MapConfig | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const mapRef = useRef<ChoroplethHandle>(null);
@@ -51,6 +53,7 @@ export function MapLab() {
       projectStore.get(pid).then((p) => {
         if (p?.type === 'carta') {
           setProjectId(p.id);
+          setProjectOwner(p.ownerUid);
           setCfg(p.config);
         }
       });
@@ -120,10 +123,11 @@ export function MapLab() {
 
   const save = async () => {
     if (!cfg) return;
-    const p = await projectStore.save({ id: projectId, type: 'carta', title: title || cfg.indicator.code, config: cfg });
+    const p = await projectStore.save({ id: readOnly ? undefined : projectId, type: 'carta', title: title || cfg.indicator.code, config: cfg });
     setProjectId(p.id);
+    setProjectOwner(p.ownerUid);
     setParams({ progetto: p.id }, { replace: true });
-    setNotice('Carta salvata nell\'archivio.');
+    setNotice(readOnly ? 'Copia salvata nel tuo archivio.' : 'Carta salvata nell\'archivio.');
     setTimeout(() => setNotice(null), 2500);
   };
 
@@ -136,7 +140,7 @@ export function MapLab() {
           cfg && (
             <>
               {notice && <span className="notice">{notice}</span>}
-              <button className="btn" onClick={save}><IconSave /> {projectId ? 'Aggiorna progetto' : 'Salva nell\'archivio'}</button>
+              <button className="btn" onClick={save}><IconSave /> {readOnly ? 'Salva una copia' : projectId ? 'Aggiorna progetto' : 'Salva nell\'archivio'}</button>
             </>
           )
         }

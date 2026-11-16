@@ -56,7 +56,7 @@ export function Dashboard() {
                 <li key={p.id}>
                   <Link to={projectHref(p)}>
                     {p.type === 'carta' ? <IconMap /> : <IconChart />}
-                    <span className="grow">{p.title}</span>
+                    <span className="grow">{p.title}{projectStore.shared && p.ownerUid && p.ownerUid !== projectStore.currentUid && <span className="muted small">, di {p.ownerName}</span>}</span>
                     <span className="muted small">{fmtDateTime(p.updatedAt)}</span>
                   </Link>
                 </li>

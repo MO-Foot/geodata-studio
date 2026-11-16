@@ -1,0 +1,49 @@
+rules_version = '2';
+
+// GeoData Studio — regole di sicurezza di Cloud Firestore.
+// Da incollare nella console Firebase → Firestore Database → Regole → Pubblica.
+// Sostituire ADMIN_EMAIL con l'indirizzo dell'amministratore (in minuscolo).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.email.lower() == 'ADMIN_EMAIL';
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    // Membro attivo: creato dall'amministratore e non disattivato
+    function isMember() {
+      return isAdmin() || (signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && userDoc().data.active == true);
+    }
+
+    // Profili: li crea e gestisce solo l'amministratore; ognuno può cambiare il proprio nome.
+    match /users/{uid} {
+      allow read: if isMember();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (request.auth.uid == uid && isMember()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name']));
+    }
+
+    // Progetti: privati del proprietario oppure visibili a tutto il gruppo; li modifica solo il proprietario.
+    match /projects/{projectId} {
+      allow read: if isMember()
+        && (resource.data.ownerUid == request.auth.uid || resource.data.visibility == 'gruppo');
+      allow create: if isMember()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.visibility in ['privato', 'gruppo'];
+      allow update: if isMember()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.visibility in ['privato', 'gruppo'];
+      allow delete: if isMember() && resource.data.ownerUid == request.auth.uid;
+    }
+  }
+}

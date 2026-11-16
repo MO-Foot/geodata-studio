@@ -80,7 +80,7 @@ export function Settings() {
       <section className="panel settings">
         <div className="panel-title">Dati e memoria</div>
         <p className="small">
-          Archivio progetti: <strong>{projectStore.label}</strong>. Il collegamento a Firebase (accesso protetto e sincronizzazione) è previsto nella fase successiva.
+          Archivio progetti: <strong>{projectStore.label}</strong>. Le preferenze di questa pagina restano in questo browser.
         </p>
         <p className="small">
           Cache delle fonti: {entries ?? '—'} elementi. Catalogo e metadati vengono riscaricati dopo 7 giorni, le serie di dati dopo 24 ore.

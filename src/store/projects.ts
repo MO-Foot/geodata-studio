@@ -41,18 +41,40 @@ export interface ChartConfig {
   title: string;
 }
 
-export type Project =
-  | { id: string; type: 'carta'; title: string; createdAt: string; updatedAt: string; config: MapConfig }
-  | { id: string; type: 'grafico'; title: string; createdAt: string; updatedAt: string; config: ChartConfig };
+export type Visibility = 'privato' | 'gruppo';
 
-export type NewProject = Omit<Project, 'id' | 'createdAt' | 'updatedAt'> & { id?: string };
+interface ProjectBase {
+  id: string;
+  title: string;
+  createdAt: string;
+  updatedAt: string;
+  /** Solo nell'archivio online. */
+  ownerUid?: string;
+  ownerName?: string;
+  visibility?: Visibility;
+}
+
+export type Project =
+  | (ProjectBase & { type: 'carta'; config: MapConfig })
+  | (ProjectBase & { type: 'grafico'; config: ChartConfig });
+
+export type NewProject = Omit<Project, 'id' | 'createdAt' | 'updatedAt' | 'ownerUid' | 'ownerName'> & { id?: string };
 
 export interface ProjectStore {
   readonly label: string;
+  /** Archivio condiviso con il gruppo (online) oppure solo locale. */
+  readonly shared: boolean;
+  /** Utente corrente (solo online): serve per sapere quali progetti si possono modificare. */
+  readonly currentUid?: string;
   list(): Promise<Project[]>;
   get(id: string): Promise<Project | undefined>;
+  /** Se il progetto appartiene a un altro utente ne salva una copia propria. */
   save(p: NewProject): Promise<Project>;
   remove(id: string): Promise<void>;
+}
+
+export function canEdit(p: Pick<Project, 'ownerUid'> | undefined, store: ProjectStore): boolean {
+  return !p || !store.shared || !p.ownerUid || p.ownerUid === store.currentUid;
 }
 
 const KEY = 'geodata-studio:projects:v1';
@@ -63,6 +85,7 @@ function uid() {
 
 export class LocalProjectStore implements ProjectStore {
   readonly label = 'Questo browser (archiviazione locale)';
+  readonly shared = false;
 
   private read(): Project[] {
     try {
@@ -109,4 +132,40 @@ export class LocalProjectStore implements ProjectStore {
   }
 }
 
-export const projectStore = new LocalProjectStore();
+export const localProjects = new LocalProjectStore();
+
+/** Punto d'accesso unico: archivio locale finché non si accede, poi archivio online. */
+class ProjectStoreFacade implements ProjectStore {
+  private backend: ProjectStore = localProjects;
+  setBackend(b: ProjectStore) {
+    this.backend = b;
+    window.dispatchEvent(new Event('geodata:projects'));
+  }
+  get label() { return this.backend.label; }
+  get shared() { return this.backend.shared; }
+  get currentUid() { return this.backend.currentUid; }
+  list() { return this.backend.list(); }
+  get(id: string) { return this.backend.get(id); }
+  save(p: NewProject) { return this.backend.save(p); }
+  remove(id: string) { return this.backend.remove(id); }
+
+  async exportAll(): Promise<string> {
+    const projects = (await this.list()).filter((p) => canEdit(p, this));
+    return JSON.stringify({ app: 'GeoData Studio', version: 1, exportedAt: new Date().toISOString(), projects }, null, 2);
+  }
+  async importAll(json: string): Promise<number> {
+    const data = JSON.parse(json) as { projects?: Project[] };
+    if (!Array.isArray(data.projects)) throw new Error('File non valido: manca l\'elenco dei progetti.');
+    const existing = new Set((await this.list()).map((p) => p.id));
+    let n = 0;
+    for (const p of data.projects) {
+      if (!p || (p.type !== 'carta' && p.type !== 'grafico') || existing.has(p.id)) continue;
+      const { id: _id, createdAt: _c, updatedAt: _u, ownerUid: _o, ownerName: _n, ...rest } = p;
+      await this.save({ ...(rest as NewProject), visibility: 'privato' });
+      n++;
+    }
+    return n;
+  }
+}
+
+export const projectStore = new ProjectStoreFacade();

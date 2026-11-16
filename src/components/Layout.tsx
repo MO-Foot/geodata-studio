@@ -1,7 +1,8 @@
 import { NavLink, Outlet } from 'react-router-dom';
+import { useAuth } from '../firebase/auth';
 import { useSettings } from '../store/settings';
 import {
-  IconArchive, IconChart, IconDashboard, IconMap, IconSearch, IconSettings, IconSources, IconTime,
+  IconArchive, IconChart, IconDashboard, IconMap, IconSearch, IconSettings, IconSources, IconTime, IconUsers,
 } from './Icons';
 
 const NAV = [
@@ -17,6 +18,9 @@ const NAV = [
 
 export function Layout() {
   const { settings } = useSettings();
+  const auth = useAuth();
+  const member = auth.status === 'ready' ? auth.member : null;
+  const nav = member?.isAdmin ? [...NAV, { to: '/amministrazione', label: 'Amministrazione', icon: IconUsers, end: false }] : NAV;
   return (
     <div className={`app theme-${settings.theme}`}>
       <aside className="sidebar">
@@ -32,14 +36,23 @@ export function Layout() {
           </div>
         </div>
         <nav>
-          {NAV.map(({ to, label, icon: Icon, end }) => (
+          {nav.map(({ to, label, icon: Icon, end }) => (
             <NavLink key={to} to={to} end={end} className={({ isActive }) => 'nav-item' + (isActive ? ' active' : '')}>
               <Icon />
               <span>{label}</span>
             </NavLink>
           ))}
         </nav>
-        <div className="sidebar-foot">Versione 0.1</div>
+        <div className="sidebar-foot">
+          {member ? (
+            <NavLink to="/account" className="account-link">
+              <span className="account-name">{member.name}</span>
+              <span>Il mio account</span>
+            </NavLink>
+          ) : (
+            <span>Versione 0.2, archivio locale</span>
+          )}
+        </div>
       </aside>
       <main className="main">
         <Outlet />

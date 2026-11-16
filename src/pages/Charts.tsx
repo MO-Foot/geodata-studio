@@ -12,7 +12,7 @@ import { dataUrlToBlob, download, exportCsv, slug } from '../lib/export';
 import { useDetails, useSeries, useSeriesStats, useTerritories } from '../lib/hooks';
 import { indParam, parseIndParam } from '../lib/indicatorRef';
 import { isAggregateCode, territoryName } from '../lib/territories';
-import { projectStore, type ChartConfig, type IndicatorRef } from '../store/projects';
+import { canEdit, projectStore, type ChartConfig, type IndicatorRef } from '../store/projects';
 import { useSettings } from '../store/settings';
 
 const DEFAULT_TERRITORIES = ['WLD', 'CHE', 'ITA', 'DEU', 'FRA'];
@@ -26,6 +26,8 @@ export function Charts() {
   const { settings } = useSettings();
   const [cfg, setCfg] = useState<ChartConfig | null>(null);
   const [projectId, setProjectId] = useState<string | undefined>();
+  const [projectOwner, setProjectOwner] = useState<string | undefined>();
+  const readOnly = !!projectId && !canEdit({ ownerUid: projectOwner }, projectStore);
   const [notice, setNotice] = useState<string | null>(null);
   const chartRef = useRef<ChartHandle>(null);
 
@@ -36,6 +38,7 @@ export function Charts() {
       projectStore.get(pid).then((p) => {
         if (p?.type === 'grafico') {
           setProjectId(p.id);
+          setProjectOwner(p.ownerUid);
           setCfg(p.config);
         }
       });
@@ -120,10 +123,11 @@ export function Charts() {
   const fileBase = slug(title) + (cfg?.kind === 'barre' ? `_${cfg.year}` : '');
   const save = async () => {
     if (!cfg) return;
-    const p = await projectStore.save({ id: projectId, type: 'grafico', title: title || cfg.indicator.code, config: cfg });
+    const p = await projectStore.save({ id: readOnly ? undefined : projectId, type: 'grafico', title: title || cfg.indicator.code, config: cfg });
     setProjectId(p.id);
+    setProjectOwner(p.ownerUid);
     setParams({ progetto: p.id }, { replace: true });
-    setNotice('Grafico salvato nell\'archivio.');
+    setNotice(readOnly ? 'Copia salvata nel tuo archivio.' : 'Grafico salvato nell\'archivio.');
     setTimeout(() => setNotice(null), 2500);
   };
 
@@ -138,7 +142,7 @@ export function Charts() {
           <>
             {notice && <span className="notice">{notice}</span>}
             <Link className="btn" to="/grafici/confronto?raccolta=competitivita">Confronto: competitività</Link>
-            {cfg && <button className="btn" onClick={save}><IconSave /> {projectId ? 'Aggiorna progetto' : 'Salva nell\'archivio'}</button>}
+            {cfg && <button className="btn" onClick={save}><IconSave /> {readOnly ? 'Salva una copia' : projectId ? 'Aggiorna progetto' : 'Salva nell\'archivio'}</button>}
           </>
         }
       />
