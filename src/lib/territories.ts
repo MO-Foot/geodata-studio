@@ -1,3 +1,4 @@
+import countries from 'i18n-iso-countries';
 import type { Territory } from '../providers/types';
 
 const display = (() => {
@@ -56,4 +57,32 @@ export function indexTerritories(list: Territory[]): TerritoryIndex {
     countries: enriched.filter((t) => !t.isAggregate).sort(sorter),
     aggregates: enriched.filter((t) => t.isAggregate).sort(sorter),
   };
+}
+
+/** Gruppi di paesi usati da fonti diverse dalla World Bank (es. RSF). */
+const EXTRA_GROUPS = new Set(['OECS']);
+const EXTRA_NAMES: Record<string, string> = {
+  OECS: 'Organizzazione degli Stati dei Caraibi orientali',
+  CTU: 'Cipro del Nord',
+  XKX: 'Kosovo',
+};
+
+/** Vero se il codice è un aggregato (Mondo, regioni, gruppi): escluso da carte e conteggi dei paesi. */
+export function isAggregateCode(code: string, t: TerritoryIndex): boolean {
+  const known = t.byCode.get(code);
+  if (known) return known.isAggregate;
+  return EXTRA_GROUPS.has(code);
+}
+
+/** Nome italiano per qualsiasi codice: World Bank, ISO 3166 o, in ultima istanza, il nome dato dalla fonte. */
+export function territoryName(code: string, t: TerritoryIndex | undefined, fallback?: string): string {
+  const known = t?.byCode.get(code);
+  if (known) return known.nameIt;
+  if (EXTRA_NAMES[code]) return EXTRA_NAMES[code];
+  const a2 = countries.alpha3ToAlpha2(code);
+  if (a2 && display) {
+    const n = display.of(a2);
+    if (n && n !== a2) return n;
+  }
+  return fallback ?? code;
 }

@@ -15,12 +15,21 @@ import {
 } from './parse';
 
 /**
- * World Bank Indicators API v2 — pubblica, senza chiave, richiamabile dal browser.
+ * World Bank Indicators API v2 — pubblica, senza chiave.
+ * Le richieste passano dall'intermediario (proxy) perché l'API non consente CORS.
  * Documentazione: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392
  */
 const BASE = PROXY_URL ? `${PROXY_URL.replace(/\/$/, '')}/wb/v2` : 'https://api.worldbank.org/v2';
-/** Source 2 = World Development Indicators. */
-const WDI = 2;
+
+/**
+ * Cataloghi World Bank inclusi nella ricerca. L'ordine conta: se lo stesso codice compare
+ * in più cataloghi, si tiene il primo (WDI), che è il riferimento principale.
+ */
+export const WB_SOURCES = [
+  { id: '2', name: 'World Development Indicators (WDI)' },
+  { id: '12', name: 'Education Statistics (EdStats)' },
+  { id: '3', name: 'Worldwide Governance Indicators (WGI)' },
+];
 
 /** "Unit" nei metadati WDI indica un conteggio in valori assoluti. */
 function normalizeUnit(u?: string): string | undefined {
@@ -44,11 +53,18 @@ async function getAllPages<T>(url: string, perPage: number) {
   const sep = url.includes('?') ? '&' : '?';
   const first = unwrap<T>(await getJson(`${url}${sep}format=json&per_page=${perPage}&page=1`));
   const rows = [...first.rows];
-  for (let p = 2; p <= (first.meta.pages ?? 1); p++) {
+  for (let p = 2; p <= Number(first.meta.pages ?? 1); p++) {
     const next = unwrap<T>(await getJson(`${url}${sep}format=json&per_page=${perPage}&page=${p}`));
     rows.push(...next.rows);
   }
   return { meta: first.meta, rows };
+}
+
+async function sourceCatalog(sourceId: string): Promise<IndicatorMeta[]> {
+  return cached(`wb:catalog:${sourceId}`, 7 * DAY, async () => {
+    const { rows } = await getAllPages<WbIndicatorRaw>(`${BASE}/source/${sourceId}/indicator`, 1000);
+    return rows.map((r) => ({ ...toIndicatorMeta(r), datasetId: sourceId }));
+  });
 }
 
 export const worldBankProvider: DataProvider = {
@@ -58,11 +74,21 @@ export const worldBankProvider: DataProvider = {
   datasetName: WB_DATASET,
   homepage: 'https://data.worldbank.org/',
 
-  getCatalog(): Promise<IndicatorMeta[]> {
-    return cached(`wb:catalog:${WDI}`, 7 * DAY, async () => {
-      const { rows } = await getAllPages<WbIndicatorRaw>(`${BASE}/source/${WDI}/indicator`, 1000);
-      return rows.map(toIndicatorMeta);
-    });
+  async getCatalog(): Promise<IndicatorMeta[]> {
+    const results = await Promise.allSettled(WB_SOURCES.map((s) => sourceCatalog(s.id)));
+    // Il catalogo principale (WDI) è indispensabile; gli altri sono un'aggiunta.
+    if (results[0].status === 'rejected') throw results[0].reason;
+    const seen = new Set<string>();
+    const out: IndicatorMeta[] = [];
+    for (const r of results) {
+      if (r.status !== 'fulfilled') continue;
+      for (const ind of r.value) {
+        if (seen.has(ind.code)) continue;
+        seen.add(ind.code);
+        out.push(ind);
+      }
+    }
+    return out;
   },
 
   async getDetails(code: string): Promise<IndicatorDetails> {
@@ -73,10 +99,11 @@ export const worldBankProvider: DataProvider = {
       if (!rows[0]) throw new Error(`Indicatore ${code} non trovato presso la World Bank.`);
       base = toIndicatorMeta(rows[0]);
     }
-    const meta = await cached(`wb:meta:${code}`, 7 * DAY, async () => {
+    const src = base.datasetId ?? '2';
+    const meta = await cached(`wb:meta:${src}:${code}`, 7 * DAY, async () => {
       try {
         return flattenMetadata(
-          await getJson(`${BASE}/sources/${WDI}/series/${encodeURIComponent(code)}/metadata?format=json`),
+          await getJson(`${BASE}/sources/${src}/series/${encodeURIComponent(code)}/metadata?format=json`),
         );
       } catch {
         return {} as Record<string, string>;
@@ -96,11 +123,13 @@ export const worldBankProvider: DataProvider = {
     };
   },
 
-  getData(code: string): Promise<SeriesData> {
+  async getData(code: string): Promise<SeriesData> {
+    const catalog = await this.getCatalog().catch(() => [] as IndicatorMeta[]);
+    const src = catalog.find((i) => i.code === code)?.datasetId ?? '2';
     const to = new Date().getFullYear();
-    return cached(`wb:data:${code}`, 1 * DAY, async () => {
+    return cached(`wb:data:${src}:${code}`, 1 * DAY, async () => {
       const { meta, rows } = await getAllPages<WbObservationRaw>(
-        `${BASE}/country/all/indicator/${encodeURIComponent(code)}?date=1960:${to}`,
+        `${BASE}/country/all/indicator/${encodeURIComponent(code)}?source=${src}&date=1960:${to}`,
         20000,
       );
       return {

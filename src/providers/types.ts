@@ -4,7 +4,7 @@
  * e viene registrata in providers/registry.ts.
  */
 
-export type ProviderId = 'worldbank';
+export type ProviderId = 'worldbank' | 'rsf';
 
 /** Voce del catalogo: ciò che la fonte dichiara di avere. Nessun dato inventato. */
 export interface IndicatorMeta {
@@ -24,6 +24,8 @@ export interface IndicatorMeta {
   organization?: string;
   /** Banca dati / dataset di appartenenza. */
   dataset: string;
+  /** Identificativo del dataset presso la fonte (es. "2" = WDI, "12" = Education Statistics). */
+  datasetId?: string;
   /** Pagina ufficiale dell'indicatore. */
   url: string;
 }
@@ -80,5 +82,5 @@ export interface DataProvider {
   getCatalog(): Promise<IndicatorMeta[]>;
   getDetails(code: string): Promise<IndicatorDetails>;
   getData(code: string): Promise<SeriesData>;
-  getTerritories(): Promise<Territory[]>;
+  getTerritories?(): Promise<Territory[]>;
 }

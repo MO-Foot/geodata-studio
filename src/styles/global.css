@@ -252,3 +252,8 @@ input[type='range'] { width: 100%; accent-color: var(--accent); }
   .page-header { flex-direction: column; }
   .meta-grid { grid-template-columns: 1fr; }
 }
+
+.importer { border-top: 1px solid var(--line-2); margin-top: 10px; padding-top: 10px; }
+.importer-steps { line-height: 2.1; }
+.table.compact th, .table.compact td { padding: 5px 8px; font-size: 13px; }
+.source-card.wide { grid-column: 1 / -1; }

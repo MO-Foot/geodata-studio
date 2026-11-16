@@ -9,6 +9,8 @@ import { computeBreaks, METHOD_LABELS, PALETTES, paletteColors, type ClassMethod
 import { exportCsv, exportPng, exportSvg, slug } from '../lib/export';
 import { fmtNumber } from '../lib/format';
 import { useAsync, useDetails, useSeries, useSeriesStats, useTerritories } from '../lib/hooks';
+import { indParam, parseIndParam } from '../lib/indicatorRef';
+import { isAggregateCode, territoryName } from '../lib/territories';
 import { ChoroplethMap, type ChoroplethHandle } from '../map/ChoroplethMap';
 import { loadWorld, REGIONS } from '../map/worldGeo';
 import { projectStore, type MapConfig, type MapRegion, type Projection } from '../store/projects';
@@ -44,7 +46,7 @@ export function MapLab() {
   // Inizializzazione da progetto salvato o da indicatore passato nell'URL
   useEffect(() => {
     const pid = params.get('progetto');
-    const ind = params.get('ind');
+    const ind = parseIndParam(params.get('ind'));
     if (pid) {
       projectStore.get(pid).then((p) => {
         if (p?.type === 'carta') {
@@ -52,9 +54,9 @@ export function MapLab() {
           setCfg(p.config);
         }
       });
-    } else if (ind && cfg?.indicator.code !== ind) {
+    } else if (ind && (cfg?.indicator.code !== ind.code || cfg?.indicator.provider !== ind.provider)) {
       setProjectId(undefined);
-      setCfg(defaults({ provider: 'worldbank', code: ind, name: ind }));
+      setCfg(defaults({ ...ind, name: ind.code }));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params]);
@@ -84,20 +86,23 @@ export function MapLab() {
     if (!series.data || !terr.data || cfg?.year == null) return m;
     for (const o of series.data.observations) {
       if (o.year !== cfg.year || o.value == null) continue;
-      const t = terr.data.byCode.get(o.geo);
-      if (t && !t.isAggregate) m.set(o.geo, o.value);
+      if (!isAggregateCode(o.geo, terr.data)) m.set(o.geo, o.value);
     }
     return m;
   }, [series.data, terr.data, cfg?.year]);
 
-  const names = useMemo(() => new Map(terr.data?.countries.map((t) => [t.code, t.nameIt]) ?? []), [terr.data]);
+  const names = useMemo(() => {
+    const m = new Map(terr.data?.countries.map((t) => [t.code, t.nameIt]) ?? []);
+    series.data?.observations.forEach((o) => !m.has(o.geo) && m.set(o.geo, territoryName(o.geo, terr.data, o.geoNameSource)));
+    return m;
+  }, [terr.data, series.data]);
   const breaks = useMemo(() => (cfg ? computeBreaks([...values.values()], cfg.classes, cfg.method) : []), [values, cfg?.classes, cfg?.method]);
   const colors = useMemo(() => (cfg ? paletteColors(cfg.palette, Math.max(1, breaks.length - 1), cfg.reverse) : []), [cfg?.palette, cfg?.reverse, breaks.length]);
 
   const unit = details.data ? details.data.unit ?? details.data.unitFromName : undefined;
   const title = cfg?.title.trim() || details.data?.name || cfg?.indicator.name || '';
   const subtitle = cfg?.subtitle.trim() || [cfg?.year, unit].filter(Boolean).join(' · ');
-  const lines = cfg ? sourceLines(cfg.indicator, series.data, settings.author, true) : [];
+  const lines = cfg ? sourceLines(cfg.indicator, series.data, settings.author, true, details.data?.dataset) : [];
 
   // Paesi presenti nei dati ma senza geometria corrispondente (piccoli stati, territori)
   const missingShapes = useMemo(() => {
@@ -145,7 +150,7 @@ export function MapLab() {
               value={cfg?.indicator}
               onChange={(ind) => {
                 setProjectId(undefined);
-                setParams({ ind: ind.code });
+                setParams({ ind: indParam(ind.provider, ind.code) });
                 setCfg(cfg ? { ...cfg, indicator: ind, year: null, title: '', subtitle: '' } : defaults(ind));
               }}
             />

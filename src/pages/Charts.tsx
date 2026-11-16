@@ -10,6 +10,8 @@ import { TerritoryPicker } from '../components/TerritoryPicker';
 import { sourceLines } from '../lib/attribution';
 import { dataUrlToBlob, download, exportCsv, slug } from '../lib/export';
 import { useDetails, useSeries, useSeriesStats, useTerritories } from '../lib/hooks';
+import { indParam, parseIndParam } from '../lib/indicatorRef';
+import { isAggregateCode, territoryName } from '../lib/territories';
 import { projectStore, type ChartConfig, type IndicatorRef } from '../store/projects';
 import { useSettings } from '../store/settings';
 
@@ -29,7 +31,7 @@ export function Charts() {
 
   useEffect(() => {
     const pid = params.get('progetto');
-    const ind = params.get('ind');
+    const ind = parseIndParam(params.get('ind'));
     if (pid) {
       projectStore.get(pid).then((p) => {
         if (p?.type === 'grafico') {
@@ -37,9 +39,9 @@ export function Charts() {
           setCfg(p.config);
         }
       });
-    } else if (ind && cfg?.indicator.code !== ind) {
+    } else if (ind && (cfg?.indicator.code !== ind.code || cfg?.indicator.provider !== ind.provider)) {
       setProjectId(undefined);
-      setCfg(defaults({ provider: 'worldbank', code: ind, name: ind }));
+      setCfg(defaults({ ...ind, name: ind.code }));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params]);
@@ -74,8 +76,9 @@ export function Charts() {
 
   const unit = details.data ? details.data.unit ?? details.data.unitFromName : undefined;
   const title = cfg?.title.trim() || details.data?.name || cfg?.indicator.name || '';
-  const lines = cfg ? sourceLines(cfg.indicator, series.data, settings.author) : [];
-  const nameOf = (code: string) => terr.data?.byCode.get(code)?.nameIt ?? code;
+  const lines = cfg ? sourceLines(cfg.indicator, series.data, settings.author, false, details.data?.dataset) : [];
+  const sourceNames = useMemo(() => new Map(series.data?.observations.map((o) => [o.geo, o.geoNameSource]) ?? []), [series.data]);
+  const nameOf = (code: string) => territoryName(code, terr.data, sourceNames.get(code));
 
   const built = useMemo(() => {
     if (!cfg || !series.data || !terr.data || cfg.fromYear == null || cfg.toYear == null) return null;
@@ -98,7 +101,7 @@ export function Charts() {
     const year = cfg.year;
     let rows = obs
       .filter((o) => o.year === year && o.value != null)
-      .map((o) => ({ code: o.geo, name: nameOf(o.geo), value: o.value as number, agg: !!terr.data!.byCode.get(o.geo)?.isAggregate }));
+      .map((o) => ({ code: o.geo, name: nameOf(o.geo), value: o.value as number, agg: isAggregateCode(o.geo, terr.data!) }));
     if (cfg.rankingMode === 'selezione') rows = rows.filter((r) => cfg.territories.includes(r.code)).sort((a, b) => b.value - a.value);
     else {
       rows = rows.filter((r) => !r.agg).sort((a, b) => b.value - a.value);
@@ -148,7 +151,7 @@ export function Charts() {
               value={cfg?.indicator}
               onChange={(ind) => {
                 setProjectId(undefined);
-                setParams({ ind: ind.code });
+                setParams({ ind: indParam(ind.provider, ind.code) });
                 setCfg(cfg ? { ...cfg, indicator: ind, fromYear: null, toYear: null, year: null, title: '' } : defaults(ind));
               }}
             />

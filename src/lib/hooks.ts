@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { getProvider } from '../providers/registry';
+import { activeProviders, getProvider } from '../providers/registry';
 import type { IndicatorDetails, IndicatorMeta, Observation, ProviderId, SeriesData } from '../providers/types';
 import { buildIndex, type IndexedIndicator } from '../search/searchEngine';
-import { indexTerritories, type TerritoryIndex } from './territories';
+import { indexTerritories, isAggregateCode, type TerritoryIndex } from './territories';
 
 export interface AsyncState<T> {
   data?: T;
@@ -31,12 +31,22 @@ export function useAsync<T>(fn: (() => Promise<T>) | null, deps: unknown[]): Asy
   return state;
 }
 
-/** Catalogo della World Bank (unica fonte collegata in questa fase), indicizzato per la ricerca. */
+/** Catalogo unificato di tutte le fonti collegate, indicizzato per la ricerca. */
 let catalogPromise: Promise<{ catalog: IndicatorMeta[]; index: IndexedIndicator[] }> | null = null;
 export function loadCatalog() {
-  catalogPromise ??= getProvider('worldbank')
-    .getCatalog()
-    .then((catalog) => ({ catalog, index: buildIndex(catalog) }))
+  catalogPromise ??= Promise.all(
+    activeProviders.map((p) =>
+      p.getCatalog().catch((e) => {
+        // la World Bank è indispensabile; le altre fonti possono mancare
+        if (p.id === 'worldbank') throw e;
+        return [] as IndicatorMeta[];
+      }),
+    ),
+  )
+    .then((lists) => {
+      const catalog = lists.flat();
+      return { catalog, index: buildIndex(catalog) };
+    })
     .catch((e) => {
       catalogPromise = null;
       throw e;
@@ -44,13 +54,22 @@ export function loadCatalog() {
   return catalogPromise;
 }
 export function useCatalog() {
-  return useAsync(loadCatalog, []);
+  const [version, setVersion] = useState(0);
+  useEffect(() => {
+    const onChange = () => {
+      catalogPromise = null;
+      setVersion((v) => v + 1);
+    };
+    window.addEventListener('geodata:catalog', onChange);
+    return () => window.removeEventListener('geodata:catalog', onChange);
+  }, []);
+  return useAsync(loadCatalog, [version]);
 }
 
 let territoriesPromise: Promise<TerritoryIndex> | null = null;
 export function loadTerritories() {
   territoriesPromise ??= getProvider('worldbank')
-    .getTerritories()
+    .getTerritories!()
     .then(indexTerritories)
     .catch((e) => {
       territoriesPromise = null;
@@ -90,8 +109,7 @@ export function computeStats(obs: Observation[], territories?: TerritoryIndex): 
     if (o.value == null) continue;
     first = first == null ? o.year : Math.min(first, o.year);
     last = last == null ? o.year : Math.max(last, o.year);
-    const t = territories?.byCode.get(o.geo);
-    if (territories && (!t || t.isAggregate)) continue;
+    if (territories && isAggregateCode(o.geo, territories)) continue;
     perYear.set(o.year, (perYear.get(o.year) ?? 0) + 1);
     geos.add(o.geo);
   }

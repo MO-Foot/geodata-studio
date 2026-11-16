@@ -1,4 +1,5 @@
 import { IconExternal } from '../components/Icons';
+import { RsfImporter } from '../components/RsfImporter';
 import { PageHeader } from '../components/Layout';
 import { sourceCatalog, type SourceInfo } from '../providers/registry';
 
@@ -21,7 +22,7 @@ export function Sources() {
           <h2>{STATUS_LABEL[g]}</h2>
           <div className="source-grid">
             {sourceCatalog.filter((s) => s.status === g).map((s) => (
-              <article key={s.id} className="source-card">
+              <article key={s.id} className={'source-card' + (s.importer ? ' wide' : '')}>
                 <div className="source-head">
                   <strong>{s.name}</strong>
                   <span className={`status status-${g.replace(' ', '-')}`}>{STATUS_LABEL[g]}</span>
@@ -29,6 +30,7 @@ export function Sources() {
                 <div className="muted small">{s.organization}</div>
                 <p>{s.scope}</p>
                 {s.notes && <p className="small muted">{s.notes}</p>}
+                {s.importer === 'rsf' && <RsfImporter />}
                 <div className="source-links">
                   <a href={s.url} target="_blank" rel="noreferrer" className="ext-link">Sito ufficiale <IconExternal /></a>
                   {s.apiUrl && <a href={s.apiUrl} target="_blank" rel="noreferrer" className="ext-link">Documentazione API <IconExternal /></a>}

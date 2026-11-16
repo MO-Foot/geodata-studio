@@ -70,6 +70,7 @@ export function toIndicatorMeta(raw: WbIndicatorRaw): IndicatorMeta {
     topics: (raw.topics ?? []).map((t) => (t.value ?? '').trim()).filter(Boolean),
     organization: raw.sourceOrganization?.trim() || undefined,
     dataset: raw.source?.value?.trim() || WB_DATASET,
+    datasetId: raw.source?.id?.trim() || '2',
     url: `https://data.worldbank.org/indicator/${encodeURIComponent(raw.id)}`,
   };
 }

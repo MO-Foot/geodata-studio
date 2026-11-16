@@ -8,6 +8,8 @@ import { PageHeader } from '../components/Layout';
 import { MetaCard, unitLabel } from '../components/MetaCard';
 import { exportCsv, slug } from '../lib/export';
 import { useCatalog, useDetails, useSeries, useSeriesStats, useTerritories } from '../lib/hooks';
+import { indParam, parseIndParam } from '../lib/indicatorRef';
+import { isAggregateCode, territoryName } from '../lib/territories';
 import { getProvider } from '../providers/registry';
 import type { ProviderId } from '../providers/types';
 import { search } from '../search/searchEngine';
@@ -18,7 +20,8 @@ const PAGE = 30;
 export function Explore() {
   const [params, setParams] = useSearchParams();
   const q = params.get('q') ?? '';
-  const selected = params.get('ind') ?? undefined;
+  const selectedRef = parseIndParam(params.get('ind'));
+  const selected = selectedRef ? indParam(selectedRef.provider, selectedRef.code) : undefined;
   const [input, setInput] = useState(q);
   const [topic, setTopic] = useState<string | null>(null);
   const [shown, setShown] = useState(PAGE);
@@ -42,9 +45,9 @@ export function Explore() {
     next.delete('ind');
     setParams(next);
   };
-  const select = (code: string) => {
+  const select = (value: string) => {
     const next = new URLSearchParams(params);
-    next.set('ind', code);
+    next.set('ind', value);
     setParams(next);
   };
 
@@ -77,7 +80,8 @@ export function Explore() {
             <button key={e} className="chip" onClick={() => runSearch(e)}>{e}</button>
           ))}
           <div className="muted small catalog-count">
-            Catalogo attivo: World Bank — World Development Indicators, {cat.data.catalog.length.toLocaleString('it-CH')} indicatori.
+            Cataloghi attivi: World Bank (WDI, Education Statistics, Worldwide Governance Indicators)
+            {cat.data.catalog.some((i) => i.provider === 'rsf') && ', RSF (file importati)'} — {cat.data.catalog.length.toLocaleString('it-CH')} indicatori.
           </div>
         </div>
       )}
@@ -104,10 +108,11 @@ export function Explore() {
             <ul className="result-list">
               {filtered.slice(0, shown).map(({ meta }) => (
                 <li key={meta.provider + meta.code}>
-                  <button className={'result' + (selected === meta.code ? ' selected' : '')} onClick={() => select(meta.code)}>
+                  <button className={'result' + (selected === indParam(meta.provider, meta.code) ? ' selected' : '')} onClick={() => select(indParam(meta.provider, meta.code))}>
                     <div className="result-top">
                       <span className="badge">{getProvider(meta.provider).shortName}</span>
                       <span className="code">{meta.code}</span>
+                      {meta.datasetId !== '2' && <span className="muted small">{meta.dataset}</span>}
                     </div>
                     <div className="result-name">{meta.name}</div>
                     {meta.description && <div className="result-desc">{meta.description}</div>}
@@ -124,7 +129,7 @@ export function Explore() {
             )}
           </section>
           <section className="detail">
-            {selected ? <IndicatorDetail provider="worldbank" code={selected} /> : <Empty title="Seleziona un indicatore">La scheda mostrerà fonte, unità, copertura, anni disponibili e avvertenze metodologiche.</Empty>}
+            {selectedRef ? <IndicatorDetail provider={selectedRef.provider} code={selectedRef.code} /> : <Empty title="Seleziona un indicatore">La scheda mostrerà fonte, unità, copertura, anni disponibili e avvertenze metodologiche.</Empty>}
           </section>
         </div>
       )}
@@ -143,7 +148,7 @@ function IndicatorDetail({ provider, code }: { provider: ProviderId; code: strin
   const aggregatesWithData = useMemo(() => {
     if (!series.data || !terr.data) return undefined;
     const s = new Set<string>();
-    series.data.observations.forEach((o) => o.value != null && terr.data!.byCode.get(o.geo)?.isAggregate && s.add(o.geo));
+    series.data.observations.forEach((o) => o.value != null && isAggregateCode(o.geo, terr.data!) && s.add(o.geo));
     return s.size;
   }, [series.data, terr.data]);
 
@@ -153,7 +158,7 @@ function IndicatorDetail({ provider, code }: { provider: ProviderId; code: strin
     for (let y = stats.firstYear; y <= stats.lastYear!; y++) years.push(y);
     const lines = PREVIEW.map((g) => {
       const byYear = new Map(series.data!.observations.filter((o) => o.geo === g).map((o) => [o.year, o.value]));
-      return { name: terr.data!.byCode.get(g)?.nameIt ?? g, values: years.map((y) => byYear.get(y) ?? null) };
+      return { name: territoryName(g, terr.data), values: years.map((y) => byYear.get(y) ?? null) };
     }).filter((l) => l.values.some((v) => v != null));
     return { years, lines };
   }, [series.data, terr.data, stats]);
@@ -167,8 +172,7 @@ function IndicatorDetail({ provider, code }: { provider: ProviderId; code: strin
     const rows: (string | number | null)[][] = [['codice_territorio', 'territorio', 'nome_fonte', 'aggregato', 'anno', 'valore']];
     for (const o of series.data.observations) {
       if (o.value == null) continue;
-      const t = terr.data?.byCode.get(o.geo);
-      rows.push([o.geo, t?.nameIt ?? o.geoNameSource, o.geoNameSource, t?.isAggregate ? 'sì' : 'no', o.year, o.value]);
+      rows.push([o.geo, territoryName(o.geo, terr.data, o.geoNameSource), o.geoNameSource, terr.data && isAggregateCode(o.geo, terr.data) ? 'sì' : 'no', o.year, o.value]);
     }
     exportCsv(rows, `${slug(d.code)}_${slug(d.name)}.csv`);
   };
@@ -176,8 +180,8 @@ function IndicatorDetail({ provider, code }: { provider: ProviderId; code: strin
   return (
     <div className="detail-inner">
       <div className="detail-actions">
-        <Link className="btn btn-primary" to={`/carte?ind=${encodeURIComponent(d.code)}`}>Crea una carta</Link>
-        <Link className="btn" to={`/grafici?ind=${encodeURIComponent(d.code)}`}>Crea un grafico</Link>
+        <Link className="btn btn-primary" to={`/carte?ind=${encodeURIComponent(indParam(d.provider, d.code))}`}>Crea una carta</Link>
+        <Link className="btn" to={`/grafici?ind=${encodeURIComponent(indParam(d.provider, d.code))}`}>Crea un grafico</Link>
         <button className="btn" onClick={downloadCsv} disabled={!series.data}><IconDownload /> CSV completo</button>
       </div>
       <MetaCard details={d} series={series.data} stats={stats} aggregatesWithData={aggregatesWithData} />

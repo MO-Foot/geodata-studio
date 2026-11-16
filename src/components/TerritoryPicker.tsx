@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { TerritoryIndex } from '../lib/territories';
+import { territoryName, type TerritoryIndex } from '../lib/territories';
 import { normalize } from '../search/searchEngine';
 
 /** Selezione multipla di paesi e aggregati, con ricerca per nome italiano, nome originale o codice. */
@@ -38,7 +38,7 @@ export function TerritoryPicker({
       <div className="chips">
         {selected.map((c) => (
           <button key={c} className="chip" onClick={() => toggle(c)} title="Rimuovi">
-            {territories.byCode.get(c)?.nameIt ?? c} <span aria-hidden>×</span>
+            {territoryName(c, territories)} <span aria-hidden>×</span>
           </button>
         ))}
         {!selected.length && <span className="muted small">Nessun territorio selezionato</span>}

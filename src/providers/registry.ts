@@ -1,9 +1,11 @@
 import type { DataProvider, ProviderId } from './types';
+import { rsfProvider } from './rsf/provider';
 import { worldBankProvider } from './worldbank/provider';
 
 /** Fonti attualmente collegate. Per aggiungerne una: implementare DataProvider e registrarla qui. */
 export const providers: Record<ProviderId, DataProvider> = {
   worldbank: worldBankProvider,
+  rsf: rsfProvider,
 };
 
 export const activeProviders = Object.values(providers);
@@ -20,6 +22,8 @@ export interface SourceInfo {
   url: string;
   apiUrl?: string;
   status: 'attiva' | 'prevista' | 'da valutare';
+  /** Fonte senza API: i file vengono importati dall'utente. */
+  importer?: 'rsf';
   notes?: string;
 }
 
@@ -27,13 +31,32 @@ export interface SourceInfo {
 export const sourceCatalog: SourceInfo[] = [
   {
     id: 'worldbank',
-    name: 'World Bank Open Data — World Development Indicators',
+    name: 'World Bank Open Data',
     organization: 'Banca Mondiale',
-    scope: 'Popolazione, economia, sviluppo, istruzione, salute, ambiente. Copertura mondiale, paesi e aggregati regionali, dal 1960.',
+    scope: 'Cataloghi collegati: World Development Indicators (popolazione, economia, sviluppo, salute, ambiente), Education Statistics (istruzione, incl. PISA fino al 2018) e Worldwide Governance Indicators (qualità delle istituzioni). Copertura mondiale, dal 1960.',
     url: 'https://data.worldbank.org/',
     apiUrl: 'https://datahelpdesk.worldbank.org/knowledgebase/articles/889392',
     status: 'attiva',
     notes: 'API pubblica senza chiave. Gli aggregati (Mondo, regioni, gruppi di reddito) sono calcolati dalla World Bank.',
+  },
+  {
+    id: 'rsf',
+    name: 'Indice mondiale della libertà di stampa (RSF)',
+    organization: 'Reporters sans frontières',
+    scope: '180 paesi e territori, pubblicato ogni anno dal 2002. Punteggio 0–100 e cinque indicatori parziali.',
+    url: 'https://rsf.org/en/index',
+    status: 'attiva',
+    importer: 'rsf',
+    notes: 'Nessuna API: scarica il file dell\'anno dal pulsante «Download this index» e importalo qui. Le condizioni d\'uso di RSF vietano il riutilizzo dei dati senza autorizzazione: per uso personale in classe; chiedere a RSF prima di ripubblicarli.',
+  },
+  {
+    id: 'epi',
+    name: 'Environmental Performance Index (EPI)',
+    organization: 'Yale University e Columbia University',
+    scope: 'Erede dell\'Environmental Sustainability Index. Edizione 2026: 177 paesi, 47 indicatori, 12 categorie. Biennale.',
+    url: 'https://epi.yale.edu/',
+    status: 'prevista',
+    notes: 'Licenza Creative Commons BY-NC-SA 4.0.',
   },
   {
     id: 'eurostat',
@@ -69,7 +92,7 @@ export const sourceCatalog: SourceInfo[] = [
     apiUrl: 'https://unstats.un.org/sdgapi/swagger/',
     status: 'prevista',
   },
-  { id: 'oecd', name: 'OECD Data Explorer', organization: 'OCSE', scope: 'Economia, società, ambiente nei paesi OCSE.', url: 'https://data-explorer.oecd.org/', status: 'da valutare' },
+  { id: 'oecd', name: 'OECD Data Explorer', organization: 'OCSE', scope: 'Economia, società, ambiente nei paesi OCSE. Necessario per i risultati PISA 2022 e 2025.', url: 'https://data-explorer.oecd.org/', status: 'prevista' },
   { id: 'owid', name: 'Our World in Data', organization: 'Global Change Data Lab / Università di Oxford', scope: 'Raccolte tematiche con serie storiche lunghe.', url: 'https://ourworldindata.org/', status: 'da valutare' },
   { id: 'fao', name: 'FAOSTAT', organization: 'FAO', scope: 'Agricoltura, alimentazione, uso del suolo.', url: 'https://www.fao.org/faostat/', status: 'da valutare' },
   { id: 'who', name: 'WHO Global Health Observatory', organization: 'Organizzazione mondiale della sanità', scope: 'Salute.', url: 'https://www.who.int/data/gho', status: 'da valutare' },

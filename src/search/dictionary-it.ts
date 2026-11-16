@@ -130,6 +130,17 @@ export const DICTIONARY: DictEntry[] = [
   { it: ['tass', 'percentual', 'quot'], en: ['rate', '%', 'share'] },
   { it: ['total'], en: ['total'] },
   { it: ['spese militar', 'militar', 'armat'], en: ['military'] },
+
+  // Libertà, istituzioni, apprendimento
+  { it: ['liberta'], en: ['freedom'] },
+  { it: ['stampa', 'giornalis', 'media', 'informazion'], en: ['press', 'media', 'journalist'], related: ['voice and accountability'] },
+  { it: ['corruzion'], en: ['corruption'] },
+  { it: ['governo', 'istituzion', 'democrazi', 'governance'], en: ['government effectiveness', 'voice and accountability', 'rule of law', 'political stability'] },
+  { it: ['pisa', 'ocse'], en: ['pisa'] },
+  { it: ['matematic'], en: ['mathematics'] },
+  { it: ['lettur', 'comprension'], en: ['reading'] },
+  { it: ['scienz'], en: ['science'] },
+  { it: ['competenz', 'apprendim', 'risultat'], en: ['learning', 'proficiency', 'mean performance'] },
 ];
 
 /** Parole da ignorare: articoli, preposizioni e riferimenti geografici generici. */
