@@ -89,11 +89,15 @@ export function selectCombination(rows: SdgDataRow[]): Selection {
   let best: [string, SdgDataRow[]] | undefined;
   let bestScore = -1;
   for (const [k, g] of groups) {
-    const dims = (JSON.parse(k) as [string, string][]).filter(([d]) => d !== 'Units');
+    const all = (JSON.parse(k) as [string, string][]).filter(([d]) => d !== 'Units');
+    // «Reporting Type»: G = dati armonizzati dall'ONU (confrontabili tra paesi), N = dati nazionali
+    const global = all.some(([d, v]) => d === 'Reporting Type' && v === 'G') ? 1 : 0;
+    const dims = all.filter(([d]) => d !== 'Reporting Type');
     const totals = dims.filter(([, v]) => TOTAL_CODES.has(v)).length;
     const allTotal = totals === dims.length ? 1 : 0;
-    // priorità: tutte «totale», poi numero di dimensioni «totale», poi quantità di dati
-    const score = allTotal * 1e9 + totals * 1e7 + new Set(g.map((r) => r.geoAreaCode)).size * 1e3 + g.length;
+    const valued = g.filter((r) => parseValue(r.value) != null);
+    // priorità: tutte «totale», poi numero di dimensioni «totale», poi dati armonizzati, poi quantità di dati
+    const score = allTotal * 1e11 + totals * 1e9 + global * 1e8 + new Set(valued.map((r) => r.geoAreaCode)).size * 1e3 + valued.length / 1e3;
     if (score > bestScore) { bestScore = score; best = [k, g]; }
   }
   if (!best) return { rows: [], chosen: {}, combinations: 0 };

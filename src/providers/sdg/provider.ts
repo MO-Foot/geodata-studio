@@ -9,8 +9,8 @@ import { GOALS_IT, m49ToGeo, parseValue, selectCombination, type SdgCodeList, ty
  * l'app ne sceglie UNA combinazione (preferibilmente i totali) e la dichiara nella scheda.
  */
 const BASE = `${PROXY_URL}/sdg/SDGAPI/v1/sdg`;
-const PAGE = 5000;
-const MAX_PAGES = 20;
+const PAGE = 10000;
+const MAX_PAGES = 30;
 
 async function getJson<T>(url: string): Promise<T> {
   const ctrl = new AbortController();
@@ -64,13 +64,14 @@ const describe = (lists: SdgCodeList[] | undefined, id: string, code: string) =>
 
 async function data(code: string): Promise<SdgSeries> {
   return cached(`sdg:data:${code}`, 1 * DAY, async () => {
-    const rows: SdgDataPage['data'] = [];
-    let first: SdgDataPage | undefined;
-    for (let page = 1; page <= MAX_PAGES; page++) {
-      const p = await getJson<SdgDataPage>(`${BASE}/Series/Data?seriesCode=${encodeURIComponent(code)}&pageSize=${PAGE}&page=${page}`);
-      first ??= p;
-      rows.push(...p.data);
-      if (page >= p.totalPages) break;
+    // prima pagina, poi le altre in parallelo (a gruppi di 4)
+    const url = (page: number) => `${BASE}/Series/Data?seriesCode=${encodeURIComponent(code)}&pageSize=${PAGE}&page=${page}`;
+    const first = await getJson<SdgDataPage>(url(1));
+    const rows: SdgDataPage['data'] = [...first.data];
+    const pages = Math.min(first.totalPages, MAX_PAGES);
+    for (let p = 2; p <= pages; p += 4) {
+      const batch = await Promise.all([p, p + 1, p + 2, p + 3].filter((x) => x <= pages).map((x) => getJson<SdgDataPage>(url(x))));
+      batch.forEach((b) => rows.push(...b.data));
     }
     const sel = selectCombination(rows);
     const observations: Observation[] = [];
@@ -86,13 +87,13 @@ async function data(code: string): Promise<SdgSeries> {
     }
     const unitCode = sel.chosen.Units;
     const chosen: Record<string, string> = {};
-    for (const [k, v] of Object.entries(sel.chosen)) if (k !== 'Units') chosen[k] = describe(first?.dimensions, k, v);
+    for (const [k, v] of Object.entries(sel.chosen)) if (k !== 'Units') chosen[k] = describe(first.dimensions, k, v);
     return {
       provider: 'sdg', code, observations, retrievedAt: new Date().toISOString(),
-      unit: unitCode ? describe(first?.attributes, 'Units', unitCode) : undefined,
+      unit: unitCode ? describe(first.attributes, 'Units', unitCode) : undefined,
       chosen, combinations: sel.combinations,
       sources: [...sources].slice(0, 5),
-      natures: [...natures].map((n) => describe(first?.attributes, 'Nature', n)),
+      natures: [...natures].map((n) => describe(first.attributes, 'Nature', n)),
     } satisfies SdgSeries;
   });
 }

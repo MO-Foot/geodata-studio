@@ -24,4 +24,14 @@ describe('ONU SDG', () => {
     expect(s.combinations).toBe(4);
     expect(s.chosen.Sex).toBe('BOTHSEX');
   });
+  it('preferisce i dati armonizzati (Reporting Type G) con area totale', () => {
+    const rows = [
+      row('4', 2000, '4.4', { Location: 'ALLAREA', 'Reporting Type': 'G' }),
+      row('4', 2000, 'NaN', { Location: 'RURAL', 'Reporting Type': 'G' }),
+      row('4', 2000, '73.4', { Location: 'URBAN', 'Reporting Type': 'G' }),
+      row('4', 2000, '5.0', { Location: 'ALLAREA', 'Reporting Type': 'N' }),
+    ];
+    const s = selectCombination(rows);
+    expect(s.rows.map((r) => r.value)).toEqual(['4.4']);
+  });
 });
