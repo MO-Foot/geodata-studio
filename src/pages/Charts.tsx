@@ -17,9 +17,10 @@ import { useSettings } from '../store/settings';
 
 const DEFAULT_TERRITORIES = ['WLD', 'CHE', 'ITA', 'DEU', 'FRA'];
 const DEFAULT_EUROPE = ['CH', 'IT', 'DE', 'FR', 'EU27_2020'];
+const DEFAULT_SWISS = ['CH', 'ct:21', 'ct:1', 'ct:25', 'ct:3'];
 
 function defaults(ind: IndicatorRef): ChartConfig {
-  return { indicator: ind, kind: 'linea', territories: ind.provider === 'eurostat' ? DEFAULT_EUROPE : DEFAULT_TERRITORIES, fromYear: null, toYear: null, year: null, topN: 15, rankingMode: 'primi', title: '' };
+  return { indicator: ind, kind: 'linea', territories: ind.provider === 'eurostat' ? DEFAULT_EUROPE : ind.provider === 'bfs' ? DEFAULT_SWISS : DEFAULT_TERRITORIES, fromYear: null, toYear: null, year: null, topN: 15, rankingMode: 'primi', title: '' };
 }
 
 export function Charts() {
@@ -125,11 +126,15 @@ export function Charts() {
     else {
       rows = rows.filter((r) => !r.agg);
       // regioni europee: la classifica confronta regioni dello stesso livello (NUTS 2 se disponibile)
-      if (regional && rows.some((r) => r.code.length === 4)) rows = rows.filter((r) => r.code.length === 4);
+      // Svizzera: Cantoni se presenti, altrimenti Comuni
+      if (cfg.indicator.provider === 'bfs') {
+        const pfx = rows.some((r) => r.code.startsWith('ct:')) ? 'ct:' : 'mun:';
+        rows = rows.filter((r) => r.code.startsWith(pfx));
+      } else if (regional && rows.some((r) => r.code.length === 4)) rows = rows.filter((r) => r.code.length === 4);
       rows.sort((a, b) => b.value - a.value);
       rows = cfg.rankingMode === 'primi' ? rows.slice(0, cfg.topN) : rows.slice(-cfg.topN).reverse();
     }
-    const mode = cfg.rankingMode === 'primi' ? `primi ${cfg.topN} paesi` : cfg.rankingMode === 'ultimi' ? `ultimi ${cfg.topN} paesi` : 'territori selezionati';
+    const mode = cfg.rankingMode === 'primi' ? `primi ${cfg.topN} ${regional ? 'territori' : 'paesi'}` : cfg.rankingMode === 'ultimi' ? `ultimi ${cfg.topN} ${regional ? 'territori' : 'paesi'}` : 'territori selezionati';
     return {
       option: barOption({ title, subtitle: [year, mode, unit].filter(Boolean).join(', '), sourceLines: lines, items: rows.map((r) => ({ name: r.name, value: r.value, highlight: r.code === 'CHE' })), unit }),
       csv: [['codice', 'territorio', 'anno', 'valore'], ...rows.map((r) => [r.code, r.name, year, r.value])],

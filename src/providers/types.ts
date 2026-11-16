@@ -6,7 +6,7 @@
 
 import type { GeoLevel } from '../geo/levels';
 
-export type ProviderId = 'worldbank' | 'rsf' | 'epi' | 'eurostat';
+export type ProviderId = 'worldbank' | 'rsf' | 'epi' | 'eurostat' | 'bfs';
 
 /** Voce del catalogo: ciò che la fonte dichiara di avere. Nessun dato inventato. */
 export interface IndicatorMeta {

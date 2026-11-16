@@ -1,5 +1,6 @@
 import type { DataProvider, ProviderId } from './types';
 import { epiProvider } from './epi/provider';
+import { bfsProvider } from './bfs/provider';
 import { eurostatProvider } from './eurostat/provider';
 import { rsfProvider } from './rsf/provider';
 import { worldBankProvider } from './worldbank/provider';
@@ -10,6 +11,7 @@ export const providers: Record<ProviderId, DataProvider> = {
   rsf: rsfProvider,
   epi: epiProvider,
   eurostat: eurostatProvider,
+  bfs: bfsProvider,
 };
 
 export const activeProviders = Object.values(providers);

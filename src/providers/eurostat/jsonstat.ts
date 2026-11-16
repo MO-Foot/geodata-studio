@@ -28,15 +28,15 @@ function codesOf(cat: { index: Record<string, number> | string[] }): string[] {
   return arr;
 }
 
-export function readCells(j: JsonStat, splitDim?: string): JsonStatCell[] {
+export function readCells(j: JsonStat, splitDim?: string, geoDim = 'geo', timeDim = 'time'): JsonStatCell[] {
   const codes = j.id.map((d) => codesOf(j.dimension[d].category));
-  const gi = j.id.indexOf('geo');
-  const ti = j.id.indexOf('time');
+  const gi = j.id.indexOf(geoDim);
+  const ti = j.id.indexOf(timeDim);
   const si = splitDim ? j.id.indexOf(splitDim) : -1;
-  if (gi < 0 || ti < 0) throw new Error('Risposta Eurostat senza dimensioni geo/tempo.');
+  if (gi < 0 || ti < 0) throw new Error('Risposta JSON-stat senza dimensioni territorio/tempo.');
   // le altre dimensioni devono avere un solo valore (fissato nella richiesta)
   j.id.forEach((d, k) => {
-    if (k !== gi && k !== ti && k !== si && j.size[k] > 1) throw new Error(`Filtro mancante sulla dimensione Eurostat «${d}».`);
+    if (k !== gi && k !== ti && k !== si && j.size[k] > 1) throw new Error(`Filtro mancante sulla dimensione «${d}».`);
   });
   const entries: [number, number][] = Array.isArray(j.value)
     ? j.value.map((v, i) => [i, v] as [number, number]).filter(([, v]) => typeof v === 'number')
@@ -55,6 +55,6 @@ export function readCells(j: JsonStat, splitDim?: string): JsonStatCell[] {
   return out;
 }
 
-export function geoLabels(j: JsonStat): Record<string, string> {
-  return j.dimension.geo?.category.label ?? {};
+export function geoLabels(j: JsonStat, geoDim = 'geo'): Record<string, string> {
+  return j.dimension[geoDim]?.category.label ?? {};
 }

@@ -140,6 +140,7 @@ export function Explore() {
 
 const PREVIEW_WORLD = ['WLD', 'CHE', 'ITA', 'DEU', 'FRA'];
 const PREVIEW_EUROPE = ['EU27_2020', 'CH', 'IT', 'DE', 'FR'];
+const PREVIEW_SWISS = ['CH', 'ct:21', 'mun:5192', 'mun:5002', 'mun:5113'];
 
 function IndicatorDetail({ provider, code }: { provider: ProviderId; code: string }) {
   const details = useDetails(provider, code);
@@ -158,10 +159,10 @@ function IndicatorDetail({ provider, code }: { provider: ProviderId; code: strin
     if (!series.data || !terr.data || !stats?.firstYear) return null;
     const years: number[] = [];
     for (let y = stats.firstYear; y <= stats.lastYear!; y++) years.push(y);
-    const preview = provider === 'eurostat' ? PREVIEW_EUROPE : PREVIEW_WORLD;
+    const preview = provider === 'eurostat' ? PREVIEW_EUROPE : provider === 'bfs' ? PREVIEW_SWISS : PREVIEW_WORLD;
     const lines = preview.map((g) => {
       const byYear = new Map(series.data!.observations.filter((o) => o.geo === g).map((o) => [o.year, o.value]));
-      return { name: provider === 'eurostat' ? series.data!.observations.find((o) => o.geo === g)?.geoNameSource ?? g : territoryName(g, terr.data), values: years.map((y) => byYear.get(y) ?? null) };
+      return { name: provider === 'eurostat' || provider === 'bfs' ? series.data!.observations.find((o) => o.geo === g)?.geoNameSource ?? g : territoryName(g, terr.data), values: years.map((y) => byYear.get(y) ?? null) };
     }).filter((l) => l.values.some((v) => v != null));
     return { years, lines };
   }, [series.data, terr.data, stats]);
