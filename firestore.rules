@@ -45,5 +45,24 @@ service cloud.firestore {
         && request.resource.data.visibility in ['privato', 'gruppo'];
       allow delete: if isMember() && resource.data.ownerUid == request.auth.uid;
     }
+
+    // Preferenze personali (es. disposizione della Dashboard): ognuno legge e scrive solo le proprie.
+    match /prefs/{uid} {
+      allow read, write: if isMember() && request.auth.uid == uid;
+    }
+
+    // Contatore delle visite, comune al gruppo: si può solo aumentare di 1.
+    match /stats/{key} {
+      allow read: if isMember();
+      allow create: if isMember()
+        && request.resource.data.count == 1
+        && request.resource.data.keys().hasOnly(['kind', 'ref', 'title', 'type', 'count', 'lastAt'])
+        && request.resource.data.kind in ['indicatore', 'progetto'];
+      allow update: if isMember()
+        && request.resource.data.count == resource.data.count + 1
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count', 'lastAt', 'title'])
+        && request.resource.data.title is string && request.resource.data.title.size() < 300;
+      allow delete: if isAdmin();
+    }
   }
 }

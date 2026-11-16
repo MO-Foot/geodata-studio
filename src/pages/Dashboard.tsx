@@ -1,112 +1,141 @@
-import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { IconChart, IconMap, IconSearch } from '../components/Icons';
+import { useEffect, useState, type ReactNode } from 'react';
+import { IndicatorPicker } from '../components/IndicatorPicker';
 import { PageHeader } from '../components/Layout';
-import { fmtDateTime } from '../lib/format';
-import { useCatalog } from '../lib/hooks';
-import { sourceCatalog } from '../providers/registry';
-import { CORE_CODES } from '../search/searchEngine';
-import { projectStore, type Project } from '../store/projects';
-import { COLLECTIONS } from '../collections';
+import { DEFAULT_LAYOUT, WIDGETS, infoOf, newId, type Widget } from '../dashboard/types';
+import {
+  CollectionsWidget, CompareWidget, EuropeWidget, FeaturedWidget, GroupWidget, RecentWidget, SearchWidget,
+  SwissWorldWidget, ThemesWidget, TicinoWidget, VisitedWidget,
+} from '../dashboard/widgets';
+import { useAuth } from '../firebase/auth';
+import { loadPref, savePref } from '../store/userPrefs';
 
-export function useProjects() {
-  const [list, setList] = useState<Project[]>([]);
-  useEffect(() => {
-    const load = () => projectStore.list().then(setList);
-    load();
-    window.addEventListener('geodata:projects', load);
-    return () => window.removeEventListener('geodata:projects', load);
-  }, []);
-  return list;
+export { projectHref, useProjects } from '../dashboard/widgets';
+
+const KEY = 'dashboard';
+
+function body(w: Widget): ReactNode {
+  switch (w.type) {
+    case 'cerca': return <SearchWidget />;
+    case 'recenti': return <RecentWidget />;
+    case 'gruppo': return <GroupWidget />;
+    case 'temi': return <ThemesWidget />;
+    case 'raccolte': return <CollectionsWidget />;
+    case 'visitati': return <VisitedWidget />;
+    case 'ch-mondo': return <SwissWorldWidget />;
+    case 'ch-ticino': return <TicinoWidget />;
+    case 'ch-europa': return <EuropeWidget />;
+    case 'indicatore': return <FeaturedWidget w={w} />;
+    case 'confronto': return <CompareWidget w={w} />;
+  }
 }
-
-export function projectHref(p: Project) {
-  return `${p.type === 'carta' ? '/carte' : '/grafici'}?progetto=${encodeURIComponent(p.id)}`;
-}
-
-const QUICK = ['SP.POP.TOTL', 'EN.POP.DNST', 'SP.URB.TOTL.IN.ZS', 'SP.DYN.LE00.IN', 'SP.DYN.TFRT.IN', 'NY.GDP.PCAP.CD', 'EG.FEC.RNEW.ZS', 'AG.LND.FRST.ZS'];
 
 export function Dashboard() {
-  const nav = useNavigate();
-  const [q, setQ] = useState('');
-  const projects = useProjects();
-  const cat = useCatalog();
-  const quick = cat.data ? QUICK.filter((c) => CORE_CODES.includes(c)).map((c) => cat.data!.catalog.find((i) => i.code === c)).filter((x) => !!x) : [];
-  const active = sourceCatalog.filter((s) => s.status === 'attiva');
-  const planned = sourceCatalog.filter((s) => s.status === 'prevista');
+  const auth = useAuth();
+  const [layout, setLayout] = useState<Widget[] | null>(null);
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState<Widget[]>([]);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (auth.status === 'loading') return;
+    loadPref<Widget[]>(KEY).then((l) => setLayout(l && l.length ? l : DEFAULT_LAYOUT)).catch(() => setLayout(DEFAULT_LAYOUT));
+  }, [auth.status]);
+
+  const current = editing ? draft : layout ?? [];
+  const start = () => { setDraft(layout ?? DEFAULT_LAYOUT); setEditing(true); setError(null); };
+  const finish = async () => {
+    setLayout(draft);
+    setEditing(false);
+    await savePref(KEY, draft).catch(() => setError('La disposizione è stata salvata solo in questo browser: il salvataggio online non è riuscito.'));
+  };
+  const move = (i: number, d: -1 | 1) => setDraft((l) => {
+    const j = i + d;
+    if (j < 0 || j >= l.length) return l;
+    const n = [...l];
+    [n[i], n[j]] = [n[j], n[i]];
+    return n;
+  });
+  const update = (id: string, p: Partial<Widget>) => setDraft((l) => l.map((w) => (w.id === id ? { ...w, ...p } : w)));
 
   return (
     <div className="page">
-      <PageHeader title="Dashboard" intro="Cerca un indicatore, costruisci una carta o un grafico, riprendi un progetto salvato." />
+      <PageHeader
+        title="Dashboard"
+        intro="La tua scrivania: scegli tu quali blocchi mostrare e in che ordine."
+        actions={editing ? (
+          <>
+            <button className="btn" onClick={() => setDraft(DEFAULT_LAYOUT)}>Ripristina predefinita</button>
+            <button className="btn" onClick={() => setEditing(false)}>Annulla</button>
+            <button className="btn btn-primary" onClick={finish}>Fatto</button>
+          </>
+        ) : (
+          <button className="btn" onClick={start}>Modifica dashboard</button>
+        )}
+      />
+      {error && <p className="error-text small">{error}</p>}
 
-      <form className="search-input large" onSubmit={(e) => { e.preventDefault(); if (q.trim()) nav(`/esplora?q=${encodeURIComponent(q.trim())}`); }}>
-        <IconSearch />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Che cosa stai cercando? Es. popolazione urbana, emissioni di CO2…" />
-        <button className="btn btn-primary" type="submit">Cerca</button>
-      </form>
-
-      <div className="dash-grid">
-        <section className="panel">
-          <div className="panel-title">Progetti recenti</div>
-          {projects.length === 0 ? (
-            <p className="muted">Ancora nessun progetto. Le carte e i grafici che salvi nel laboratorio compaiono qui.</p>
-          ) : (
-            <ul className="project-list">
-              {projects.slice(0, 8).map((p) => (
-                <li key={p.id}>
-                  <Link to={projectHref(p)}>
-                    {p.type === 'carta' ? <IconMap /> : <IconChart />}
-                    <span className="grow">{p.title}{projectStore.shared && p.ownerUid && p.ownerUid !== projectStore.currentUid && <span className="muted small">, di {p.ownerName}</span>}</span>
-                    <span className="muted small">{fmtDateTime(p.updatedAt)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-          {projects.length > 8 && <Link to="/archivio" className="small">Apri l'archivio completo</Link>}
-        </section>
-
-        <div className="dash-side">
-          <section className="panel">
-            <div className="panel-title">Indicatori di partenza</div>
-            {cat.loading && <p className="muted">Caricamento del catalogo…</p>}
-            {cat.error && <p className="error-text">{cat.error}</p>}
-            <ul className="quick-list">
-              {quick.map((i) => (
-                <li key={i.code}>
-                  <span className="grow">{i.name}</span>
-                  <Link className="btn btn-small" to={`/esplora?q=${encodeURIComponent(i.code)}&ind=${encodeURIComponent(i.code)}`}>Scheda</Link>
-                  <Link className="btn btn-small" to={`/carte?ind=${encodeURIComponent(i.code)}`}>Carta</Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {COLLECTIONS.map((c) => (
-            <section className="panel" key={c.id}>
-              <div className="panel-title">Raccolta: {c.name.toLowerCase()}</div>
-              <p className="small muted">{c.description}</p>
-              <ul className="quick-list">
-                {c.indicators.map((i) => (
-                  <li key={i.code}>
-                    <span className="grow">{i.label}<span className="muted small">, {i.unit}</span></span>
-                    <Link className="btn btn-small" to={`/grafici?ind=${encodeURIComponent(i.code)}`}>Grafico</Link>
-                    <Link className="btn btn-small" to={`/carte?ind=${encodeURIComponent(i.code)}`}>Carta</Link>
-                  </li>
-                ))}
-              </ul>
-              <Link className="btn btn-primary btn-small" to={`/grafici/confronto?raccolta=${c.id}`}>Confronta i paesi su tutti gli indicatori</Link>
-            </section>
+      {editing && (
+        <section className="widget-catalog">
+          <div className="panel-title">Aggiungi un blocco</div>
+          {(['Base', 'Focus Svizzera', 'Dati'] as const).map((g) => (
+            <div key={g} className="widget-catalog-group">
+              <div className="muted small">{g}</div>
+              <div className="widget-catalog-grid">
+                {WIDGETS.filter((w) => w.group === g).map((w) => {
+                  const present = draft.some((d) => d.type === w.type);
+                  return (
+                    <div key={w.type} className={'widget-card' + (present && !w.multiple ? ' present' : '')}>
+                      <strong>{w.label}</strong>
+                      <span className="small muted">{w.description}</span>
+                      <button className="btn btn-small" disabled={present && !w.multiple}
+                        onClick={() => setDraft((l) => [...l, { id: newId(), type: w.type, ...(w.type === 'indicatore' ? { mode: 'classifica' as const } : {}) }])}>
+                        {present && !w.multiple ? 'Già presente' : 'Aggiungi'}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           ))}
+        </section>
+      )}
 
-          <section className="panel">
-            <div className="panel-title">Fonti</div>
-            <p className="small">Collegate: {active.map((s) => s.name).join(', ')}.</p>
-            <p className="small muted">In preparazione: {planned.map((s) => s.name.split(' (')[0].split(' —')[0]).join(', ')}.</p>
-            <Link to="/fonti" className="small">Vedi tutte le fonti</Link>
-          </section>
-        </div>
+      {!layout && <p className="muted">Caricamento della dashboard…</p>}
+      <div className={'widget-grid' + (editing ? ' editing' : '')}>
+        {current.map((w, i) => {
+          const info = infoOf(w.type);
+          if (!info) return null;
+          return (
+            <section key={w.id} className={'panel widget' + (info.wide ? ' wide' : '')}>
+              {(w.type !== 'cerca' || editing) && (
+                <div className="widget-head">
+                  <div className="panel-title">{info.label}</div>
+                  {editing && (
+                    <div className="widget-tools">
+                      <button className="btn btn-small" onClick={() => move(i, -1)} disabled={i === 0} aria-label="Sposta prima">↑</button>
+                      <button className="btn btn-small" onClick={() => move(i, 1)} disabled={i === current.length - 1} aria-label="Sposta dopo">↓</button>
+                      <button className="btn btn-small" onClick={() => setDraft((l) => l.filter((x) => x.id !== w.id))}>Rimuovi</button>
+                    </div>
+                  )}
+                </div>
+              )}
+              {editing && (w.type === 'indicatore' || w.type === 'confronto') && (
+                <div className="widget-config">
+                  <IndicatorPicker value={w.indicator} onChange={(r) => update(w.id, { indicator: r })} />
+                  {w.type === 'indicatore' && (
+                    <select className="input" value={w.mode ?? 'classifica'} onChange={(e) => update(w.id, { mode: e.target.value as Widget['mode'] })}>
+                      <option value="classifica">Classifica: primi 10 (Svizzera evidenziata)</option>
+                      <option value="andamento">Andamento della Svizzera nel tempo</option>
+                    </select>
+                  )}
+                </div>
+              )}
+              {editing && !['indicatore', 'confronto', 'cerca'].includes(w.type) ? <p className="muted small">{info.description}</p> : body(w)}
+            </section>
+          );
+        })}
       </div>
+      {editing && current.length === 0 && <p className="muted">La dashboard è vuota: aggiungi un blocco dall'elenco qui sopra.</p>}
     </div>
   );
 }

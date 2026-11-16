@@ -13,6 +13,7 @@ import { isAggregateCode, territoryName } from '../lib/territories';
 import { getProvider } from '../providers/registry';
 import type { ProviderId } from '../providers/types';
 import { search } from '../search/searchEngine';
+import { useTrackIndicator } from '../store/stats';
 import { AGENDA_TILES, ALL_TILES, PROVIDER_ORDER, SCALE_TILES, SDG_COLORS, THEME_TILES, tileContent, type Tile } from '../explore/themes';
 import type { IndicatorMeta } from '../providers/types';
 
@@ -182,6 +183,7 @@ const PREVIEW_SWISS = ['CH', 'ct:21', 'mun:5192', 'mun:5002', 'mun:5113'];
 
 function IndicatorDetail({ provider, code }: { provider: ProviderId; code: string }) {
   const details = useDetails(provider, code);
+  useTrackIndicator(details.data);
   const series = useSeries(provider, code);
   const terr = useTerritories();
   const stats = useSeriesStats(series.data, terr.data);

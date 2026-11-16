@@ -4,6 +4,7 @@ import { Empty, ErrorBox, Loading } from '../components/Feedback';
 import { IconDownload, IconSave } from '../components/Icons';
 import { IndicatorPicker } from '../components/IndicatorPicker';
 import { InfoButton } from '../components/InfoButton';
+import { trackProject, useTrackIndicator } from '../store/stats';
 import { PageHeader } from '../components/Layout';
 import { sourceLines } from '../lib/attribution';
 import { computeBreaks, METHOD_LABELS, PALETTES, paletteColors, type ClassMethod, type PaletteId } from '../lib/classify';
@@ -54,6 +55,7 @@ export function MapLab() {
     if (pid) {
       projectStore.get(pid).then((p) => {
         if (p?.type === 'carta') {
+          trackProject(p);
           setProjectId(p.id);
           setProjectOwner(p.ownerUid);
           setCfg(p.config);
@@ -68,6 +70,7 @@ export function MapLab() {
 
   const terr = useTerritories();
   const details = useDetails(cfg?.indicator.provider, cfg?.indicator.code);
+  useTrackIndicator(details.data);
   const series = useSeries(cfg?.indicator.provider, cfg?.indicator.code);
 
   // Livello geografico: quelli offerti dall'indicatore (paesi per le fonti mondiali)
