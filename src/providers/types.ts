@@ -4,7 +4,7 @@
  * e viene registrata in providers/registry.ts.
  */
 
-export type ProviderId = 'worldbank' | 'rsf';
+export type ProviderId = 'worldbank' | 'rsf' | 'epi';
 
 /** Voce del catalogo: ciò che la fonte dichiara di avere. Nessun dato inventato. */
 export interface IndicatorMeta {

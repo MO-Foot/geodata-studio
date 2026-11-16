@@ -81,6 +81,7 @@ export function Explore() {
           ))}
           <div className="muted small catalog-count">
             Cataloghi attivi: World Bank (WDI, Education Statistics, Worldwide Governance Indicators)
+            {cat.data.catalog.some((i) => i.provider === 'epi') && ', Environmental Performance Index 2026'}
             {cat.data.catalog.some((i) => i.provider === 'rsf') && ', RSF (file importati)'} — {cat.data.catalog.length.toLocaleString('it-CH')} indicatori.
           </div>
         </div>

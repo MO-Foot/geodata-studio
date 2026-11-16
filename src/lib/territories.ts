@@ -60,7 +60,7 @@ export function indexTerritories(list: Territory[]): TerritoryIndex {
 }
 
 /** Gruppi di paesi usati da fonti diverse dalla World Bank (es. RSF). */
-const EXTRA_GROUPS = new Set(['OECS']);
+const EXTRA_GROUPS = new Set(['OECS', 'WLD']);
 const EXTRA_NAMES: Record<string, string> = {
   OECS: 'Organizzazione degli Stati dei Caraibi orientali',
   CTU: 'Cipro del Nord',

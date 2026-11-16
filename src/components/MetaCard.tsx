@@ -119,7 +119,7 @@ export function MetaCard({
         <div className="caveat">
           <IconWarning />
           <div>
-            <strong>Limitazioni e avvertenze (dalla fonte)</strong>
+            <strong>Limitazioni e avvertenze</strong>
             <p>{details.limitations}</p>
           </div>
         </div>

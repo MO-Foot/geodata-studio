@@ -1,4 +1,5 @@
 import type { DataProvider, ProviderId } from './types';
+import { epiProvider } from './epi/provider';
 import { rsfProvider } from './rsf/provider';
 import { worldBankProvider } from './worldbank/provider';
 
@@ -6,6 +7,7 @@ import { worldBankProvider } from './worldbank/provider';
 export const providers: Record<ProviderId, DataProvider> = {
   worldbank: worldBankProvider,
   rsf: rsfProvider,
+  epi: epiProvider,
 };
 
 export const activeProviders = Object.values(providers);
@@ -53,10 +55,10 @@ export const sourceCatalog: SourceInfo[] = [
     id: 'epi',
     name: 'Environmental Performance Index (EPI)',
     organization: 'Yale University e Columbia University',
-    scope: 'Erede dell\'Environmental Sustainability Index. Edizione 2026: 177 paesi, 47 indicatori, 12 categorie. Biennale.',
+    scope: 'Erede dell\'Environmental Sustainability Index (2000–2005). Edizione 2026: 177 paesi; indice complessivo, 3 obiettivi, 12 categorie e 47 indicatori. Biennale.',
     url: 'https://epi.yale.edu/',
-    status: 'prevista',
-    notes: 'Licenza Creative Commons BY-NC-SA 4.0.',
+    status: 'attiva',
+    notes: 'Dati dai file ufficiali di epi.yale.edu/downloads, inclusi nell\'app. Licenza CC BY-NC-SA 4.0: citare la fonte, uso non commerciale. Prossima edizione prevista nel 2028.',
   },
   {
     id: 'eurostat',

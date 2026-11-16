@@ -137,6 +137,7 @@ export const DICTIONARY: DictEntry[] = [
   { it: ['corruzion'], en: ['corruption'] },
   { it: ['governo', 'istituzion', 'democrazi', 'governance'], en: ['government effectiveness', 'voice and accountability', 'rule of law', 'political stability'] },
   { it: ['pisa', 'ocse'], en: ['pisa'] },
+  { it: ['performance ambiental', 'epi'], en: ['environmental performance'] },
   { it: ['matematic'], en: ['mathematics'] },
   { it: ['lettur', 'comprension'], en: ['reading'] },
   { it: ['scienz'], en: ['science'] },

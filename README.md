@@ -45,3 +45,9 @@ Le API World Bank non accettano richieste dirette dal browser (CORS). La cartell
 - Pubblicazione: dashboard Cloudflare → Workers & Pages → Create → Worker `geodata-proxy` → *Edit code* → incollare `proxy/worker.js` → *Deploy*.
 - L'indirizzo del Worker va indicato in `VITE_PROXY_URL` nel workflow `.github/workflows/deploy.yml`.
 - Test locale: `node proxy/test.mjs`.
+
+## Dati inclusi
+
+- `public/data/epi-2026.json`: Environmental Performance Index 2026, generato con `scripts/build_epi.py` dai file ufficiali di https://epi.yale.edu/downloads.
+  Wendling, Z. A., Emerson, J. W., Esty, D. C., de Sherbinin, A., Block, S., et al. (2026). *2026 Environmental Performance Index*. New Haven, CT: Yale Center for Environmental Law & Policy. Licenza CC BY-NC-SA 4.0.
+- L'Indice RSF della libertà di stampa **non** è incluso nel repository: le condizioni d'uso di RSF non ne consentono la ridistribuzione. Va importato dall'utente nella pagina Fonti.
