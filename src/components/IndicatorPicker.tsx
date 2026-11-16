@@ -36,7 +36,8 @@ export function IndicatorPicker({ value, onChange }: { value?: IndicatorRef; onC
     const key = value ? `${value.provider}:${value.code}` : '';
     const own = THEME_TILES.find((t) => tileContent(t, catalog, index).featured.some((m) => metaKey(m) === key));
     if (own) return { title: `Altri indicatori di base: ${own.label}`, items: tileContent(own, catalog, index).featured.filter((m) => metaKey(m) !== key) };
-    return null;
+    // nessun indicatore scelto: i primi indicatori di base di ogni tema
+    return { title: 'Indicatori più usati (uno o due per tema)', items: THEME_TILES.flatMap((t) => tileContent(t, catalog, index).featured.slice(0, 2)).filter((m, i, arr) => arr.findIndex((x) => metaKey(x) === metaKey(m)) === i) };
   }, [cat.data, theme, value]);
   const items = q.trim() ? hits : suggestions?.items ?? [];
 

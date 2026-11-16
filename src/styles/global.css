@@ -433,3 +433,5 @@ input[type='range'] { width: 100%; accent-color: var(--lake); }
 .profile-table .few { font-size: 11px; color: var(--ochre); }
 .profile-table .actions { white-space: nowrap; }
 .profile-table .actions .btn + .btn { margin-left: 4px; }
+/* l'elenco dei suggerimenti si apre dentro il pannello (non viene tagliato) */
+.picker-list { position: static; margin-top: 6px; box-shadow: 0 4px 14px rgba(29, 42, 48, 0.10); }
