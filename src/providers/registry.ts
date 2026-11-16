@@ -1,6 +1,7 @@
 import type { DataProvider, ProviderId } from './types';
 import { epiProvider } from './epi/provider';
 import { bfsProvider } from './bfs/provider';
+import { sdgProvider } from './sdg/provider';
 import { eurostatProvider } from './eurostat/provider';
 import { rsfProvider } from './rsf/provider';
 import { worldBankProvider } from './worldbank/provider';
@@ -12,6 +13,7 @@ export const providers: Record<ProviderId, DataProvider> = {
   epi: epiProvider,
   eurostat: eurostatProvider,
   bfs: bfsProvider,
+  sdg: sdgProvider,
 };
 
 export const activeProviders = Object.values(providers);
@@ -80,7 +82,8 @@ export const sourceCatalog: SourceInfo[] = [
     scope: 'Svizzera, Cantoni e Comuni.',
     url: 'https://www.bfs.admin.ch/',
     apiUrl: 'https://www.pxweb.bfs.admin.ch/',
-    status: 'prevista',
+    status: 'attiva',
+    notes: 'Collegati indicatori per Cantoni e Comuni: popolazione, densità, superficie, stranieri, nati all\'estero, classi d\'età, impieghi per settore. Confini: UST GEOSTAT 2026.',
   },
   {
     id: 'unsd',
@@ -97,7 +100,8 @@ export const sourceCatalog: SourceInfo[] = [
     scope: 'Indicatori degli Obiettivi di sviluppo sostenibile (Agenda 2030).',
     url: 'https://unstats.un.org/sdgs/dataportal',
     apiUrl: 'https://unstats.un.org/sdgapi/swagger/',
-    status: 'prevista',
+    status: 'attiva',
+    notes: 'Tutte le serie della banca dati ONU, per paese. Se una serie è suddivisa per sesso, età o area, l\'app mostra una sola combinazione (di preferenza i totali) e lo dichiara nella scheda.',
   },
   { id: 'oecd', name: 'OECD Data Explorer', organization: 'OCSE', scope: 'Economia, società, ambiente nei paesi OCSE. Necessario per i risultati PISA 2022 e 2025.', url: 'https://data-explorer.oecd.org/', status: 'prevista' },
   { id: 'owid', name: 'Our World in Data', organization: 'Global Change Data Lab / Università di Oxford', scope: 'Raccolte tematiche con serie storiche lunghe.', url: 'https://ourworldindata.org/', status: 'da valutare' },
