@@ -17,14 +17,18 @@ Nessun servizio esterno a pagamento, nessuna chiave segreta. Il server deve pote
 (HTTPS) verso `api.worldbank.org` e `unstats.un.org`. Le altre fonti (Eurostat, UST, confini GISCO)
 sono chiamate direttamente dal browser degli utenti.
 
-## 1. Scaricare il codice
+## 1. Copiare il codice sul server
+
+Il codice viene consegnato come pacchetto `geodata-studio.zip` (il repository non è pubblico).
+Copiarlo sul server e scompattarlo:
 
 ```bash
-git clone https://github.com/MO-Foot/geodata-studio.git
+unzip geodata-studio.zip
 cd geodata-studio
 ```
 
 `docker compose` compila l'immagine direttamente da questo codice (non serve nessun registro).
+Il codice è riservato: non pubblicarlo né ridistribuirlo.
 
 ## 2. Avviare il container
 
@@ -70,8 +74,10 @@ Variabili utili:
 
 ## 4. Aggiornare
 
+Con un nuovo pacchetto `.zip`: scompattarlo al posto del precedente (la cartella dei dati è fuori, nel volume) e
+
 ```bash
-git pull && docker compose up -d --build
+docker compose up -d --build
 ```
 
 Il database non viene toccato dagli aggiornamenti (le tabelle si creano/estendono da sole).
