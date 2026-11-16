@@ -5,6 +5,8 @@ import { localProjects, projectStore } from '../store/projects';
 import { fb, fbError, firebaseEnabled } from './app';
 import { ADMIN_UID } from './config';
 import { FirestoreProjectStore } from './projects';
+import { api, serverMode } from '../server/api';
+import { ServerProjectStore } from '../server/projects';
 
 export interface Member {
   uid: string;
@@ -28,7 +30,26 @@ export function isAdminUid(uid: string | null | undefined) {
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<AuthState>(firebaseEnabled ? { status: 'loading' } : { status: 'local' });
+  const [state, setState] = useState<AuthState>(firebaseEnabled || serverMode ? { status: 'loading' } : { status: 'local' });
+
+  // Modalità server proprio: la sessione è un cookie gestito dal server
+  useEffect(() => {
+    if (!serverMode) return;
+    const check = async () => {
+      try {
+        const member = await api<Member>('GET', '/me');
+        projectStore.setBackend(new ServerProjectStore(member.uid));
+        setState({ status: 'ready', member });
+      } catch (e) {
+        projectStore.setBackend(localProjects);
+        const status = (e as { status?: number }).status;
+        setState(status === 401 ? { status: 'signedOut' } : { status: 'error', message: (e as Error).message });
+      }
+    };
+    void check();
+    window.addEventListener('geodata:auth', check);
+    return () => window.removeEventListener('geodata:auth', check);
+  }, []);
 
   useEffect(() => {
     if (!firebaseEnabled) return;
@@ -73,5 +94,22 @@ export function useAuth() {
 
 // eslint-disable-next-line react-refresh/only-export-components
 export async function logout() {
+  if (serverMode) {
+    await api('POST', '/logout').catch(() => undefined);
+    window.dispatchEvent(new Event('geodata:auth'));
+    return;
+  }
   if (firebaseEnabled) await signOut(fb().auth);
+}
+
+/** Accesso con email e password (Firebase o server proprio). */
+// eslint-disable-next-line react-refresh/only-export-components
+export async function login(email: string, password: string) {
+  if (serverMode) {
+    await api('POST', '/login', { email, password });
+    window.dispatchEvent(new Event('geodata:auth'));
+    return;
+  }
+  const { signInWithEmailAndPassword } = await import('firebase/auth');
+  await signInWithEmailAndPassword(fb().auth, email, password);
 }

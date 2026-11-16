@@ -468,3 +468,13 @@ input[type='range'] { width: 100%; accent-color: var(--lake); }
 .featured-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .featured-name { font-weight: 600; color: var(--ink); }
 @media (max-width: 1100px) { .widget-grid { grid-template-columns: 1fr; } }
+.widget-grid.editing .widget { cursor: grab; }
+.widget-grid.editing .widget input, .widget-grid.editing .widget select, .widget-grid.editing .widget button { cursor: auto; }
+.widget.dragging { opacity: .4; }
+.widget.drag-over { outline: 2px solid var(--lake) !important; outline-offset: 3px; background: var(--lake-wash); }
+.drag-handle { color: var(--muted); margin-right: 8px; font-size: 16px; }
+.widget-grid.editing .widget { cursor: grab; }
+.widget-grid.editing .widget input, .widget-grid.editing .widget select, .widget-grid.editing .widget button { cursor: auto; }
+.widget.dragging { opacity: .4; }
+.widget.drag-over { outline: 2px solid var(--lake) !important; outline-offset: 3px; background: var(--lake-wash); }
+.drag-handle { color: var(--muted); margin-right: 8px; font-size: 16px; }

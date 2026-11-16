@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { sendPasswordResetEmail, signInWithEmailAndPassword } from 'firebase/auth';
+import { sendPasswordResetEmail } from 'firebase/auth';
+import { serverMode } from '../server/api';
 import { fb, fbError } from '../firebase/app';
-import { logout } from '../firebase/auth';
+import { login, logout } from '../firebase/auth';
 
 /** Accesso con email e password create dall'amministratore. */
 export function Login({ inactiveEmail, error }: { inactiveEmail?: string; error?: string }) {
@@ -15,14 +16,18 @@ export function Login({ inactiveEmail, error }: { inactiveEmail?: string; error?
     setBusy(true);
     setMsg(null);
     try {
-      await signInWithEmailAndPassword(fb().auth, email.trim(), password);
+      await login(email.trim(), password);
     } catch (err) {
-      setMsg({ ok: false, text: fbError(err) });
+      setMsg({ ok: false, text: serverMode ? (err as Error).message : fbError(err) });
     }
     setBusy(false);
   };
 
   const reset = async () => {
+    if (serverMode) {
+      setMsg({ ok: true, text: 'Chiedi all\'amministratore del gruppo di materia: può impostarti una nuova password dalla pagina Amministrazione.' });
+      return;
+    }
     if (!email.trim()) {
       setMsg({ ok: false, text: 'Scrivi prima il tuo indirizzo email, poi premi di nuovo «Password dimenticata».' });
       return;

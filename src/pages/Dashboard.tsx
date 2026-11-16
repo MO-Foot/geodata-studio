@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { memo, useEffect, useState, type ReactNode } from 'react';
 import { IndicatorPicker } from '../components/IndicatorPicker';
 import { PageHeader } from '../components/Layout';
 import { DEFAULT_LAYOUT, WIDGETS, infoOf, newId, type Widget } from '../dashboard/types';
@@ -29,12 +29,31 @@ function body(w: Widget): ReactNode {
   }
 }
 
+/** Il contenuto di un blocco si ridisegna solo se cambia il blocco stesso (non quando si spostano gli altri). */
+const WidgetBody = memo(function WidgetBody({ w }: { w: Widget }) {
+  return <>{body(w)}</>;
+});
+
 export function Dashboard() {
   const auth = useAuth();
   const [layout, setLayout] = useState<Widget[] | null>(null);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<Widget[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [overId, setOverId] = useState<string | null>(null);
+  const dropOn = (targetId: string) => {
+    if (!dragId || dragId === targetId) return;
+    setDraft((l) => {
+      const from = l.findIndex((x) => x.id === dragId);
+      const to = l.findIndex((x) => x.id === targetId);
+      if (from < 0 || to < 0) return l;
+      const n = [...l];
+      const [moved] = n.splice(from, 1);
+      n.splice(to, 0, moved);
+      return n;
+    });
+  };
 
   useEffect(() => {
     if (auth.status === 'loading') return;
@@ -46,7 +65,7 @@ export function Dashboard() {
   const finish = async () => {
     setLayout(draft);
     setEditing(false);
-    await savePref(KEY, draft).catch(() => setError('La disposizione è stata salvata solo in questo browser: il salvataggio online non è riuscito.'));
+    await savePref(KEY, draft).catch((e) => setError(/permission/i.test(String((e as Error)?.message)) ? 'Disposizione salvata solo in questo browser: per salvarla sul tuo account vanno pubblicate le nuove regole di Firebase.' : 'La disposizione è stata salvata solo in questo browser: il salvataggio online non è riuscito.'));
   };
   const move = (i: number, d: -1 | 1) => setDraft((l) => {
     const j = i + d;
@@ -61,7 +80,7 @@ export function Dashboard() {
     <div className="page">
       <PageHeader
         title="Dashboard"
-        intro="La tua scrivania: scegli tu quali blocchi mostrare e in che ordine."
+        intro={editing ? 'Trascina i blocchi per riordinarli, aggiungine dal catalogo o rimuovili. Poi premi «Fatto».' : 'La tua scrivania: scegli tu quali blocchi mostrare e in che ordine.'}
         actions={editing ? (
           <>
             <button className="btn" onClick={() => setDraft(DEFAULT_LAYOUT)}>Ripristina predefinita</button>
@@ -106,10 +125,18 @@ export function Dashboard() {
           const info = infoOf(w.type);
           if (!info) return null;
           return (
-            <section key={w.id} className={'panel widget' + (info.wide ? ' wide' : '')}>
+            <section
+              key={w.id}
+              className={'panel widget' + (info.wide ? ' wide' : '') + (dragId === w.id ? ' dragging' : '') + (overId === w.id && dragId !== w.id ? ' drag-over' : '')}
+              draggable={editing}
+              onDragStart={(e) => { if (!editing) return; setDragId(w.id); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', w.id); }}
+              onDragOver={(e) => { if (!dragId) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; if (overId !== w.id) setOverId(w.id); }}
+              onDrop={(e) => { e.preventDefault(); dropOn(w.id); setDragId(null); setOverId(null); }}
+              onDragEnd={() => { setDragId(null); setOverId(null); }}
+            >
               {(w.type !== 'cerca' || editing) && (
                 <div className="widget-head">
-                  <div className="panel-title">{info.label}</div>
+                  <div className="panel-title">{editing && <span className="drag-handle" aria-hidden>⠿</span>}{info.label}</div>
                   {editing && (
                     <div className="widget-tools">
                       <button className="btn btn-small" onClick={() => move(i, -1)} disabled={i === 0} aria-label="Sposta prima">↑</button>
@@ -130,7 +157,7 @@ export function Dashboard() {
                   )}
                 </div>
               )}
-              {editing && !['indicatore', 'confronto', 'cerca'].includes(w.type) ? <p className="muted small">{info.description}</p> : body(w)}
+              {editing && !['indicatore', 'confronto'].includes(w.type) ? <p className="muted small">{info.description}</p> : <WidgetBody w={w} />}
             </section>
           );
         })}

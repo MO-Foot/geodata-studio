@@ -4,6 +4,7 @@ import type { Project } from './projects';
 import { collection, doc, getDocs, increment, limit, orderBy, query, serverTimestamp, setDoc } from 'firebase/firestore';
 import { fb, firebaseEnabled } from '../firebase/app';
 import { projectStore } from './projects';
+import { api, serverMode } from '../server/api';
 
 /**
  * Contatore delle aperture di indicatori e progetti condivisi, comune a tutto il gruppo (stats/{chiave}).
@@ -32,6 +33,10 @@ export function trackView(v: Omit<ViewStat, 'key' | 'count'>) {
   const now = Date.now();
   if ((recent.get(key) ?? 0) > now - 10 * 60_000) return;
   recent.set(key, now);
+  if (serverMode && projectStore.currentUid) {
+    void api('POST', '/stats/view', { kind: v.kind, ref: v.ref, title: v.title, type: v.type }).catch(() => undefined);
+    return;
+  }
   if (firebaseEnabled && projectStore.currentUid) {
     void setDoc(doc(fb().db, 'stats', key), { kind: v.kind, ref: v.ref, title: v.title, ...(v.type ? { type: v.type } : {}), count: increment(1), lastAt: serverTimestamp() }, { merge: true }).catch(() => undefined);
     return;
@@ -47,6 +52,7 @@ export function trackView(v: Omit<ViewStat, 'key' | 'count'>) {
 }
 
 export async function topViewed(n = 10): Promise<ViewStat[]> {
+  if (serverMode && projectStore.currentUid) return api<ViewStat[]>('GET', `/stats/top?n=${n}`);
   if (firebaseEnabled && projectStore.currentUid) {
     const snap = await getDocs(query(collection(fb().db, 'stats'), orderBy('count', 'desc'), limit(n)));
     return snap.docs.map((d) => ({ key: d.id, ...(d.data() as Omit<ViewStat, 'key'>) }));

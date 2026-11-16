@@ -101,7 +101,20 @@ export interface TileContent {
   total: number;
 }
 
+/** Cache dei contenuti delle mattonelle: la ricerca su tutto il catalogo è costosa, si calcola una volta sola. */
+const contentCache = new WeakMap<IndicatorMeta[], Map<string, TileContent>>();
+
 export function tileContent(tile: Tile, catalog: IndicatorMeta[], index: IndexedIndicator[]): TileContent {
+  let byTile = contentCache.get(catalog);
+  if (!byTile) contentCache.set(catalog, (byTile = new Map()));
+  const hit = byTile.get(tile.id);
+  if (hit) return hit;
+  const c = computeTileContent(tile, catalog, index);
+  byTile.set(tile.id, c);
+  return c;
+}
+
+function computeTileContent(tile: Tile, catalog: IndicatorMeta[], index: IndexedIndicator[]): TileContent {
   const byKey = new Map(catalog.map((m) => [metaKey(m), m]));
   const featured = tile.featured.map((r) => byKey.get(refKey(r))).filter((m): m is IndicatorMeta => !!m);
   const seen = new Set(featured.map(metaKey));

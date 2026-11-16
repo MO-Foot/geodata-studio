@@ -4,6 +4,7 @@ import { doc, updateDoc } from 'firebase/firestore';
 import { PageHeader } from '../components/Layout';
 import { fb, fbError } from '../firebase/app';
 import { logout, useAuth } from '../firebase/auth';
+import { api, serverMode } from '../server/api';
 
 export function Account() {
   const auth = useAuth();
@@ -20,6 +21,16 @@ export function Account() {
     setMsg(null);
     if (next !== repeat) return setMsg({ ok: false, text: 'Le due nuove password non coincidono.' });
     if (next.length < 8) return setMsg({ ok: false, text: 'Usa almeno 8 caratteri.' });
+    if (serverMode) {
+      try {
+        await api('POST', '/me/password', { current, next });
+        setCurrent(''); setNext(''); setRepeat('');
+        setMsg({ ok: true, text: 'Password cambiata.' });
+      } catch (err) {
+        setMsg({ ok: false, text: (err as Error).message });
+      }
+      return;
+    }
     try {
       const user = fb().auth.currentUser!;
       await reauthenticateWithCredential(user, EmailAuthProvider.credential(m.email, current));
@@ -33,10 +44,11 @@ export function Account() {
 
   const saveName = async () => {
     try {
-      await updateDoc(doc(fb().db, 'users', m.uid), { name: name.trim() });
+      if (serverMode) await api('PUT', '/me', { name: name.trim() });
+      else await updateDoc(doc(fb().db, 'users', m.uid), { name: name.trim() });
       setMsg({ ok: true, text: 'Nome aggiornato. Comparirà nei nuovi salvataggi.' });
     } catch (err) {
-      setMsg({ ok: false, text: fbError(err) });
+      setMsg({ ok: false, text: serverMode ? (err as Error).message : fbError(err) });
     }
   };
 

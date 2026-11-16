@@ -175,7 +175,7 @@ export function CollectionsWidget() {
 export function VisitedWidget() {
   const top = useAsync(() => topViewed(10), []);
   if (top.loading) return <p className="muted small">Caricamento…</p>;
-  if (top.error) return <p className="error-text small">{top.error}</p>;
+  if (top.error) return <p className="muted small">{/permission/i.test(top.error) ? 'Il contatore non è ancora attivo: l\'amministratore deve pubblicare le nuove regole di Firebase.' : top.error}</p>;
   if (!top.data?.length) return <p className="muted small">Ancora nessuna apertura registrata. Il contatore parte da oggi.</p>;
   return (
     <>
