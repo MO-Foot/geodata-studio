@@ -1,0 +1,19 @@
+# GeoData Studio — installazione con Docker Compose (anche TrueNAS SCALE: Apps → Discover → Install via YAML).
+# Prima dell'avvio: cambia ADMIN_EMAIL e ADMIN_PASSWORD (servono solo al primo avvio, a database vuoto)
+# e il percorso del volume dei dati.
+services:
+  geodata-studio:
+    image: ghcr.io/mo-foot/geodata-studio:latest
+    # in alternativa, per compilare dal codice sorgente: build: .
+    container_name: geodata-studio
+    restart: unless-stopped
+    ports:
+      - "8080:8080"            # nginx inoltra a questa porta
+    environment:
+      ADMIN_EMAIL: "amministratore@esempio.ch"
+      ADMIN_PASSWORD: "cambiami-subito"
+      TRUST_PROXY: "true"      # l'app è dietro nginx: usa X-Forwarded-Proto / X-Forwarded-For
+      COOKIE_SECURE: "auto"    # cookie «Secure» quando nginx segnala HTTPS
+      TZ: "Europe/Zurich"
+    volumes:
+      - /mnt/pool/apps/geodata-studio:/data   # database SQLite (geodata.db): da includere nei backup

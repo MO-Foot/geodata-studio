@@ -58,3 +58,7 @@ Le API World Bank non accettano richieste dirette dal browser (CORS). La cartell
 - Configurazione web in `src/firebase/config.ts` (valori pubblici per natura); l'amministratore è identificato dal suo UID.
 - Regole di sicurezza in `firestore.rules`: da incollare in Firestore → Regole a ogni modifica.
 - Gli utenti li crea l'amministratore nella scheda «Amministrazione» dell'app.
+
+## Installazione su un server proprio
+
+L'app può girare anche su un server proprio (es. TrueNAS SCALE) con un suo database, senza Firebase né Cloudflare: vedi [DEPLOY.md](DEPLOY.md).
