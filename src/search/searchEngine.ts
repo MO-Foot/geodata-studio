@@ -39,6 +39,8 @@ export interface Concept {
 
 export interface IndexedIndicator {
   meta: IndicatorMeta;
+  /** Nome senza le parti tra parentesi (di solito l'unità di misura). */
+  core: string;
   name: string;
   topics: string;
   desc: string;
@@ -47,6 +49,7 @@ export interface IndexedIndicator {
 export function buildIndex(catalog: IndicatorMeta[]): IndexedIndicator[] {
   return catalog.map((meta) => ({
     meta,
+    core: prep(meta.name.replace(/\([^)]*\)/g, ' ')),
     name: prep(meta.name),
     topics: prep(meta.topics.join(' ')),
     desc: prep(meta.description),
@@ -97,7 +100,8 @@ function scoreConcept(item: IndexedIndicator, c: Concept): number {
   for (const t of c.terms) {
     const needle = ' ' + t.text;
     let s = 0;
-    if (item.name.includes(needle)) s = 10;
+    if (item.core.includes(needle)) s = 10;
+    else if (item.name.includes(needle)) s = 3.5;
     else if (item.topics.includes(needle)) s = 3;
     else if (item.desc.includes(needle)) s = 1.5;
     best = Math.max(best, s * t.weight);

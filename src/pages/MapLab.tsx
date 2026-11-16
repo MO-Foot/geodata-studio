@@ -67,13 +67,13 @@ export function MapLab() {
 
   // Completa il nome dell'indicatore (se arrivato solo come codice) e sceglie l'anno iniziale
   useEffect(() => {
-    if (details.data && cfg && cfg.indicator.name !== details.data.name)
-      setCfg({ ...cfg, indicator: { ...cfg.indicator, name: details.data.name } });
+    const name = details.data?.name;
+    if (name) setCfg((c) => (c && c.indicator.name !== name ? { ...c, indicator: { ...c.indicator, name } } : c));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [details.data]);
   useEffect(() => {
-    if (stats && cfg && (cfg.year == null || !stats.countriesPerYear.has(cfg.year)) && stats.suggestedYear)
-      setCfg({ ...cfg, year: stats.suggestedYear });
+    const y = stats?.suggestedYear;
+    if (y) setCfg((c) => (c && (c.year == null || !stats.countriesPerYear.has(c.year)) ? { ...c, year: y } : c));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stats]);
 

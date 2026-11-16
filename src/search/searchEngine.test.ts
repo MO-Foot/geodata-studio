@@ -27,6 +27,9 @@ describe('motore di ricerca', () => {
     for (const c of ['SP.POP.GROW', 'EN.POP.DNST', 'SP.URB.TOTL.IN.ZS', 'SP.RUR.TOTL.ZS', 'SP.DYN.TFRT.IN', 'SP.DYN.LE00.IN'])
       expect(r).toContain(c);
     expect(r).not.toContain('NY.GDP.MKTP.CD');
+    // "(% of population)" è solo l'unità: deve venire dopo gli indicatori demografici
+    expect(r.indexOf('EG.ELC.ACCS.ZS')).toBeGreaterThan(r.indexOf('SP.RUR.TOTL.ZS'));
+    expect(r.indexOf('EG.ELC.ACCS.ZS')).toBeGreaterThan(r.indexOf('EN.POP.DNST'));
   });
   it('"pil pro capite" mette per primo il PIL pro capite', () => {
     expect(codes('pil pro capite')[0]).toBe('NY.GDP.PCAP.CD');

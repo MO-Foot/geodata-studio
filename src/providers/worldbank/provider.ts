@@ -22,6 +22,12 @@ const BASE = PROXY_URL ? `${PROXY_URL.replace(/\/$/, '')}/wb/v2` : 'https://api.
 /** Source 2 = World Development Indicators. */
 const WDI = 2;
 
+/** "Unit" nei metadati WDI indica un conteggio in valori assoluti. */
+function normalizeUnit(u?: string): string | undefined {
+  if (!u) return undefined;
+  return u.trim().toLowerCase() === 'unit' ? 'valori assoluti (numero)' : u;
+}
+
 async function getJson(url: string): Promise<unknown> {
   let res: Response;
   try {
@@ -78,7 +84,7 @@ export const worldBankProvider: DataProvider = {
     });
     return {
       ...base,
-      unit: base.unit ?? pickMeta(meta, 'Unitofmeasure', 'Unit of measure'),
+      unit: base.unit ?? (base.unitFromName ? undefined : normalizeUnit(pickMeta(meta, 'Unitofmeasure', 'Unit of measure'))),
       periodicity: pickMeta(meta, 'Periodicity'),
       limitations: pickMeta(meta, 'Limitationsandexceptions', 'Limitations and exceptions'),
       longDefinition: pickMeta(meta, 'Longdefinition'),

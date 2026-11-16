@@ -51,7 +51,8 @@ export function Charts() {
   const set = (p: Partial<ChartConfig>) => cfg && setCfg({ ...cfg, ...p });
 
   useEffect(() => {
-    if (details.data && cfg && cfg.indicator.name !== details.data.name) set({ indicator: { ...cfg.indicator, name: details.data.name } });
+    const name = details.data?.name;
+    if (name) setCfg((c) => (c && c.indicator.name !== name ? { ...c, indicator: { ...c.indicator, name } } : c));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [details.data]);
 
@@ -67,7 +68,7 @@ export function Charts() {
     if (cfg.fromYear == null) p.fromYear = stats.firstYear;
     if (cfg.toYear == null) p.toYear = stats.lastYear;
     if (cfg.year == null) p.year = stats.suggestedYear ?? stats.lastYear;
-    if (Object.keys(p).length) set(p);
+    if (Object.keys(p).length) setCfg((c) => (c ? { ...c, ...p } : c));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stats]);
 
