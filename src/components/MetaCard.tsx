@@ -47,6 +47,7 @@ export function MetaCard({
         <span className="code">{details.code}</span>
       </div>
       <h2 className="meta-title">{details.name}</h2>
+      {details.nameEn && <p className="muted small meta-en">Titolo originale: {details.nameEn}</p>}
       <Brief details={details} />
       <p className="meta-desc">{details.longDefinition || details.description || 'Nessuna descrizione fornita dalla fonte.'}</p>
 

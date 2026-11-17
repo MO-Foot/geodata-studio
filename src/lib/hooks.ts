@@ -1,3 +1,4 @@
+import { loadTitles, translateMeta } from './titlesIt';
 import { useEffect, useMemo, useState } from 'react';
 import { activeProviders, getProvider } from '../providers/registry';
 import type { IndicatorDetails, IndicatorMeta, Observation, ProviderId, SeriesData } from '../providers/types';
@@ -43,8 +44,9 @@ export function loadCatalog() {
       }),
     ),
   )
-    .then((lists) => {
-      const catalog = lists.flat();
+    .then(async (lists) => {
+      const titles = await loadTitles();
+      const catalog = lists.flat().map((m) => translateMeta(m, titles));
       return { catalog, index: buildIndex(catalog) };
     })
     .catch((e) => {
@@ -82,7 +84,10 @@ export function useTerritories() {
 }
 
 export function useDetails(provider: ProviderId | undefined, code: string | undefined) {
-  return useAsync<IndicatorDetails>(provider && code ? () => getProvider(provider).getDetails(code) : null, [provider, code]);
+  return useAsync<IndicatorDetails>(
+    provider && code ? async () => translateMeta(await getProvider(provider).getDetails(code), await loadTitles()) : null,
+    [provider, code],
+  );
 }
 
 export function useSeries(provider: ProviderId | undefined, code: string | undefined) {

@@ -13,8 +13,10 @@ export interface IndicatorMeta {
   /** Codice ufficiale dell'indicatore presso la fonte (es. SP.POP.TOTL). */
   code: string;
   provider: ProviderId;
-  /** Nome ufficiale, nella lingua della fonte. */
+  /** Nome ufficiale, nella lingua della fonte (o la traduzione italiana di GeoData Studio). */
   name: string;
+  /** Nome originale inglese, quando `name` è una traduzione. */
+  nameEn?: string;
   /** Descrizione ufficiale (sourceNote per la World Bank). */
   description: string;
   /** Unità dichiarata dalla fonte, se presente. */
