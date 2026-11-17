@@ -1,0 +1,164 @@
+// Prepara i dati statici FAO (FAOSTAT, pacchetti completi) e ONU-WPP per l'app.
+// Eseguito da GitHub Actions: i siti non permettono la lettura diretta dal browser (niente CORS)
+// o richiedono un token. Uscita: cartella «dati/» (fao/, wpp/) con un catalogo e un file per voce.
+import { execSync, spawn } from 'node:child_process';
+import { createInterface } from 'node:readline';
+import { mkdirSync, writeFileSync, createWriteStream } from 'node:fs';
+import { pipeline } from 'node:stream/promises';
+import { Readable } from 'node:stream';
+import countries from 'i18n-iso-countries';
+
+const OUT = 'dati';
+const only = (process.argv[2] ?? 'fao,wpp,syb').split(',');
+
+/** Codice M49 ("'004", "4") → ISO3; aggregati principali con codici WB. */
+const AGG = { '001': 'WLD' };
+function m49(code) {
+  const c = String(code).replace(/'/g, '').padStart(3, '0');
+  if (AGG[c]) return AGG[c];
+  return countries.numericToAlpha3(c) ?? null;
+}
+/** 4 cifre significative bastano per carte e grafici. */
+const round = (v) => (v === 0 || !Number.isFinite(v) ? v : Number(v.toPrecision(5)));
+
+function parseCsvLine(line) {
+  const out = []; let cur = ''; let q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (q) { if (ch === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { out.push(cur); cur = ''; }
+    else cur += ch;
+  }
+  out.push(cur); return out;
+}
+
+async function download(url, file) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+  await pipeline(Readable.fromWeb(r.body), createWriteStream(file));
+}
+
+/** Serie compatte: { years:[...], geo:{ ISO3:[valori|null per anno] } } */
+function compact(map) {
+  const ys = new Set();
+  for (const g of Object.values(map)) for (const y of Object.keys(g)) ys.add(Number(y));
+  const years = [...ys].sort((a, b) => a - b);
+  const geo = {};
+  for (const [g, byY] of Object.entries(map)) geo[g] = years.map((y) => (byY[y] ?? null));
+  return { years, geo };
+}
+
+// ---------------- FAO ----------------
+// by: 'element' → una voce di catalogo per elemento, si sceglie il prodotto; 'item' → una voce per item, si sceglie l'elemento.
+const FAO = [
+  { ds: 'QCL', file: 'Production_Crops_Livestock_E_All_Data_(Normalized).zip', by: 'element', theme: 'Agricoltura' },
+  { ds: 'RL', file: 'Inputs_LandUse_E_All_Data_(Normalized).zip', by: 'item', theme: 'Territorio' },
+  { ds: 'FS', file: 'Food_Security_Data_E_All_Data_(Normalized).zip', by: 'item', theme: 'Sicurezza alimentare' },
+  { ds: 'TCL', file: 'Trade_CropsLivestock_E_All_Data_(Normalized).zip', by: 'element', theme: 'Commercio agricolo' },
+];
+
+async function fao() {
+  const list = (await (await fetch('https://bulks-faostat.fao.org/production/datasets_E.json')).json()).Datasets.Dataset;
+  const catalog = [];
+  for (const cfg of FAO) {
+    const meta = list.find((d) => d.DatasetCode === cfg.ds);
+    const zip = `/tmp/${cfg.ds}.zip`;
+    console.log('FAO', cfg.ds, meta?.FileSize);
+    await download(meta?.FileLocation ?? `https://bulks-faostat.fao.org/production/${cfg.file}`, zip);
+    const names = execSync(`unzip -Z1 ${zip}`).toString().split('\n');
+    const main = names.find((n) => /All_Data_\(Normalized\)\.csv$/.test(n));
+    const proc = spawn('unzip', ['-p', zip, main]);
+    const rl = createInterface({ input: proc.stdout, crlfDelay: Infinity });
+    let head = null; const ix = {};
+    // item → element → geo → year → value
+    const data = new Map(); const items = new Map(); const elements = new Map();
+    for await (const raw of rl) {
+      const line = raw.replace(/^﻿/, '');
+      if (!head) { head = parseCsvLine(line); head.forEach((h, i) => (ix[h] = i)); continue; }
+      const f = parseCsvLine(line);
+      const geo = m49(f[ix['Area Code (M49)']]);
+      if (!geo) continue;
+      const v = Number(f[ix['Value']]);
+      if (f[ix['Value']] === '' || !Number.isFinite(v)) continue;
+      const yRaw = f[ix['Year']];
+      // medie triennali «2000-2002» → anno centrale
+      const yr = /^\d{4}$/.test(yRaw) ? Number(yRaw) : /^(\d{4})-(\d{4})$/.test(yRaw) ? (Number(yRaw.slice(0, 4)) + Number(yRaw.slice(5))) / 2 : NaN;
+      if (!Number.isFinite(yr)) continue;
+      const it = f[ix['Item Code']]; const el = f[ix['Element Code']];
+      items.set(it, f[ix['Item']]);
+      const unit = f[ix['Unit']];
+      if (!elements.has(el)) elements.set(el, { name: f[ix['Element']], units: new Set() });
+      elements.get(el).units.add(unit);
+      let a = data.get(it); if (!a) data.set(it, (a = new Map()));
+      let b = a.get(el); if (!b) a.set(el, (b = { unit, geo: {} }));
+      (b.geo[geo] ??= {})[yr] = round(v);
+    }
+    const dir = `${OUT}/fao/${cfg.ds}`; mkdirSync(dir, { recursive: true });
+    const itemList = []; const pairs = {};
+    for (const [it, byEl] of data) {
+      const out = {}; let ok = false;
+      for (const [el, b] of byEl) {
+        if (Object.keys(b.geo).length < 15) continue; // poche nazioni: non serve per le carte
+        out[el] = { unit: b.unit, ...compact(b.geo) }; ok = true;
+        (pairs[el] ??= []).push(it);
+      }
+      if (!ok) continue;
+      writeFileSync(`${dir}/${it}.json`, JSON.stringify(out));
+      itemList.push({ code: it, name: items.get(it), elements: Object.keys(out) });
+    }
+    let yMin = Infinity, yMax = -Infinity;
+    for (const byEl of data.values()) for (const b of byEl.values()) for (const g of Object.values(b.geo)) for (const y of Object.keys(g)) { yMin = Math.min(yMin, +y); yMax = Math.max(yMax, +y); }
+    catalog.push({
+      ds: cfg.ds, by: cfg.by, theme: cfg.theme, name: meta?.DatasetName, description: meta?.DatasetDescription, updated: meta?.DateUpdate,
+      years: [yMin, yMax],
+      elements: [...elements].filter(([c]) => pairs[c]).map(([code, e]) => ({ code, name: e.name, unit: [...e.units].join(' / '), items: pairs[code].length })),
+      items: itemList.sort((a, b) => a.name.localeCompare(b.name)),
+    });
+    console.log(' ', cfg.ds, itemList.length, 'voci');
+  }
+  writeFileSync(`${OUT}/fao/catalog.json`, JSON.stringify(catalog));
+}
+
+// ---------------- ONU WPP ----------------
+const WPP_URL = 'https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz';
+async function wpp() {
+  await download(WPP_URL, '/tmp/wpp.csv.gz');
+  const proc = spawn('gunzip', ['-c', '/tmp/wpp.csv.gz']);
+  const rl = createInterface({ input: proc.stdout, crlfDelay: Infinity });
+  let head = null; const ix = {}; const cols = []; const data = {}; const names = {};
+  for await (const raw of rl) {
+    const line = raw.replace(/^﻿/, '');
+    if (!head) { head = parseCsvLine(line); head.forEach((h, i) => (ix[h] = i)); cols.push(...head.slice(ix['Time'] + 1)); continue; }
+    const f = parseCsvLine(line);
+    const iso = f[ix['ISO3_code']] || (f[ix['LocID']] === '900' ? 'WLD' : '');
+    if (!iso) continue;
+    names[iso] = f[ix['Location']];
+    const y = Number(f[ix['Time']]);
+    for (const c of cols) {
+      const s = f[ix[c]]; if (s === '' || s == null) continue;
+      const v = Number(s); if (!Number.isFinite(v)) continue;
+      ((data[c] ??= {})[iso] ??= {})[y] = round(v);
+    }
+  }
+  mkdirSync(`${OUT}/wpp`, { recursive: true });
+  for (const c of cols) if (data[c]) writeFileSync(`${OUT}/wpp/${c}.json`, JSON.stringify(compact(data[c])));
+  writeFileSync(`${OUT}/wpp/catalog.json`, JSON.stringify({ source: WPP_URL, columns: cols.filter((c) => data[c]) }));
+  console.log('WPP', cols.length, 'colonne');
+}
+
+// ---------------- UN Statistical Yearbook: solo elenco dei file (sonda) ----------------
+async function syb() {
+  mkdirSync(`${OUT}/syb`, { recursive: true });
+  const pages = ['https://data.un.org/', 'https://unstats.un.org/UNSDWebsite/publications/statistical-yearbook/'];
+  const links = [];
+  for (const p of pages) {
+    try { const h = await (await fetch(p)).text(); for (const m of h.matchAll(/href="([^"]*SYB[^"]*)"/gi)) links.push(new URL(m[1], p).href); } catch (e) { links.push(`ERR ${p} ${e}`); }
+  }
+  writeFileSync(`${OUT}/syb/links.json`, JSON.stringify([...new Set(links)], null, 1));
+}
+
+if (only.includes('fao')) await fao();
+if (only.includes('wpp')) await wpp();
+if (only.includes('syb')) await syb();
+execSync(`du -sh ${OUT}/* && find ${OUT} -type f | wc -l`, { stdio: 'inherit' });
