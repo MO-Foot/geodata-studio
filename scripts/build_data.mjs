@@ -9,7 +9,7 @@ import { Readable } from 'node:stream';
 import countries from 'i18n-iso-countries';
 
 const OUT = 'dati';
-const only = (process.argv[2] ?? 'fao,wpp,syb').split(',');
+const only = (process.argv[2] ?? 'fao,wpp').split(',');
 
 /** Codice M49 ("'004", "4") → ISO3; aggregati principali con codici WB. */
 const AGG = { '001': 'WLD' };
@@ -19,7 +19,7 @@ function m49(code) {
   return countries.numericToAlpha3(c) ?? null;
 }
 /** 4 cifre significative bastano per carte e grafici. */
-const round = (v) => (v === 0 || !Number.isFinite(v) ? v : Number(v.toPrecision(5)));
+const round = (v) => (v === 0 || !Number.isFinite(v) ? v : Number(v.toPrecision(4)));
 
 function parseCsvLine(line) {
   const out = []; let cur = ''; let q = false;
@@ -39,14 +39,17 @@ async function download(url, file) {
   await pipeline(Readable.fromWeb(r.body), createWriteStream(file));
 }
 
-/** Serie compatte: { years:[...], geo:{ ISO3:[valori|null per anno] } } */
+/** Serie compatte: { geo:{ ISO3:[primo anno, valore, valore|null, …] } } (anni consecutivi). */
 function compact(map) {
-  const ys = new Set();
-  for (const g of Object.values(map)) for (const y of Object.keys(g)) ys.add(Number(y));
-  const years = [...ys].sort((a, b) => a - b);
   const geo = {};
-  for (const [g, byY] of Object.entries(map)) geo[g] = years.map((y) => (byY[y] ?? null));
-  return { years, geo };
+  for (const [g, byY] of Object.entries(map)) {
+    const ys = Object.keys(byY).map(Number).sort((a, b) => a - b);
+    if (!ys.length) continue;
+    const arr = [ys[0]];
+    for (let y = ys[0]; y <= ys.at(-1); y++) arr.push(byY[y] ?? null);
+    geo[g] = arr;
+  }
+  return { geo };
 }
 
 // ---------------- FAO ----------------
@@ -55,7 +58,8 @@ const FAO = [
   { ds: 'QCL', file: 'Production_Crops_Livestock_E_All_Data_(Normalized).zip', by: 'element', theme: 'Agricoltura' },
   { ds: 'RL', file: 'Inputs_LandUse_E_All_Data_(Normalized).zip', by: 'item', theme: 'Territorio' },
   { ds: 'FS', file: 'Food_Security_Data_E_All_Data_(Normalized).zip', by: 'item', theme: 'Sicurezza alimentare' },
-  { ds: 'TCL', file: 'Trade_CropsLivestock_E_All_Data_(Normalized).zip', by: 'element', theme: 'Commercio agricolo' },
+  // commercio: solo i prodotti più scambiati (valore delle esportazioni mondiali 2019-2023), per contenere il volume
+  { ds: 'TCL', file: 'Trade_CropsLivestock_E_All_Data_(Normalized).zip', by: 'element', theme: 'Commercio agricolo', top: { element: '5922', n: 150 } },
 ];
 
 async function fao() {
@@ -96,7 +100,17 @@ async function fao() {
     }
     const dir = `${OUT}/fao/${cfg.ds}`; mkdirSync(dir, { recursive: true });
     const itemList = []; const pairs = {};
+    let keep = null;
+    if (cfg.top) {
+      const score = [];
+      for (const [it, byEl] of data) {
+        const g = byEl.get(cfg.top.element)?.geo.WLD ?? {};
+        score.push([it, [2019, 2020, 2021, 2022, 2023].reduce((s, y) => s + (g[y] ?? 0), 0)]);
+      }
+      keep = new Set(score.sort((a, b) => b[1] - a[1]).slice(0, cfg.top.n).map((x) => x[0]));
+    }
     for (const [it, byEl] of data) {
+      if (keep && !keep.has(it)) continue;
       const out = {}; let ok = false;
       for (const [el, b] of byEl) {
         if (Object.keys(b.geo).length < 15) continue; // poche nazioni: non serve per le carte
@@ -161,4 +175,4 @@ async function syb() {
 if (only.includes('fao')) await fao();
 if (only.includes('wpp')) await wpp();
 if (only.includes('syb')) await syb();
-execSync(`du -sh ${OUT}/* && find ${OUT} -type f | wc -l`, { stdio: 'inherit' });
+execSync(`du -sh ${OUT}/* ${OUT}/fao/* && find ${OUT} -type f | wc -l`, { stdio: 'inherit' });
