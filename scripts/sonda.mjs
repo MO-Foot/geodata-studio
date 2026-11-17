@@ -27,4 +27,10 @@ for (const p of PROBES) {
 // FAO: elenco dei pacchetti di dati
 const fao = await (await fetch('https://bulks-faostat.fao.org/production/datasets_E.json')).json();
 out.push({ u: 'fao-datasets', list: fao.Datasets.Dataset.map((d) => ({ code: d.DatasetCode, name: d.DatasetName, file: d.FileLocation, size: d.FileSize, upd: d.DateUpdate })) });
+// OCSE: elenco compatto dei dataflow
+try {
+  const r = await fetch('https://sdmx.oecd.org/public/rest/dataflow/all', { headers: { Accept: SJ, 'Accept-Language': 'en' } });
+  const j = await r.json();
+  out.push({ u: 'oecd-dataflows', list: j.data.dataflows.filter((d) => !(d.annotations ?? []).some((a) => a.type === 'NonProductionDataflow')).map((d) => [d.agencyID, d.id, d.version, d.name]) });
+} catch (e) { out.push({ u: 'oecd-dataflows', error: String(e) }); }
 writeFileSync('sonda.json', JSON.stringify(out, null, 1));
