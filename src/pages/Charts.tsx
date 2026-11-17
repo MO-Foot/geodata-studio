@@ -122,7 +122,7 @@ export function Charts() {
         return { code: g, name: nameOf(g), values: years.map((y) => m.get(y) ?? null) };
       });
       return {
-        option: lineOption({ title, subtitle: [`${cfg.fromYear}–${cfg.toYear}`, unit].filter(Boolean).join(', '), sourceLines: lines, years, series: ser, unit, projectionFrom: cfg.indicator.provider === 'wpp' ? WPP_LAST_ESTIMATE + 1 : undefined }),
+        option: lineOption({ title, subtitle: [`${cfg.fromYear}–${cfg.toYear}`, unit].filter(Boolean).join(', '), sourceLines: lines, years, series: ser, unit, projectionFrom: cfg.indicator.provider === 'wpp' ? WPP_LAST_ESTIMATE + 1 : undefined, sparse: cfg.indicator.provider === 'undata' }),
         csv: [['anno', ...ser.map((s) => s.name)], ...years.map((y, i) => [y, ...ser.map((s) => s.values[i])])],
         empty: ser.length === 0,
       };

@@ -31,7 +31,7 @@ function frame(c: Common, bottomExtra = 0): Partial<EChartsCoreOption> {
 }
 
 export function lineOption(
-  c: Common & { years: number[]; series: { name: string; values: (number | null)[] }[]; unit?: string; projectionFrom?: number },
+  c: Common & { years: number[]; series: { name: string; values: (number | null)[] }[]; unit?: string; projectionFrom?: number; sparse?: boolean },
 ): EChartsCoreOption {
   return {
     ...frame(c),
@@ -55,8 +55,9 @@ export function lineOption(
       name: s.name,
       type: 'line',
       data: s.values,
-      showSymbol: false,
-      connectNulls: false,
+      // serie con pochi anni di riferimento (UNdata): punti visibili e collegati
+      showSymbol: !!c.sparse,
+      connectNulls: !!c.sparse,
       lineStyle: { width: 2 },
       emphasis: { focus: 'series' },
       // proiezioni (es. ONU-WPP dal 2024): fascia grigia con etichetta

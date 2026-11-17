@@ -5,6 +5,7 @@ import { sdgProvider } from './sdg/provider';
 import { ustatProvider } from './ustat/provider';
 import { faoProvider } from './fao/provider';
 import { wppProvider } from './wpp/provider';
+import { undataProvider } from './undata/provider';
 import { eurostatProvider } from './eurostat/provider';
 import { rsfProvider } from './rsf/provider';
 import { worldBankProvider } from './worldbank/provider';
@@ -20,6 +21,7 @@ export const providers: Record<ProviderId, DataProvider> = {
   ustat: ustatProvider,
   fao: faoProvider,
   wpp: wppProvider,
+  undata: undataProvider,
 };
 
 export const activeProviders = Object.values(providers);
@@ -96,8 +98,9 @@ export const sourceCatalog: SourceInfo[] = [
     name: 'United Nations Statistics Division (UNdata)',
     organization: 'Nazioni Unite',
     scope: 'Dati demografici, economici e sociali.',
-    url: 'https://unstats.un.org/',
-    status: 'prevista',
+    url: 'https://data.un.org/',
+    status: 'attiva',
+    notes: 'Tabelle dello Statistical Yearbook (circa 140 serie): popolazione, migranti e rifugiati, PIL, istruzione, lavoro, energia, criminalità, salute, ricerca, ambiente, Internet, turismo, aiuto allo sviluppo. Solo alcuni anni di riferimento per serie. Dati preparati in anticipo dai file CSV ufficiali.',
   },
   {
     id: 'wpp',

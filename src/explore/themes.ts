@@ -126,4 +126,4 @@ function computeTileContent(tile: Tile, catalog: IndicatorMeta[], index: Indexed
   return { featured, others, total: featured.length + others.length };
 }
 
-export const PROVIDER_ORDER: ProviderId[] = ['worldbank', 'sdg', 'wpp', 'fao', 'eurostat', 'bfs', 'ustat', 'epi', 'rsf'];
+export const PROVIDER_ORDER: ProviderId[] = ['worldbank', 'sdg', 'wpp', 'undata', 'fao', 'eurostat', 'bfs', 'ustat', 'epi', 'rsf'];
