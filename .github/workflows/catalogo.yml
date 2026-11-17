@@ -1,9 +1,12 @@
 # Scarica i titoli dei cataloghi (World Bank, ONU-SDG) per preparare le traduzioni italiane.
+# Il risultato viene salvato nel ramo «catalogo» (non pubblicato con l'app).
 name: Titoli dei cataloghi
 on:
   workflow_dispatch:
   push:
     paths: ['scripts/dump_catalog.mjs', '.github/workflows/catalogo.yml']
+permissions:
+  contents: write
 jobs:
   dump:
     runs-on: ubuntu-latest
@@ -12,5 +15,14 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node scripts/dump_catalog.mjs
-      - uses: actions/upload-artifact@v4
-        with: { name: catalog-titles, path: catalog-titles.json, retention-days: 7 }
+      - name: Salva nel ramo catalogo
+        run: |
+          mv catalog-titles.json /tmp/
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan catalogo
+          git rm -rfq .
+          cp /tmp/catalog-titles.json .
+          git add catalog-titles.json
+          git commit -qm "Titoli dei cataloghi $(date -u +%F)"
+          git push -f origin catalogo
