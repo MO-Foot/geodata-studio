@@ -16,12 +16,12 @@ jobs:
       - run: node scripts/sonda.mjs
       - name: Salva nel ramo sonda
         run: |
-          mv sonda.json /tmp/
+          mv sonda.json /tmp/ && (mv oecd /tmp/oecd || true)
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git checkout --orphan sonda
           git rm -rfq .
-          cp /tmp/sonda.json .
-          git add sonda.json
+          cp /tmp/sonda.json . && (cp -r /tmp/oecd oecd || true)
+          git add sonda.json oecd 2>/dev/null || git add sonda.json
           git commit -qm "Sonda $(date -u +%FT%T)"
           git push -f origin sonda
