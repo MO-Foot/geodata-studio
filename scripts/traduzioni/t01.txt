@@ -1,0 +1,150 @@
+Terra arabile (ettari)
+Superficie di terre montane degradate (km²)
+Personale delle forze armate (% della forza lavoro totale)
+Personale delle forze armate, totale
+Esportazioni di armi (valori indicatori di tendenza SIPRI)
+Importazioni di armi (valori indicatori di tendenza SIPRI)
+Richiedenti l'asilo per paese o territorio d'asilo
+Richiedenti l'asilo per paese o territorio d'origine
+Sportelli bancomat (per 100 000 adulti)
+Retribuzione oraria media dei dipendenti per sesso e professione (valuta locale)
+Reddito medio dei grandi produttori alimentari, PPA ($ internazionali costanti 2017)
+Reddito medio dei piccoli produttori alimentari, PPA ($ internazionali costanti 2017)
+Acidità media del mare (pH) misurata in una serie concordata di stazioni rappresentative
+Precipitazioni medie (mm all'anno)
+Quota media delle aree chiave per la biodiversità d'acqua dolce coperte da aree protette (%)
+Quota media delle aree chiave per la biodiversità marine coperte da aree protette (%)
+Quota media delle aree chiave per la biodiversità montane coperte da aree protette (%)
+Quota media delle aree chiave per la biodiversità terrestri coperte da aree protette (%)
+Quota media di privazioni delle persone in povertà multidimensionale (%)
+Costo medio dell'invio di 200 $ in rimesse da un paese, in % dell'importo inviato (%)
+Costo medio dell'invio di 200 $ in rimesse su una tratta, in % dell'importo inviato (%)
+Costo medio dell'invio di 200 $ in rimesse verso un paese, in % dell'importo inviato (%)
+Quota media della superficie edificata delle città costituita da spazi pubblici aperti a tutti (%)
+Quota media della popolazione urbana con facile accesso a spazi pubblici aperti (%)
+Quota media ponderata di privazioni sul totale delle famiglie (intensità) (%)
+Dazio medio applicato dai paesi sviluppati, clausola della nazione più favorita, per tipo di prodotto (%)
+Dazio medio applicato dai paesi sviluppati, regime preferenziale, per tipo di prodotto (%)
+Tempo medio di sdoganamento delle esportazioni (giorni)
+Tempo medio di sdoganamento delle importazioni (giorni)
+Costo medio di transazione delle rimesse inviate da un paese (%)
+Costo medio di transazione delle rimesse inviate verso un paese (%)
+Ore medie di lavoro dei bambini che studiano e lavorano, 7-14 anni (ore settimanali)
+Ore medie di lavoro dei bambini che studiano e lavorano, femmine, 7-14 anni (ore settimanali)
+Ore medie di lavoro dei bambini che studiano e lavorano, maschi, 7-14 anni (ore settimanali)
+Ore medie di lavoro dei bambini che solo lavorano, 7-14 anni (ore settimanali)
+Ore medie di lavoro dei bambini che solo lavorano, femmine, 7-14 anni (ore settimanali)
+Ore medie di lavoro dei bambini che solo lavorano, maschi, 7-14 anni (ore settimanali)
+B-READY: Avvio d'impresa, pilastro 1: qualità delle norme
+B-READY: Avvio d'impresa, pilastro 2: servizi pubblici digitali e trasparenza delle informazioni
+B-READY: Avvio d'impresa, pilastro 3: efficienza operativa
+B-READY: Avvio d'impresa, punteggio complessivo
+B-READY: Insolvenza, pilastro 1: qualità delle norme sulle procedure giudiziarie d'insolvenza
+B-READY: Insolvenza, pilastro 2: qualità dell'infrastruttura istituzionale e operativa per le procedure d'insolvenza
+B-READY: Insolvenza, pilastro 3: efficienza operativa nella risoluzione delle procedure d'insolvenza
+B-READY: Insolvenza, punteggio complessivo
+B-READY: Sede dell'impresa, pilastro 1: qualità delle norme
+B-READY: Sede dell'impresa, pilastro 2: qualità dei servizi pubblici e trasparenza delle informazioni
+B-READY: Sede dell'impresa, pilastro 3: efficienza operativa nell'insediamento
+B-READY: Sede dell'impresa, punteggio complessivo
+B-READY: Risoluzione delle controversie, pilastro 1: qualità delle norme
+B-READY: Risoluzione delle controversie, pilastro 2: servizi pubblici
+B-READY: Risoluzione delle controversie, pilastro 3: facilità di risolvere una controversia commerciale
+B-READY: Risoluzione delle controversie, punteggio complessivo
+B-READY: Servizi finanziari, pilastro 1: qualità delle norme
+B-READY: Servizi finanziari, pilastro 2: accessibilità delle informazioni nell'infrastruttura del credito
+B-READY: Servizi finanziari, pilastro 3: efficienza operativa nell'ottenere servizi finanziari
+B-READY: Servizi finanziari, punteggio complessivo
+B-READY: Commercio internazionale, pilastro 1: qualità delle norme
+B-READY: Commercio internazionale, pilastro 2: qualità dei servizi pubblici che facilitano il commercio
+B-READY: Commercio internazionale, pilastro 3: efficienza di importazioni, esportazioni e commercio digitale
+B-READY: Commercio internazionale, punteggio complessivo
+B-READY: Lavoro, pilastro 1: qualità delle norme sul lavoro
+B-READY: Lavoro, pilastro 2: adeguatezza dei servizi pubblici per il lavoro
+B-READY: Lavoro, pilastro 3: efficienza operativa di norme e servizi pubblici nella pratica
+B-READY: Lavoro, punteggio complessivo
+B-READY: Concorrenza, pilastro 1: qualità delle norme che promuovono la concorrenza
+B-READY: Concorrenza, pilastro 2: servizi pubblici che promuovono la concorrenza
+B-READY: Concorrenza, pilastro 3: attuazione dei servizi chiave che promuovono la concorrenza
+B-READY: Concorrenza, punteggio complessivo
+B-READY: Pilastro 1: quadro normativo
+B-READY: Pilastro 2: servizi pubblici
+B-READY: Pilastro 3: efficienza operativa
+B-READY: Fiscalità, pilastro 1: qualità delle norme fiscali
+B-READY: Fiscalità, pilastro 2: servizi pubblici dell'amministrazione fiscale
+B-READY: Fiscalità, pilastro 3: efficienza operativa dei sistemi fiscali nella pratica
+B-READY: Fiscalità, punteggio complessivo
+B-READY: Servizi di pubblica utilità, pilastro 1: qualità delle norme
+B-READY: Servizi di pubblica utilità, pilastro 2: qualità della governance e trasparenza
+B-READY: Servizi di pubblica utilità, pilastro 3: efficienza operativa nella fornitura
+B-READY: Servizi di pubblica utilità, punteggio complessivo
+Rapporto tra capitale e attivo delle banche (%)
+Rapporto tra riserve liquide e attivo delle banche (%)
+Crediti deteriorati delle banche sul totale dei prestiti lordi (%)
+Morti in combattimento (numero di persone)
+Rifiuti sulle spiagge per unità di superficie (numero di oggetti per 100 m²)
+Rifiuti di origine terrestre nazionale che finiscono sulle spiagge (%)
+Rifiuti di origine terrestre nazionale che finiscono sulle spiagge (tonnellate)
+Rifiuti di origine terrestre nazionale che finiscono in mare (%)
+Rifiuti di origine terrestre nazionale che finiscono in mare (tonnellate)
+Quota delle prestazioni di assicurazione sociale che va al quintile più povero (% del totale)
+Quota delle prestazioni di protezione sociale e del lavoro che va al quintile più povero (% del totale)
+Quota delle prestazioni delle reti di sicurezza sociale che va al quintile più povero (% del totale)
+Quota delle indennità di disoccupazione e delle politiche attive del lavoro che va al quintile più povero (% del totale)
+Copertura dei dazi consolidati, tutti i prodotti (%)
+Copertura dei dazi consolidati, prodotti manifatturieri (%)
+Copertura dei dazi consolidati, prodotti primari (%)
+Specie di uccelli minacciate
+Tasso grezzo di natalità (per 1000 abitanti)
+Parti assistiti da personale sanitario qualificato (% del totale)
+Debitori delle banche commerciali (per 1000 adulti)
+Dazio consolidato, media semplice, tutti i prodotti (%)
+Dazio consolidato, media semplice, prodotti manifatturieri (%)
+Dazio consolidato, media semplice, prodotti primari (%)
+Incidenza della corruzione (% di imprese che hanno ricevuto almeno una richiesta di tangente)
+Massa monetaria in senso ampio (% del PIL)
+Massa monetaria in senso ampio (valuta locale corrente)
+Crescita della massa monetaria in senso ampio (% annua)
+Rapporto tra massa monetaria in senso ampio e riserve totali
+CPIA: sviluppo delle risorse umane (1 = basso, 6 = alto)
+CPIA: contesto normativo per le imprese (1 = basso, 6 = alto)
+CPIA: politica del debito (1 = basso, 6 = alto)
+CPIA: media del gruppo gestione economica (1 = basso, 6 = alto)
+CPIA: efficienza nella riscossione delle entrate (1 = basso, 6 = alto)
+CPIA: equità nell'uso delle risorse pubbliche (1 = basso, 6 = alto)
+CPIA: settore finanziario (1 = basso, 6 = alto)
+CPIA: politica di bilancio (1 = basso, 6 = alto)
+CPIA: parità di genere (1 = basso, 6 = alto)
+CPIA: gestione macroeconomica (1 = basso, 6 = alto)
+CPIA: media del gruppo politiche di inclusione sociale ed equità (1 = basso, 6 = alto)
+CPIA: politiche e istituzioni per la sostenibilità ambientale (1 = basso, 6 = alto)
+CPIA: diritti di proprietà e governance basata sulle regole (1 = basso, 6 = alto)
+CPIA: media del gruppo gestione e istituzioni del settore pubblico (1 = basso, 6 = alto)
+CPIA: qualità della gestione di bilancio e finanziaria (1 = basso, 6 = alto)
+CPIA: qualità della pubblica amministrazione (1 = basso, 6 = alto)
+CPIA: protezione sociale (1 = basso, 6 = alto)
+CPIA: media del gruppo politiche strutturali (1 = basso, 6 = alto)
+CPIA: commercio (1 = basso, 6 = alto)
+CPIA: trasparenza, responsabilità e corruzione nel settore pubblico (1 = basso, 6 = alto)
+Produzione della pesca di cattura (tonnellate)
+Emissioni di anidride carbonica (CO2) totali escluso LULUCF (variazione % dal 1990)
+Emissioni di anidride carbonica (CO2) totali escluso LULUCF (Mt CO2e)
+Emissioni di anidride carbonica (CO2) escluso LULUCF pro capite (t CO2e pro capite)
+Emissioni di CO2 dall'agricoltura (Mt CO2e)
+Emissioni di CO2 dagli edifici (energia) (Mt CO2e)
+Emissioni fuggitive di CO2 (energia) (Mt CO2e)
+Emissioni di CO2 dalla combustione industriale (energia) (Mt CO2e)
+Emissioni di CO2 dai processi industriali (Mt CO2e)
+Emissioni di CO2 dalla produzione di elettricità (energia) (Mt CO2e)
+Emissioni di CO2 dai trasporti (energia) (Mt CO2e)
+Emissioni di CO2 dai rifiuti (Mt CO2e)
+Flussi netti di CO2 da uso del suolo e foreste (LULUCF): deforestazione (Mt CO2e)
+Flussi netti di CO2 da uso del suolo e foreste (LULUCF): terreni forestali (Mt CO2e)
+Flussi netti di CO2 da uso del suolo e foreste (LULUCF): suoli organici (Mt CO2e)
+Flussi netti di CO2 da uso del suolo e foreste (LULUCF): altri terreni (Mt CO2e)
+Flussi netti di CO2 da uso del suolo e foreste (LULUCF): totale esclusi gli incendi non tropicali (Mt CO2e)
+Emissioni di anidride carbonica dalla combustione di combustibili (milioni di tonnellate)
+Emissioni di CO2 dell'industria manifatturiera per unità di valore aggiunto manifatturiero (kg di CO2 per dollaro USA costante 2020)
+Emissioni di CO2 per unità di PIL a PPA (kg di CO2 per dollaro USA costante 2021)
+Intensità di carbonio del PIL (kg CO2e per $ PPA 2021 di PIL)
+Intensità di carbonio del PIL (kg CO2e per US$ costante 2015 di PIL)
