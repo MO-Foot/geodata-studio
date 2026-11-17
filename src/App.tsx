@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { HashRouter, Route, Routes } from 'react-router-dom';
 import { Loading } from './components/Feedback';
 import { Layout } from './components/Layout';
@@ -17,6 +18,8 @@ import { Sources } from './pages/Sources';
 import { TimeEvolution } from './pages/TimeEvolution';
 import { SettingsProvider } from './store/settings';
 
+const AtlasPage = lazy(() => import('./atlas/AtlasPage'));
+
 function Gate() {
   const auth = useAuth();
   if (auth.status === 'loading') return <div className="login-page"><Loading label="Verifica dell'accesso…" /></div>;
@@ -29,6 +32,7 @@ function Gate() {
         <Route index element={<Dashboard />} />
         <Route path="esplora" element={<Explore />} />
         <Route path="carte" element={<MapLab />} />
+        <Route path="atlante" element={<Suspense fallback={<Loading label="Caricamento dell'atlante…" />}><AtlasPage /></Suspense>} />
         <Route path="evoluzione" element={<TimeEvolution />} />
         <Route path="grafici" element={<Charts />} />
         <Route path="grafici/confronto" element={<Compare />} />

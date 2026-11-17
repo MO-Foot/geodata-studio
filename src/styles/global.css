@@ -478,3 +478,29 @@ input[type='range'] { width: 100%; accent-color: var(--lake); }
 .widget.dragging { opacity: .4; }
 .widget.drag-over { outline: 2px solid var(--lake) !important; outline-offset: 3px; background: var(--lake-wash); }
 .drag-handle { color: var(--muted); margin-right: 8px; font-size: 16px; }
+
+/* Atlante Svizzera (geo.admin.ch) */
+.atlas-grid { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 20px; align-items: start; }
+.atlas-controls { display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 60px); overflow-y: auto; position: sticky; top: 18px; }
+.atlas-controls .field-label { font-weight: 600; font-size: 14px; margin-top: 10px; }
+.atlas-views { display: flex; flex-wrap: wrap; gap: 4px; }
+.atlas-bases { display: flex; flex-direction: column; gap: 2px; }
+.atlas-base { font-size: 14px; padding: 4px 6px; border-radius: 3px; cursor: pointer; }
+.atlas-base.on { background: var(--lake-wash); }
+.atlas-active { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.atlas-active li { border: 1px solid var(--rule); border-left: 3px solid var(--lake); padding: 8px 10px; background: var(--snow); display: flex; flex-direction: column; gap: 6px; }
+.atlas-active-head { display: flex; justify-content: space-between; gap: 6px; align-items: flex-start; font-size: 14px; }
+.atlas-tools { display: flex; gap: 2px; flex: none; }
+.atlas-opacity { display: flex; align-items: center; gap: 8px; }
+.atlas-opacity input { flex: 1; }
+.atlas-legend { max-width: 100%; height: auto; background: #fff; }
+.atlas-group { border-bottom: 1px solid var(--rule-soft); }
+.atlas-group-head { width: 100%; display: flex; justify-content: space-between; background: none; border: 0; padding: 8px 2px; font: 600 14px var(--font); color: var(--ink); cursor: pointer; text-align: left; }
+.atlas-group-head:hover { color: var(--lake); }
+.atlas-group ul { list-style: none; margin: 0 0 8px; padding: 0 0 0 4px; }
+.atlas-group li label { display: flex; gap: 6px; align-items: flex-start; font-size: 14px; padding: 3px 0; cursor: pointer; }
+.atlas-map-wrap { padding: 0; overflow: hidden; }
+.atlas-map { width: 100%; height: calc(100vh - 220px); min-height: 520px; }
+.atlas-credit { padding: 8px 14px; margin: 0; }
+.input-small { padding: 2px 6px; font-size: 13px; width: auto; display: inline-block; }
+@media (max-width: 1000px) { .atlas-grid { grid-template-columns: 1fr; } .atlas-controls { position: static; max-height: none; } }

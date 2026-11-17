@@ -9,6 +9,7 @@ const NAV = [
   { to: '/', label: 'Dashboard', icon: IconDashboard, end: true },
   { to: '/esplora', label: 'Esplora dati', icon: IconSearch },
   { to: '/carte', label: 'Laboratorio cartografico', icon: IconMap },
+  { to: '/atlante', label: 'Atlante Svizzera', icon: IconMap },
   { to: '/evoluzione', label: 'Evoluzione temporale', icon: IconTime },
   { to: '/grafici', label: 'Grafici', icon: IconChart },
   { to: '/profilo', label: 'Profilo paese', icon: IconRank },
