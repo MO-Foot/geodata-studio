@@ -1,0 +1,27 @@
+# Verifica le API di nuove fonti (risultato nel ramo «sonda»).
+name: Sonda fonti
+on:
+  workflow_dispatch:
+  push:
+    paths: ['scripts/sonda.mjs', '.github/workflows/sonda.yml']
+permissions:
+  contents: write
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/sonda.mjs
+      - name: Salva nel ramo sonda
+        run: |
+          mv sonda.json /tmp/
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan sonda
+          git rm -rfq .
+          cp /tmp/sonda.json .
+          git add sonda.json
+          git commit -qm "Sonda $(date -u +%FT%T)"
+          git push -f origin sonda
