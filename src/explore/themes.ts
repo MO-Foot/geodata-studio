@@ -31,7 +31,7 @@ export const THEME_TILES: Tile[] = [
     featured: ['SM.POP.NETM', 'SM.POP.TOTL.ZS', 'SM.POP.REFG', 'SP.URB.TOTL.IN.ZS', 'SP.URB.GROW', 'EN.URB.LCTY.UR.ZS', 'EN.POP.SLUM.UR.ZS', 'eurostat:ES.MIGRT', 'eurostat:ES.FORBORN', 'bfs:BFS.FOREIGN', 'bfs:BFS.BORNABROAD', 'wpp:NetMigrations', 'wpp:CNMR'],
     queries: ['migrazione', 'rifugiati', 'popolazione urbana', 'città', 'stranieri'] },
   { id: 'economia', group: 'temi', label: 'Economia e sviluppo', hint: 'PIL, crescita, inflazione, lavoro',
-    featured: ['NY.GDP.MKTP.CD', 'NY.GDP.PCAP.CD', 'NY.GDP.PCAP.PP.CD', 'NY.GNP.PCAP.CD', 'NY.GDP.MKTP.KD.ZG', 'SL.GDP.PCAP.EM.KD', 'FP.CPI.TOTL.ZG', 'SL.UEM.TOTL.ZS', 'eurostat:ES.GDPPPS', 'eurostat:ES.UNEMP'],
+    featured: ['NY.GDP.MKTP.CD', 'NY.GDP.PCAP.CD', 'NY.GDP.PCAP.PP.CD', 'NY.GNP.PCAP.CD', 'NY.GDP.MKTP.KD.ZG', 'SL.GDP.PCAP.EM.KD', 'FP.CPI.TOTL.ZG', 'SL.UEM.TOTL.ZS', 'eurostat:ES.GDPPPS', 'eurostat:ES.UNEMP', 'oecd:WAGES', 'oecd:LFS', 'oecd:GDP_PC'],
     queries: ['PIL', 'reddito', 'crescita economica', 'inflazione', 'disoccupazione', 'occupazione'] },
   { id: 'settori', group: 'temi', label: 'Agricoltura, industria e servizi', hint: 'Settori economici, occupati, rese',
     featured: ['NV.AGR.TOTL.ZS', 'NV.IND.TOTL.ZS', 'NV.SRV.TOTL.ZS', 'SL.AGR.EMPL.ZS', 'SL.IND.EMPL.ZS', 'SL.SRV.EMPL.ZS', 'AG.LND.AGRI.ZS', 'AG.YLD.CREL.KG', 'eurostat:ES.EMPAGR', 'eurostat:ES.EMPSER', 'bfs:BFS.JOBS1', 'bfs:BFS.JOBS3', 'fao:QCL~5510', 'fao:QCL~5412', 'fao:QCL~5312', 'fao:QCL~5111', 'fao:RL~~6610'],
@@ -43,16 +43,16 @@ export const THEME_TILES: Tile[] = [
     featured: ['EG.USE.PCAP.KG.OE', 'EG.FEC.RNEW.ZS', 'EG.ELC.ACCS.ZS', 'EG.ELC.RNEW.ZS', 'EG.IMP.CONS.ZS', 'NY.GDP.TOTL.RT.ZS', 'ER.H2O.INTR.PC', 'sdg:EG_ACS_ELEC'],
     queries: ['energia', 'elettricità', 'rinnovabili', 'petrolio', 'risorse naturali', 'acqua dolce'] },
   { id: 'clima', group: 'temi', label: 'Clima e ambiente', hint: 'Emissioni, foreste, inquinamento, EPI',
-    featured: ['EN.GHG.CO2.PC.CE.AR5', 'EN.ATM.CO2E.PC', 'EN.GHG.ALL.MT.CE.AR5', 'AG.LND.FRST.ZS', 'EN.ATM.PM25.MC.M3', 'ER.PTD.TOTL.ZS', 'epi:EPI2026.EPI', 'eurostat:ES.LCWOOD', 'fao:RL~~6714'],
+    featured: ['EN.GHG.CO2.PC.CE.AR5', 'EN.ATM.CO2E.PC', 'EN.GHG.ALL.MT.CE.AR5', 'AG.LND.FRST.ZS', 'EN.ATM.PM25.MC.M3', 'ER.PTD.TOTL.ZS', 'epi:EPI2026.EPI', 'eurostat:ES.LCWOOD', 'fao:RL~~6714', 'oecd:GHG', 'oecd:MUNW'],
     queries: ['emissioni', 'CO2', 'clima', 'foreste', 'inquinamento', 'aree protette', 'ambiente'] },
   { id: 'istruzione', group: 'temi', label: 'Istruzione e alfabetizzazione', hint: 'Scolarizzazione, alfabetizzazione, PISA',
-    featured: ['SE.ADT.LITR.ZS', 'SE.ADT.1524.LT.ZS', 'SE.PRM.ENRR', 'SE.SEC.ENRR', 'SE.TER.ENRR', 'SE.PRM.CMPT.ZS', 'SE.XPD.TOTL.GD.ZS', 'LO.PISA.MAT', 'LO.PISA.REA', 'LO.PISA.SCI'],
+    featured: ['SE.ADT.LITR.ZS', 'SE.ADT.1524.LT.ZS', 'SE.PRM.ENRR', 'SE.SEC.ENRR', 'SE.TER.ENRR', 'SE.PRM.CMPT.ZS', 'SE.XPD.TOTL.GD.ZS', 'LO.PISA.MAT', 'LO.PISA.REA', 'LO.PISA.SCI', 'oecd:EAG_CLASS', 'oecd:EAG_STR', 'oecd:EAG_FIN_GDP', 'oecd:EAG_SAL', 'oecd:EAG_ATTAIN', 'oecd:EAG_NEET'],
     queries: ['alfabetizzazione', 'scuola', 'istruzione', 'PISA'] },
   { id: 'salute', group: 'temi', label: 'Salute e qualità della vita', hint: 'Speranza di vita, mortalità, servizi',
     featured: ['SP.DYN.LE00.IN', 'SH.DYN.MORT', 'SP.DYN.IMRT.IN', 'SH.STA.MMRT', 'SH.XPD.CHEX.PC.CD', 'SH.MED.PHYS.ZS', 'SH.H2O.BASW.ZS', 'SH.STA.BASS.ZS', 'SN.ITK.DEFC.ZS', 'fao:FS~~210041', 'fao:FS~~210091', 'fao:FS~~21042', 'fao:FS~~21025'],
     queries: ['salute', 'speranza di vita', 'mortalità infantile', 'denutrizione', 'medici', 'acqua potabile'] },
   { id: 'disuguaglianze', group: 'temi', label: 'Disuguaglianze economiche e sociali', hint: 'Povertà, Gini, genere, diritti',
-    featured: ['SI.POV.GINI', 'SI.POV.DDAY', 'SI.DST.10TH.10', 'SI.DST.FRST.20', 'SG.GEN.PARL.ZS', 'SL.TLF.CACT.FE.ZS', 'rsf:RSF.SCORE', 'VA.EST'],
+    featured: ['SI.POV.GINI', 'SI.POV.DDAY', 'SI.DST.10TH.10', 'SI.DST.FRST.20', 'SG.GEN.PARL.ZS', 'SL.TLF.CACT.FE.ZS', 'rsf:RSF.SCORE', 'VA.EST', 'oecd:IDD', 'oecd:WAGE_GAP'],
     queries: ['povertà', 'disuguaglianza', 'Gini', 'donne', 'genere', 'libertà di stampa'] },
   { id: 'territorio', group: 'temi', label: 'Territorio e organizzazione dello spazio', hint: 'Superficie, uso del suolo, densità',
     featured: ['AG.LND.TOTL.K2', 'AG.SRF.TOTL.K2', 'EN.POP.DNST', 'AG.LND.ARBL.ZS', 'AG.LND.AGRI.ZS', 'eurostat:ES.AREA', 'eurostat:ES.LCART', 'bfs:BFS.AREA', 'bfs:BFS.DENS', 'fao:RL~~6620', 'fao:RL~~6646', 'fao:RL~~6655'],
@@ -79,7 +79,7 @@ const levels = (m: IndicatorMeta) => m.levels ?? ['paesi'];
 export const SCALE_TILES: Tile[] = [
   { id: 'mondo', group: 'scala', label: 'Mondo', hint: 'Indicatori per paese: World Bank, ONU, EPI, RSF', featured: [],
     filter: (m) => levels(m).includes('paesi') },
-  { id: 'europa', group: 'scala', label: 'Europa', hint: 'Regioni NUTS (Eurostat)', featured: [],
+  { id: 'europa', group: 'scala', label: 'Europa', hint: 'Regioni NUTS (Eurostat) e regioni OCSE', featured: ['oecd:REG_DENS', 'oecd:REG_GDP', 'oecd:REG_LAB', 'oecd:REG_EDU', 'oecd:REG_GHG'],
     filter: (m) => levels(m).some((l) => l.startsWith('nuts')) },
   { id: 'svizzera', group: 'scala', label: 'Svizzera', hint: 'Cantoni e Comuni (UST)', featured: [],
     filter: (m) => levels(m).includes('cantoni') || levels(m).includes('comuni') },
@@ -126,4 +126,4 @@ function computeTileContent(tile: Tile, catalog: IndicatorMeta[], index: Indexed
   return { featured, others, total: featured.length + others.length };
 }
 
-export const PROVIDER_ORDER: ProviderId[] = ['worldbank', 'sdg', 'wpp', 'undata', 'fao', 'eurostat', 'bfs', 'ustat', 'epi', 'rsf'];
+export const PROVIDER_ORDER: ProviderId[] = ['worldbank', 'sdg', 'wpp', 'undata', 'oecd', 'fao', 'eurostat', 'bfs', 'ustat', 'epi', 'rsf'];
