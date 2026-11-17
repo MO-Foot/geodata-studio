@@ -13,7 +13,7 @@ mkdirSync('oecd', { recursive: true });
 const log = [];
 for (const [alias, ref, def] of T) {
   const [a, id, v] = ref.split(',');
-  const sr = await fetch(`${B}/dataflow/${a}/${id}/${v}?references=all&detail=referencepartial`, { headers: { Accept: SJ } });
+  const sr = await fetch(`${B}/dataflow/${a}/${id}/${v}?references=all&detail=referencepartial`, { headers: { Accept: SJ, 'Accept-Language': 'en' } });
   const stext = await sr.text();
   writeFileSync(`oecd/${alias}.structure.json`, stext);
   const j = JSON.parse(stext).data;
@@ -28,7 +28,7 @@ for (const [alias, ref, def] of T) {
     return ids[0] ?? '';
   }).join('.');
   const url = `${B}/data/${ref}/${key}?startPeriod=1990&dimensionAtObservation=AllDimensions&format=csvfile`;
-  const dr = await fetch(url, { headers: { Accept: 'application/vnd.sdmx.data+csv; charset=utf-8' } });
+  const dr = await fetch(url, { headers: { Accept: 'application/vnd.sdmx.data+csv; charset=utf-8', 'Accept-Language': 'en' } });
   const dtext = await dr.text();
   writeFileSync(`oecd/${alias}.data.csv`, dtext);
   log.push({ alias, key, url, status: dr.status, bytes: dtext.length, sstatus: sr.status, sbytes: stext.length });
