@@ -7,14 +7,20 @@ if ! command -v node >/dev/null 2>&1; then
   read -r _; exit 1
 fi
 
-if [ ! -d node_modules ]; then
-  echo "Prima installazione: scarico i componenti necessari, qualche minuto..."
+# Nuova versione (file VERSIONE diverso da quello dell'ultima preparazione): si reinstalla e si riprepara
+AGGIORNA=
+cmp -s VERSIONE dist/VERSIONE || { AGGIORNA=1; rm -rf dist; }
+[ -d node_modules ] || AGGIORNA=1
+
+if [ -n "$AGGIORNA" ]; then
+  echo "Installazione o aggiornamento: scarico i componenti necessari, qualche minuto..."
   npm ci --no-audit --no-fund || { echo "Installazione non riuscita."; read -r _; exit 1; }
 fi
 
 if [ ! -f dist/index.html ]; then
   echo "Preparo l'app..."
   VITE_BACKEND=server VITE_PROXY_URL=/proxy npm run build || { echo "Preparazione non riuscita."; read -r _; exit 1; }
+  cp VERSIONE dist/VERSIONE
 fi
 
 if [ ! -f dati/geodata.db ]; then
