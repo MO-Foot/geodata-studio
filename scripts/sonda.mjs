@@ -1,32 +1,27 @@
 // Sonda: raggiungibilità, CORS e formato delle API candidate (eseguita da GitHub Actions).
 import { writeFileSync } from 'node:fs';
-const URLS = (process.argv[2] ? process.argv.slice(2) : [
-  'https://fenixservices.fao.org/faostat/api/v1/en/groupsanddomains',
-  'https://fenixservices.fao.org/faostat/api/v1/en/data/QCL?area=5&element=5510&item=15&year=2020&area_cs=ISO3',
-  'https://faostatservices.fao.org/api/v1/en/groupsanddomains',
-  'https://faostatservices.fao.org/api/v1/en/data/QCL?area=5&element=5510&item=15&year=2020',
-  'https://bulks-faostat.fao.org/production/datasets_E.json',
-  'https://population.un.org/dataportalapi/api/v1/indicators?pageSize=5',
-  'https://population.un.org/dataportalapi/api/v1/data/indicators/49/locations/756/start/2020/end/2022?pageSize=5',
-  'https://data.un.org/ws/rest/dataflow/all/all/latest',
-  'https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=756&period=2023&partnerCode=0&cmdCode=TOTAL&flowCode=X',
-  'https://comtradeapi.un.org/files/v1/app/reference/Reporters.json',
-  'https://sdmx.oecd.org/public/rest/dataflow/all?detail=allstubs',
-  'https://sdmx.oecd.org/public/rest/dataflow/all',
-]);
+const SJ = 'application/vnd.sdmx.structure+json; version=1.0; charset=utf-8';
+const PROBES = [
+  { u: 'https://data.un.org/ws/rest/dataflow/all/all/latest', a: SJ },
+  { u: 'https://data.un.org/ws/rest/dataflow/all/all/latest', a: 'application/json' },
+  { u: 'https://sdmx.oecd.org/public/rest/dataflow/all', a: SJ },
+  { u: 'https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_REG_DEMO@DF_POP_5Y,/all?startPeriod=2020&dimensionAtObservation=AllDimensions&format=csvfilewithlabels', a: '*/*', n: 3000 },
+  { u: 'https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=756&period=2023&partnerCode=0&cmdCode=TOTAL&flowCode=X', a: 'application/json' },
+  { u: 'https://comtradeapi.un.org/public/v1/getDA/C/A/HS?reporterCode=756', a: 'application/json' },
+  { u: 'https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz', a: '*/*', n: 200, m: 'HEAD' },
+  { u: 'https://population.un.org/wpp/downloads?folder=Standard%20Projections&group=CSV%20format', a: 'text/html', n: 20000 },
+];
 const out = [];
-for (const u of URLS) {
-  const r = { url: u };
-  for (const accept of ['application/json', 'application/vnd.sdmx.structure+json;version=1.0', 'application/vnd.sdmx.data+csv;version=1.0.0']) {
-    if (accept !== 'application/json' && !u.includes('oecd') && !u.includes('data.un.org')) continue;
-    try {
-      const t0 = Date.now();
-      const res = await fetch(u, { headers: { Origin: 'https://example.org', Accept: accept }, signal: AbortSignal.timeout(60000) });
-      const body = await res.text();
-      r[accept] = { status: res.status, ms: Date.now() - t0, cors: res.headers.get('access-control-allow-origin'), type: res.headers.get('content-type'), bytes: body.length, head: body.slice(0, 1500) };
-    } catch (e) { r[accept] = { error: String(e) }; }
-  }
-  out.push(r);
-  console.log(u, JSON.stringify(Object.values(r).slice(1).map((x) => x.status ?? x.error)));
+for (const p of PROBES) {
+  try {
+    const t0 = Date.now();
+    const res = await fetch(p.u, { method: p.m ?? 'GET', headers: { Origin: 'https://example.org', Accept: p.a, 'Accept-Language': 'en' }, signal: AbortSignal.timeout(90000) });
+    const body = p.m === 'HEAD' ? '' : await res.text();
+    out.push({ ...p, status: res.status, ms: Date.now() - t0, headers: Object.fromEntries(res.headers), bytes: body.length, head: body.slice(0, p.n ?? 1500), body: body.length < 4e6 && /dataflow/.test(p.u) ? body : undefined });
+  } catch (e) { out.push({ ...p, error: String(e) }); }
+  console.log(p.u, out.at(-1).status ?? out.at(-1).error);
 }
+// FAO: elenco dei pacchetti di dati
+const fao = await (await fetch('https://bulks-faostat.fao.org/production/datasets_E.json')).json();
+out.push({ u: 'fao-datasets', list: fao.Datasets.Dataset.map((d) => ({ code: d.DatasetCode, name: d.DatasetName, file: d.FileLocation, size: d.FileSize, upd: d.DateUpdate })) });
 writeFileSync('sonda.json', JSON.stringify(out, null, 1));
