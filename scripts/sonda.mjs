@@ -2,6 +2,9 @@
 import { writeFileSync } from 'node:fs';
 const SJ = 'application/vnd.sdmx.structure+json; version=1.0; charset=utf-8';
 const PROBES = [
+  { u: 'https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=757&period=2023&partnerCode=0&cmdCode=TOTAL&flowCode=X', a: 'application/json' },
+  { u: 'https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842&period=2022&partnerCode=0&cmdCode=TOTAL&flowCode=M&includeDesc=true', a: 'application/json' },
+  { u: 'https://comtradeapi.un.org/files/v1/app/reference/partnerAreas.json', a: 'application/json' },
   { u: 'https://data.un.org/ws/rest/dataflow/all/all/latest', a: SJ },
   { u: 'https://data.un.org/ws/rest/dataflow/all/all/latest', a: 'application/json' },
   { u: 'https://sdmx.oecd.org/public/rest/dataflow/all', a: SJ },

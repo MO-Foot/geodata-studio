@@ -9,7 +9,7 @@ import { Readable } from 'node:stream';
 import countries from 'i18n-iso-countries';
 
 const OUT = 'dati';
-const only = (process.argv[2] ?? 'fao,wpp').split(',');
+const only = (process.argv[2] ?? 'fao,wpp,syb').split(',');
 
 /** Codice M49 ("'004", "4") → ISO3; aggregati principali con codici WB. */
 const AGG = { '001': 'WLD' };
@@ -161,15 +161,60 @@ async function wpp() {
   console.log('WPP', cols.length, 'colonne');
 }
 
-// ---------------- UN Statistical Yearbook: solo elenco dei file (sonda) ----------------
+// ---------------- UNdata: tabelle dello Statistical Yearbook (CSV) ----------------
+// Formato: riga titolo, poi intestazione «Region/Country/Area,,Year,Series,Value,Footnotes,Source».
 async function syb() {
-  mkdirSync(`${OUT}/syb`, { recursive: true });
-  const pages = ['https://data.un.org/', 'https://unstats.un.org/UNSDWebsite/publications/statistical-yearbook/'];
-  const links = [];
-  for (const p of pages) {
-    try { const h = await (await fetch(p)).text(); for (const m of h.matchAll(/href="([^"]*SYB[^"]*)"/gi)) links.push(new URL(m[1], p).href); } catch (e) { links.push(`ERR ${p} ${e}`); }
+  const dir = `${OUT}/syb`; mkdirSync(dir, { recursive: true });
+  const links = new Set();
+  for (const p of ['https://data.un.org/legacy/', 'https://data.un.org/Default.aspx', 'https://data.un.org/']) {
+    try {
+      const h = await (await fetch(p)).text();
+      for (const m of h.matchAll(/href="([^"]+\.csv)"/gi)) links.add(new URL(m[1].replace(/&amp;/g, '&'), p).href);
+    } catch (e) { console.log('SYB pagina', p, String(e)); }
   }
-  writeFileSync(`${OUT}/syb/links.json`, JSON.stringify([...new Set(links)], null, 1));
+  console.log('SYB', links.size, 'file CSV');
+  const catalog = [];
+  const series = new Map(); // nome serie → { table, unitHint, geo:{iso:{y:v}} }
+  for (const url of links) {
+    let text;
+    try { const r = await fetch(url); if (!r.ok) { console.log('  ', r.status, url); continue; } text = await r.text(); } catch (e) { console.log('  ERR', url); continue; }
+    const lines = text.replace(/^﻿/, '').split(/\r?\n/);
+    const table = parseCsvLine(lines[0])[1] || parseCsvLine(lines[0])[0];
+    const head = parseCsvLine(lines[1]);
+    const iYear = head.findIndex((h) => /^year$/i.test(h.trim()));
+    const iSeries = head.findIndex((h) => /^series$/i.test(h.trim()));
+    const iValue = head.findIndex((h) => /^value$/i.test(h.trim()));
+    const iSource = head.findIndex((h) => /^source$/i.test(h.trim()));
+    if (iYear < 0 || iSeries < 0 || iValue < 0) { console.log('  formato?', url, head.join('|')); continue; }
+    let n = 0;
+    for (const line of lines.slice(2)) {
+      if (!line.trim()) continue;
+      const f = parseCsvLine(line);
+      const geo = m49(f[0]);
+      if (!geo) continue;
+      const v = Number(String(f[iValue]).replace(/,/g, ''));
+      const y = Number(f[iYear]);
+      if (!Number.isFinite(v) || !Number.isFinite(y) || f[iValue] === '' || f[iValue] === '...') continue;
+      const name = f[iSeries].trim();
+      let s = series.get(name);
+      if (!s) series.set(name, (s = { table, url, source: new Set(), geo: {} }));
+      if (iSource >= 0 && f[iSource]) s.source.add(f[iSource].trim());
+      (s.geo[geo] ??= {})[y] = round(v); n++;
+    }
+    console.log('  ', table, n);
+  }
+  let i = 0;
+  for (const [name, s] of series) {
+    const geos = Object.keys(s.geo).length;
+    if (geos < 20) continue;
+    const code = `S${String(++i).padStart(3, '0')}`;
+    const years = [...new Set(Object.values(s.geo).flatMap((g) => Object.keys(g).map(Number)))].sort((a, b) => a - b);
+    // anni sparsi (es. 2010, 2015, 2022): si salvano come elenco esplicito
+    writeFileSync(`${dir}/${code}.json`, JSON.stringify({ years, geo: Object.fromEntries(Object.entries(s.geo).map(([g, byY]) => [g, years.map((y) => byY[y] ?? null)])) }));
+    catalog.push({ code, name, table: s.table, url: s.url, sources: [...s.source].slice(0, 3), years: [years[0], years.at(-1)], nYears: years.length, geos });
+  }
+  writeFileSync(`${dir}/catalog.json`, JSON.stringify(catalog));
+  console.log('SYB serie', catalog.length);
 }
 
 if (only.includes('fao')) await fao();
