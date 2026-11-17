@@ -83,8 +83,9 @@ export const SCALE_TILES: Tile[] = [
     filter: (m) => levels(m).some((l) => l.startsWith('nuts')) },
   { id: 'svizzera', group: 'scala', label: 'Svizzera', hint: 'Cantoni e Comuni (UST)', featured: [],
     filter: (m) => levels(m).includes('cantoni') || levels(m).includes('comuni') },
-  { id: 'ticino', group: 'scala', label: 'Ticino', hint: 'Comuni ticinesi (UST): carta con inquadratura Ticino', featured: [],
-    filter: (m) => levels(m).includes('comuni') },
+  { id: 'ticino', group: 'scala', label: 'Ticino', hint: 'Tabelle USTAT e Comuni ticinesi (UST)',
+    featured: ['ustat:STATPOP_01', 'ustat:SCEN_01', 'ustat:STATENT_02', 'ustat:SEA_A_02', 'ustat:RSS_01', 'ustat:SDL_01', 'ustat:UDSC_02', 'ustat:POL_01'],
+    filter: (m) => m.provider === 'ustat' || levels(m).includes('comuni') },
 ];
 
 export const ALL_TILES = [...THEME_TILES, ...AGENDA_TILES, ...SCALE_TILES];
@@ -125,4 +126,4 @@ function computeTileContent(tile: Tile, catalog: IndicatorMeta[], index: Indexed
   return { featured, others, total: featured.length + others.length };
 }
 
-export const PROVIDER_ORDER: ProviderId[] = ['worldbank', 'sdg', 'eurostat', 'bfs', 'epi', 'rsf'];
+export const PROVIDER_ORDER: ProviderId[] = ['worldbank', 'sdg', 'eurostat', 'bfs', 'ustat', 'epi', 'rsf'];

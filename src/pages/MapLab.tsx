@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Empty, ErrorBox, Loading } from '../components/Feedback';
 import { IconDownload, IconSave } from '../components/Icons';
 import { IndicatorPicker } from '../components/IndicatorPicker';
+import { UstatDims } from '../providers/ustat/UstatDims';
 import { InfoButton } from '../components/InfoButton';
 import { trackProject, useTrackIndicator } from '../store/stats';
 import { PageHeader } from '../components/Layout';
@@ -43,7 +44,7 @@ export function MapLab() {
     palette: settings.palette,
     reverse: false,
     projection: settings.projection,
-    region: 'mondo',
+    region: ind.provider === 'ustat' ? 'ticino' : 'mondo',
     title: '',
     subtitle: '',
   });
@@ -74,7 +75,8 @@ export function MapLab() {
   const series = useSeries(cfg?.indicator.provider, cfg?.indicator.code);
 
   // Livello geografico: quelli offerti dall'indicatore (paesi per le fonti mondiali)
-  const levels: GeoLevel[] = details.data?.levels ?? ['paesi'];
+  const noMap = !!details.data && details.data.provider === 'ustat' && !details.data.levels?.length;
+  const levels: GeoLevel[] = details.data?.levels?.length ? details.data.levels : ['paesi'];
   const level: GeoLevel = cfg?.level && levels.includes(cfg.level) ? cfg.level : levels.includes('nuts2') ? 'nuts2' : levels[0];
   const isWorld = level === 'paesi';
   const geo = useAsync(() => loadLevel(level), [level]);
@@ -192,6 +194,17 @@ export function MapLab() {
               }}
             />
           </div>
+          {cfg?.indicator.provider === 'ustat' && (
+            <UstatDims
+              code={cfg.indicator.code}
+              onChange={(code) => {
+                const ind = { ...cfg.indicator, code };
+                setProjectId(undefined);
+                setParams({ ind: indParam(ind.provider, ind.code) });
+                setCfg({ ...cfg, indicator: ind, year: null, title: '', subtitle: '' });
+              }}
+            />
+          )}
 
           {cfg && stats && stats.years.length === 1 && (
             <div className="field">
@@ -309,9 +322,12 @@ export function MapLab() {
 
         <section className="canvas">
           {!cfg && <Empty title="Scegli un indicatore per iniziare">Ad esempio «densità di popolazione» o «PIL pro capite». Puoi anche partire da una scheda in Esplora dati.</Empty>}
-          {cfg && (geo.loading || terr.loading || series.loading) && <Loading label={(cfg.indicator.provider === 'bfs' || cfg.indicator.provider === 'sdg') && series.loading ? (cfg.indicator.provider === 'sdg' ? 'Scaricamento dei dati ONU' : 'Scaricamento dei dati UST') + ': la prima volta può richiedere fino a un minuto, poi restano in memoria per 7 giorni…' : 'Preparazione della carta…'} />}
+          {cfg && (geo.loading || terr.loading || series.loading) && <Loading label={(cfg.indicator.provider === 'bfs' || cfg.indicator.provider === 'sdg' || cfg.indicator.provider === 'ustat') && series.loading ? (cfg.indicator.provider === 'sdg' ? 'Scaricamento dei dati ONU' : cfg.indicator.provider === 'ustat' ? 'Scaricamento della tabella USTAT' : 'Scaricamento dei dati UST') + ': la prima volta può richiedere fino a un minuto, poi restano in memoria per 7 giorni…' : 'Preparazione della carta…'} />}
           {cfg && (geo.error || terr.error || series.error) && <ErrorBox message={(geo.error || terr.error || series.error)!} />}
-          {cfg && geo.data && terr.data && series.data && (
+          {cfg && noMap && (
+            <Empty title="Questa tabella non va su una carta">I dati USTAT di questa tabella sono per Distretto, Regione o solo per il Cantone, senza confini disponibili. <Link to={`/grafici?ind=${encodeURIComponent(indParam(cfg.indicator.provider, cfg.indicator.code))}`}>Aprila nei Grafici</Link>.</Empty>
+          )}
+          {cfg && !noMap && geo.data && terr.data && series.data && (
             <>
               {values.size === 0 ? (
                 <Empty title="Nessun valore per questo livello">L'indicatore non contiene dati per il livello geografico e l'anno selezionati. Prova un altro livello o un altro anno.</Empty>

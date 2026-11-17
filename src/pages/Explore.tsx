@@ -6,6 +6,7 @@ import { Empty, ErrorBox, Loading } from '../components/Feedback';
 import { IconDownload, IconSearch } from '../components/Icons';
 import { PageHeader } from '../components/Layout';
 import { MetaCard, unitLabel } from '../components/MetaCard';
+import { UstatDims } from '../providers/ustat/UstatDims';
 import { exportCsv, slug } from '../lib/export';
 import { useCatalog, useDetails, useSeries, useSeriesStats, useTerritories } from '../lib/hooks';
 import { indParam, parseIndParam } from '../lib/indicatorRef';
@@ -114,7 +115,7 @@ export function Explore() {
             <button className="link-btn back-link" onClick={() => openTile(null)}>← Tutti i temi</button>
             <h2 className="tile-title" style={tile.goal ? { borderColor: SDG_COLORS[tile.goal - 1] } : undefined}>{tile.label}</h2>
             {tile.id === 'ticino' && (
-              <p className="muted small">Apri un indicatore e, nel Laboratorio cartografico, scegli «Svizzera: Comuni» e l'inquadratura «Ticino».</p>
+              <p className="muted small">In cima le tabelle dell'Ufficio di statistica del Cantone Ticino (USTAT), con le categorie da scegliere; seguono gli indicatori federali per Comune (UST). Sulla carta, le tabelle per Comune si aprono già inquadrate sul Ticino.</p>
             )}
             {content.featured.length > 0 && (
               <>
@@ -137,7 +138,7 @@ export function Explore() {
             })()}
           </section>
           <section className="detail">
-            {selectedRef ? <IndicatorDetail provider={selectedRef.provider} code={selectedRef.code} /> : <Empty title="Seleziona un indicatore">La scheda mostrerà fonte, unità, copertura, anni disponibili e avvertenze metodologiche.</Empty>}
+            {selectedRef ? <IndicatorDetailSel key={`${selectedRef.provider}/${selectedRef.code}`} provider={selectedRef.provider} code={selectedRef.code} /> : <Empty title="Seleziona un indicatore">La scheda mostrerà fonte, unità, copertura, anni disponibili e avvertenze metodologiche.</Empty>}
           </section>
         </div>
       )}
@@ -181,6 +182,19 @@ const PREVIEW_WORLD = ['WLD', 'CHE', 'ITA', 'DEU', 'FRA'];
 const PREVIEW_EUROPE = ['EU27_2020', 'CH', 'IT', 'DE', 'FR'];
 const PREVIEW_SWISS = ['CH', 'ct:21', 'mun:5192', 'mun:5002', 'mun:5113'];
 
+function IndicatorDetailSel({ provider, code }: { provider: ProviderId; code: string }) {
+  const [cur, setCur] = useState(code);
+  if (provider !== 'ustat') return <IndicatorDetail provider={provider} code={code} />;
+  return (
+    <>
+      <div className="panel"><div className="panel-title">Categorie della tabella</div><UstatDims code={cur} onChange={setCur} /></div>
+      <IndicatorDetail provider={provider} code={cur} />
+    </>
+  );
+}
+
+const PREVIEW_TICINO = ['ct:21', 'mun:5192', 'mun:5002', 'mun:5113', 'mun:5250'];
+
 function IndicatorDetail({ provider, code }: { provider: ProviderId; code: string }) {
   const details = useDetails(provider, code);
   useTrackIndicator(details.data);
@@ -199,10 +213,11 @@ function IndicatorDetail({ provider, code }: { provider: ProviderId; code: strin
     if (!series.data || !terr.data || !stats?.firstYear) return null;
     const years: number[] = [];
     for (let y = stats.firstYear; y <= stats.lastYear!; y++) years.push(y);
-    const preview = provider === 'eurostat' ? PREVIEW_EUROPE : provider === 'bfs' ? PREVIEW_SWISS : PREVIEW_WORLD;
+    let preview = provider === 'eurostat' ? PREVIEW_EUROPE : provider === 'bfs' ? PREVIEW_SWISS : provider === 'ustat' ? PREVIEW_TICINO : PREVIEW_WORLD;
+    if (provider === 'ustat' && !series.data.observations.some((o) => preview.includes(o.geo))) preview = [...new Set(series.data.observations.map((o) => o.geo))].slice(0, 5);
     const lines = preview.map((g) => {
       const byYear = new Map(series.data!.observations.filter((o) => o.geo === g).map((o) => [o.year, o.value]));
-      return { name: provider === 'eurostat' || provider === 'bfs' ? series.data!.observations.find((o) => o.geo === g)?.geoNameSource ?? g : territoryName(g, terr.data), values: years.map((y) => byYear.get(y) ?? null) };
+      return { name: provider === 'eurostat' || provider === 'bfs' || provider === 'ustat' ? series.data!.observations.find((o) => o.geo === g)?.geoNameSource ?? g : territoryName(g, terr.data), values: years.map((y) => byYear.get(y) ?? null) };
     }).filter((l) => l.values.some((v) => v != null));
     return { years, lines };
   }, [series.data, terr.data, stats]);

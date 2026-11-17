@@ -26,10 +26,10 @@ export function IndicatorPicker({ value, onChange }: { value?: IndicatorRef; onC
       const c = tileContent(t, catalog, index);
       return { title: t.label, items: [...c.featured, ...c.others].slice(0, 25) };
     }
-    if (value && (value.provider === 'bfs' || value.provider === 'eurostat')) {
+    if (value && (value.provider === 'bfs' || value.provider === 'eurostat' || value.provider === 'ustat')) {
       return {
-        title: value.provider === 'bfs' ? 'Altri indicatori per Cantoni e Comuni (UST)' : 'Altri indicatori per le regioni europee (Eurostat)',
-        items: catalog.filter((m) => m.provider === value.provider && m.code !== value.code),
+        title: value.provider === 'bfs' ? 'Altri indicatori per Cantoni e Comuni (UST)' : value.provider === 'ustat' ? 'Altre tabelle del Cantone Ticino (USTAT)' : 'Altri indicatori per le regioni europee (Eurostat)',
+        items: catalog.filter((m) => m.provider === value.provider && m.code !== value.code.split('~')[0]),
       };
     }
     // stesso tema dell'indicatore attuale, altrimenti i temi principali

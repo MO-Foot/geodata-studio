@@ -5,6 +5,7 @@ import { barOption, lineOption } from '../charts/options';
 import { Empty, ErrorBox, Loading } from '../components/Feedback';
 import { IconDownload, IconSave } from '../components/Icons';
 import { IndicatorPicker } from '../components/IndicatorPicker';
+import { UstatDims } from '../providers/ustat/UstatDims';
 import { InfoButton } from '../components/InfoButton';
 import { trackProject, useTrackIndicator } from '../store/stats';
 import { PageHeader } from '../components/Layout';
@@ -20,9 +21,11 @@ import { useSettings } from '../store/settings';
 const DEFAULT_TERRITORIES = ['WLD', 'CHE', 'ITA', 'DEU', 'FRA'];
 const DEFAULT_EUROPE = ['CH', 'IT', 'DE', 'FR', 'EU27_2020'];
 const DEFAULT_SWISS = ['CH', 'ct:21', 'ct:1', 'ct:25', 'ct:3'];
+const DEFAULT_TICINO = ['ct:21', 'mun:5192', 'mun:5002', 'mun:5113', 'mun:5250'];
+const DEFAULT_PARTNERS = ['ITA', 'DEU', 'FRA', 'USA', 'CHN'];
 
 function defaults(ind: IndicatorRef): ChartConfig {
-  return { indicator: ind, kind: 'linea', territories: ind.provider === 'eurostat' ? DEFAULT_EUROPE : ind.provider === 'bfs' ? DEFAULT_SWISS : DEFAULT_TERRITORIES, fromYear: null, toYear: null, year: null, topN: 15, rankingMode: 'primi', title: '' };
+  return { indicator: ind, kind: 'linea', territories: ind.provider === 'eurostat' ? DEFAULT_EUROPE : ind.provider === 'bfs' ? DEFAULT_SWISS : ind.provider === 'ustat' ? (ind.code.startsWith('UDSC') ? DEFAULT_PARTNERS : DEFAULT_TICINO) : DEFAULT_TERRITORIES, fromYear: null, toYear: null, year: null, topN: 15, rankingMode: 'primi', title: '' };
 }
 
 export function Charts() {
@@ -80,6 +83,7 @@ export function Charts() {
     if (cfg.fromYear == null) p.fromYear = stats.firstYear;
     if (cfg.toYear == null) p.toYear = stats.lastYear;
     if (cfg.year == null) p.year = stats.suggestedYear ?? stats.lastYear;
+    if (cfg.indicator.provider === 'ustat' && available.size && !cfg.territories.some((t) => available.has(t))) p.territories = [...available].slice(0, 5);
     if (Object.keys(p).length) setCfg((c) => (c ? { ...c, ...p } : c));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stats]);
@@ -135,6 +139,8 @@ export function Charts() {
       if (cfg.indicator.provider === 'bfs') {
         const pfx = rows.some((r) => r.code.startsWith('ct:')) ? 'ct:' : 'mun:';
         rows = rows.filter((r) => r.code.startsWith(pfx));
+      } else if (cfg.indicator.provider === 'ustat') {
+        rows = rows.some((r) => r.code.startsWith('mun:')) ? rows.filter((r) => r.code.startsWith('mun:')) : rows.filter((r) => r.code !== 'ct:21' && r.code !== 'CH');
       } else if (regional && rows.some((r) => r.code.length === 4)) rows = rows.filter((r) => r.code.length === 4);
       rows.sort((a, b) => b.value - a.value);
       rows = cfg.rankingMode === 'primi' ? rows.slice(0, cfg.topN) : rows.slice(-cfg.topN).reverse();
@@ -188,6 +194,17 @@ export function Charts() {
               }}
             />
           </div>
+          {cfg?.indicator.provider === 'ustat' && (
+            <UstatDims
+              code={cfg.indicator.code}
+              onChange={(code) => {
+                const ind = { ...cfg.indicator, code };
+                setProjectId(undefined);
+                setParams({ ind: indParam(ind.provider, ind.code) });
+                setCfg({ ...cfg, indicator: ind, fromYear: null, toYear: null, year: null, title: '' });
+              }}
+            />
+          )}
           {cfg && (
             <>
               <div className="field">

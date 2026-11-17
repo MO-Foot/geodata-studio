@@ -2,6 +2,7 @@ import type { DataProvider, ProviderId } from './types';
 import { epiProvider } from './epi/provider';
 import { bfsProvider } from './bfs/provider';
 import { sdgProvider } from './sdg/provider';
+import { ustatProvider } from './ustat/provider';
 import { eurostatProvider } from './eurostat/provider';
 import { rsfProvider } from './rsf/provider';
 import { worldBankProvider } from './worldbank/provider';
@@ -14,6 +15,7 @@ export const providers: Record<ProviderId, DataProvider> = {
   eurostat: eurostatProvider,
   bfs: bfsProvider,
   sdg: sdgProvider,
+  ustat: ustatProvider,
 };
 
 export const activeProviders = Object.values(providers);
@@ -112,7 +114,7 @@ export const sourceCatalog: SourceInfo[] = [
   { id: 'unhcr', name: 'UNHCR Refugee Data Finder', organization: 'UNHCR', scope: 'Rifugiati e sfollati.', url: 'https://www.unhcr.org/refugee-statistics/', status: 'da valutare' },
   { id: 'cds', name: 'Copernicus Climate Data Store', organization: 'Copernicus / ECMWF', scope: 'Dati climatici (richiede registrazione).', url: 'https://cds.climate.copernicus.eu/', status: 'da valutare' },
   { id: 'meteoswiss', name: 'MeteoSvizzera', organization: 'Confederazione Svizzera', scope: 'Clima e meteorologia in Svizzera.', url: 'https://www.meteosvizzera.admin.ch/', status: 'da valutare' },
-  { id: 'ustat', name: 'Ufficio di statistica del Cantone Ticino (USTAT)', organization: 'Cantone Ticino', scope: 'Dati cantonali, regionali e comunali.', url: 'https://www4.ti.ch/dfe/dr/ustat/', status: 'da valutare' },
+  { id: 'ustat', name: 'Ufficio di statistica del Cantone Ticino (USTAT)', organization: 'Cantone Ticino', scope: 'Dati cantonali, regionali e comunali.', url: 'https://www.ti.ch/ustat', status: 'attiva', notes: '30 tabelle interattive (cubi): popolazione per Comune dal 1981, scenari demografici, aziende e addetti per Comune, salari, commercio estero, edifici e abitazioni per Comune, allievi, diplomi, studenti, elezioni. Le categorie si scelgono nella scheda.' },
   { id: 'geoadmin', name: 'geo.admin.ch', organization: 'Confederazione Svizzera (swisstopo e uffici federali)', scope: 'Atlante Svizzera: sfondi swisstopo e 70 strati tematici (popolazione per ettaro, uso del suolo, clima, ghiacciai, pericoli naturali, aree protette, trasporti, energia, geologia, confini).', url: 'https://www.geo.admin.ch/', status: 'attiva', notes: 'Carte WMTS caricate direttamente dal servizio federale. Uso libero con citazione della fonte; alcuni dati (es. statistica della popolazione UST) richiedono autorizzazione per usi commerciali.' },
   { id: 'osm', name: 'OpenStreetMap', organization: 'OpenStreetMap Foundation', scope: 'Dati geografici collaborativi.', url: 'https://www.openstreetmap.org/', status: 'da valutare' },
 ];
