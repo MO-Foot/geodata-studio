@@ -4,7 +4,7 @@ name: Titoli dei cataloghi
 on:
   workflow_dispatch:
   push:
-    paths: ['scripts/dump_catalog.mjs', '.github/workflows/catalogo.yml']
+    paths: ['scripts/dump_catalog.mjs', 'scripts/dump_geoadmin.mjs', '.github/workflows/catalogo.yml']
 permissions:
   contents: write
 jobs:
@@ -15,14 +15,15 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node scripts/dump_catalog.mjs
+      - run: node scripts/dump_geoadmin.mjs
       - name: Salva nel ramo catalogo
         run: |
-          mv catalog-titles.json /tmp/
+          mv catalog-titles.json geoadmin-layers.json /tmp/
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git checkout --orphan catalogo
           git rm -rfq .
-          cp /tmp/catalog-titles.json .
-          git add catalog-titles.json
+          cp /tmp/catalog-titles.json /tmp/geoadmin-layers.json .
+          git add catalog-titles.json geoadmin-layers.json
           git commit -qm "Titoli dei cataloghi $(date -u +%F)"
           git push -f origin catalogo
