@@ -1,0 +1,16 @@
+# Scarica i titoli dei cataloghi (World Bank, ONU-SDG) per preparare le traduzioni italiane.
+name: Titoli dei cataloghi
+on:
+  workflow_dispatch:
+  push:
+    paths: ['scripts/dump_catalog.mjs', '.github/workflows/catalogo.yml']
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/dump_catalog.mjs
+      - uses: actions/upload-artifact@v4
+        with: { name: catalog-titles, path: catalog-titles.json, retention-days: 7 }
