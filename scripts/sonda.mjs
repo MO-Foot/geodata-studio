@@ -1,4 +1,4 @@
-// Sonda: raggiungibilità, CORS e formato delle API candidate (eseguita da GitHub Actions).
+// Sonda: raggiungibilità, CORS e formato delle API candidate (GitHub Actions). Elenco OCSE incluso.
 import { writeFileSync } from 'node:fs';
 const SJ = 'application/vnd.sdmx.structure+json; version=1.0; charset=utf-8';
 const PROBES = [
