@@ -1,0 +1,3447 @@
+CHARSET="ANSI";
+AXIS-VERSION="2000";
+CREATION-DATE="20220314 15:00";
+DECIMALS=11;
+SHOWDECIMALS=0;
+MATRIX="cubi_RIFOS_02";
+AGGREGALLOWED="NO";
+SUBJECT-CODE="x";
+SUBJECT-AREA="";
+DESCRIPTION="Popolazione residente permanente di 15 e più anni, secondo lo stato di attività potenziale e il sesso, per grande regione, in Svizzera, dal 2010 ";
+TITLE="Popolazione residente permanente di 15 e più anni, secondo lo stato di attività potenziale e il sesso, per grande regione, in Svizzera, dal 2010 ";
+CONTENTS="Popolazione residente permanente di 15 e più anni, secondo lo stato di attività potenziale e il sesso, per grande regione, in Svizzera, dal 2010 ";
+UNITS="";
+STUB="anno","grande_regione","stato_attività_potenziale","sesso";
+VALUES("sesso")="Totale","Uomini","Donne";
+VALUES("stato_attività_potenziale")="Totale","Occupati a tempo pieno (RIFOS)","Apprendisti","Occupati a tempo parziale desiderato","Sottoccupati","Disoccupati ai sensi dell'ILO iscritti","Disoccupati ai sensi dell'ILO non iscritti","Persone scoraggiate","Altre persone non attive disponibili","Persone non attive che cercano lavoro","Altre persone non attive non disponibili";
+VALUES("grande_regione")="Svizzera","Regione del lemano","Espace Mittelland","Svizzera nordoccidentale","Zurigo","Svizzera orientale","Svizzera centrale","Ticino";
+VALUES("anno")="2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020";
+SOURCE="Fonte: Rilevazione sulle forze di lavoro in Svizzera (RIFOS), Ufficio federale di statistica, Neuchâtel
+Elaborazione: Ufficio di statistica (Ustat), Giubiasco";
+SURVEY="Fonte: Rilevazione sulle forze di lavoro in Svizzera (RIFOS), Ufficio federale di statistica, Neuchâtel";
+NOTE="https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=definizioni.fonti&tema=35&id=51&proID=155";
+NOTE="";
+NOTE="Ultima modifica: 07.03.2022";
+NOTE="Segni utilizzati";
+NOTE="...: dato non disponibile";
+NOTE="X: dato non pubblicato per motivi legati alla protezione dei dati";
+NOTE="( ): stima basata su meno di 90 osservazioni. I risultati sono da interpretare con molta precauzione.";
+NOTE="Variabili presenti nel cubo di dati:#anno: l'anno dell'inchiesta#grande_regione: la grande regione svizzera#stato_attività_potenziale: lo stato di attività della persona (vedi il Glossario)#sesso: il sesso della persona";
+NOTE="";
+NOTE="Glossario:";
+NOTE="Occupati a tempo pieno (RIFOS): https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=definizioni.glossario&id=526&tema=35";
+NOTE="Apprendisti: https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=definizioni.glossario&tema=35&id=2267";
+NOTE="Occupati a tempo parziale desiderato: https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=definizioni.glossario&tema=35&id=2269";
+NOTE="Sottoccupati: https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=definizioni.glossario&tema=35&id=130";
+NOTE="Disoccupati ai sensi dell'ILO iscritti: https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=definizioni.glossario&tema=35&id=2271";
+NOTE="Disoccupati ai sensi dell'ILO non iscritti: https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=definizioni.glossario&id=2272&tema=35";
+NOTE="Persone scoraggiate: https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=definizioni.glossario&tema=35&id=2262";
+NOTE="Altre persone non attive disponibili: https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=definizioni.glossario&id=2263&tema=35";
+NOTE="Persone non attive che cercano lavoro: https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=definizioni.glossario&tema=35&id=2265";
+NOTE="Altre persone non attive non disponibili: https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=definizioni.glossario&tema=35&id=2264";
+NOTE="Segni, simboli, abbreviazioni, sigle e concetti statistici usati nei prodotti dell'Ustat: http://www4.ti.ch/fileadmin/DFE/DR-USTAT/Prodotti/Definizioni/segni_sigle_simboli.pdf";
+LAST-UPDATED="20220314 15:00:24";
+INFO="File generated using R";
+REFPERIOD="2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020";
+DATASYMBOL2="X";
+DATASYMBOL3="...";
+DATASYMBOL5="( )";
+DATANOTECELL("2010","Svizzera","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2010","Svizzera","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2010","Regione del lemano","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2010","Regione del lemano","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2010","Regione del lemano","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2010","Regione del lemano","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2010","Regione del lemano","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2010","Espace Mittelland","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2010","Espace Mittelland","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2010","Espace Mittelland","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2010","Svizzera nordoccidentale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2010","Svizzera nordoccidentale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2010","Svizzera nordoccidentale","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2010","Svizzera nordoccidentale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2010","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2010","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2010","Zurigo","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2010","Zurigo","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2010","Zurigo","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2010","Zurigo","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2010","Zurigo","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2010","Svizzera orientale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2010","Svizzera orientale","Disoccupati ai sensi dell'ILO non iscritti","Donne")="( )";
+DATANOTECELL("2010","Svizzera orientale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2010","Svizzera orientale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2010","Svizzera orientale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2010","Svizzera orientale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2010","Svizzera centrale","Sottoccupati","Uomini")="( )";
+DATANOTECELL("2010","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2010","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2010","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2010","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Donne")="( )";
+DATANOTECELL("2010","Svizzera centrale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2010","Svizzera centrale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2010","Svizzera centrale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2010","Svizzera centrale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2010","Ticino","Apprendisti","Uomini")="( )";
+DATANOTECELL("2010","Ticino","Apprendisti","Donne")="( )";
+DATANOTECELL("2010","Ticino","Sottoccupati","Uomini")="( )";
+DATANOTECELL("2010","Ticino","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2010","Ticino","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2010","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Totale")="( )";
+DATANOTECELL("2010","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2010","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Donne")="( )";
+DATANOTECELL("2010","Ticino","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2010","Ticino","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2010","Ticino","Altre persone non attive disponibili","Uomini")="( )";
+DATANOTECELL("2010","Ticino","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2010","Ticino","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2010","Ticino","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2011","Svizzera","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2011","Svizzera","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2011","Regione del lemano","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2011","Regione del lemano","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2011","Regione del lemano","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2011","Regione del lemano","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2011","Regione del lemano","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2011","Espace Mittelland","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2011","Espace Mittelland","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2011","Espace Mittelland","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2011","Espace Mittelland","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2011","Svizzera nordoccidentale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2011","Svizzera nordoccidentale","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2011","Svizzera nordoccidentale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2011","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2011","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2011","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2011","Zurigo","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2011","Zurigo","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2011","Zurigo","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2011","Zurigo","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2011","Zurigo","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2011","Svizzera orientale","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2011","Svizzera orientale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2011","Svizzera orientale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2011","Svizzera orientale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2011","Svizzera orientale","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2011","Svizzera orientale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2011","Svizzera orientale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2011","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2011","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2011","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2011","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Donne")="( )";
+DATANOTECELL("2011","Svizzera centrale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2011","Svizzera centrale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2011","Svizzera centrale","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2011","Svizzera centrale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2011","Svizzera centrale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2011","Ticino","Apprendisti","Uomini")="( )";
+DATANOTECELL("2011","Ticino","Apprendisti","Donne")="( )";
+DATANOTECELL("2011","Ticino","Sottoccupati","Uomini")="( )";
+DATANOTECELL("2011","Ticino","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2011","Ticino","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2011","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2011","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Donne")="( )";
+DATANOTECELL("2011","Ticino","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2011","Ticino","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2011","Ticino","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2011","Ticino","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2011","Ticino","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2011","Ticino","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2012","Svizzera","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2012","Regione del lemano","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2012","Regione del lemano","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2012","Regione del lemano","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2012","Regione del lemano","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2012","Espace Mittelland","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2012","Espace Mittelland","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2012","Espace Mittelland","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2012","Svizzera nordoccidentale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2012","Svizzera nordoccidentale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2012","Svizzera nordoccidentale","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2012","Svizzera nordoccidentale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2012","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2012","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2012","Zurigo","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2012","Zurigo","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2012","Zurigo","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2012","Zurigo","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2012","Svizzera orientale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2012","Svizzera orientale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2012","Svizzera orientale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2012","Svizzera orientale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2012","Svizzera orientale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2012","Svizzera orientale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2012","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2012","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2012","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2012","Svizzera centrale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2012","Svizzera centrale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2012","Svizzera centrale","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2012","Svizzera centrale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2012","Svizzera centrale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2012","Ticino","Apprendisti","Uomini")="( )";
+DATANOTECELL("2012","Ticino","Apprendisti","Donne")="( )";
+DATANOTECELL("2012","Ticino","Sottoccupati","Uomini")="( )";
+DATANOTECELL("2012","Ticino","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2012","Ticino","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2012","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2012","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Donne")="( )";
+DATANOTECELL("2012","Ticino","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2012","Ticino","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2012","Ticino","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2012","Ticino","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2012","Ticino","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2013","Svizzera","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2013","Regione del lemano","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2013","Regione del lemano","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2013","Regione del lemano","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2013","Regione del lemano","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2013","Espace Mittelland","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2013","Espace Mittelland","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2013","Espace Mittelland","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2013","Svizzera nordoccidentale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2013","Svizzera nordoccidentale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2013","Svizzera nordoccidentale","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2013","Svizzera nordoccidentale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2013","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2013","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2013","Zurigo","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2013","Zurigo","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2013","Zurigo","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2013","Zurigo","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2013","Svizzera orientale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2013","Svizzera orientale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2013","Svizzera orientale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2013","Svizzera orientale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2013","Svizzera orientale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2013","Svizzera orientale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2013","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2013","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2013","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Donne")="( )";
+DATANOTECELL("2013","Svizzera centrale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2013","Svizzera centrale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2013","Svizzera centrale","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2013","Svizzera centrale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2013","Svizzera centrale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2013","Ticino","Apprendisti","Uomini")="( )";
+DATANOTECELL("2013","Ticino","Apprendisti","Donne")="( )";
+DATANOTECELL("2013","Ticino","Sottoccupati","Uomini")="( )";
+DATANOTECELL("2013","Ticino","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2013","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2013","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Donne")="( )";
+DATANOTECELL("2013","Ticino","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2013","Ticino","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2013","Ticino","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2013","Ticino","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2013","Ticino","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2013","Ticino","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2014","Svizzera","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2014","Regione del lemano","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2014","Regione del lemano","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2014","Regione del lemano","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2014","Regione del lemano","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2014","Espace Mittelland","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2014","Espace Mittelland","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2014","Espace Mittelland","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2014","Espace Mittelland","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2014","Espace Mittelland","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2014","Svizzera nordoccidentale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2014","Svizzera nordoccidentale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2014","Svizzera nordoccidentale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2014","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2014","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2014","Zurigo","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2014","Zurigo","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2014","Zurigo","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2014","Zurigo","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2014","Zurigo","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2014","Svizzera orientale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2014","Svizzera orientale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2014","Svizzera orientale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2014","Svizzera orientale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2014","Svizzera orientale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2014","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2014","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2014","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2014","Svizzera centrale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2014","Svizzera centrale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2014","Svizzera centrale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2014","Svizzera centrale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2014","Ticino","Apprendisti","Uomini")="( )";
+DATANOTECELL("2014","Ticino","Apprendisti","Donne")="( )";
+DATANOTECELL("2014","Ticino","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2014","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2014","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Donne")="( )";
+DATANOTECELL("2014","Ticino","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2014","Ticino","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2014","Ticino","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2014","Ticino","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2014","Ticino","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2015","Svizzera","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2015","Regione del lemano","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2015","Regione del lemano","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2015","Regione del lemano","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2015","Regione del lemano","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2015","Espace Mittelland","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2015","Espace Mittelland","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2015","Espace Mittelland","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2015","Espace Mittelland","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2015","Svizzera nordoccidentale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2015","Svizzera nordoccidentale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2015","Svizzera nordoccidentale","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2015","Svizzera nordoccidentale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2015","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2015","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2015","Zurigo","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2015","Zurigo","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2015","Zurigo","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2015","Zurigo","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2015","Svizzera orientale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2015","Svizzera orientale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2015","Svizzera orientale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2015","Svizzera orientale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2015","Svizzera orientale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2015","Svizzera orientale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2015","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2015","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2015","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2015","Svizzera centrale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2015","Svizzera centrale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2015","Svizzera centrale","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2015","Svizzera centrale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2015","Svizzera centrale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2015","Ticino","Apprendisti","Donne")="( )";
+DATANOTECELL("2015","Ticino","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2015","Ticino","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2015","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2015","Ticino","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2015","Ticino","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2015","Ticino","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2015","Ticino","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2015","Ticino","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2016","Svizzera","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2016","Regione del lemano","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2016","Regione del lemano","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2016","Regione del lemano","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2016","Regione del lemano","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2016","Espace Mittelland","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2016","Espace Mittelland","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2016","Espace Mittelland","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2016","Svizzera nordoccidentale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2016","Svizzera nordoccidentale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2016","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2016","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2016","Zurigo","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2016","Zurigo","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2016","Zurigo","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2016","Svizzera orientale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2016","Svizzera orientale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2016","Svizzera orientale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2016","Svizzera orientale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2016","Svizzera orientale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2016","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2016","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2016","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2016","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Donne")="( )";
+DATANOTECELL("2016","Svizzera centrale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2016","Svizzera centrale","Altre persone non attive disponibili","Uomini")="( )";
+DATANOTECELL("2016","Svizzera centrale","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2016","Svizzera centrale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2016","Svizzera centrale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2016","Ticino","Apprendisti","Donne")="( )";
+DATANOTECELL("2016","Ticino","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2016","Ticino","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2016","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2016","Ticino","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2016","Ticino","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2016","Ticino","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2016","Ticino","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2016","Ticino","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2017","Svizzera","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2017","Regione del lemano","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2017","Regione del lemano","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2017","Regione del lemano","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2017","Espace Mittelland","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2017","Espace Mittelland","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2017","Espace Mittelland","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2017","Svizzera nordoccidentale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2017","Svizzera nordoccidentale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2017","Svizzera nordoccidentale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2017","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2017","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2017","Zurigo","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2017","Zurigo","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2017","Zurigo","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2017","Zurigo","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2017","Svizzera orientale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2017","Svizzera orientale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2017","Svizzera orientale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2017","Svizzera orientale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2017","Svizzera orientale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2017","Svizzera orientale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2017","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2017","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2017","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2017","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Donne")="( )";
+DATANOTECELL("2017","Svizzera centrale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2017","Svizzera centrale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2017","Svizzera centrale","Altre persone non attive disponibili","Uomini")="( )";
+DATANOTECELL("2017","Svizzera centrale","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2017","Svizzera centrale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2017","Svizzera centrale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2017","Ticino","Apprendisti","Donne")="( )";
+DATANOTECELL("2017","Ticino","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2017","Ticino","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2017","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2017","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Donne")="( )";
+DATANOTECELL("2017","Ticino","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2017","Ticino","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2017","Ticino","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2017","Ticino","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2017","Ticino","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2018","Svizzera","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2018","Regione del lemano","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2018","Regione del lemano","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2018","Regione del lemano","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2018","Espace Mittelland","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2018","Espace Mittelland","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2018","Espace Mittelland","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2018","Espace Mittelland","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2018","Espace Mittelland","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2018","Svizzera nordoccidentale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2018","Svizzera nordoccidentale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2018","Svizzera nordoccidentale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2018","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2018","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2018","Zurigo","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2018","Zurigo","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2018","Zurigo","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2018","Zurigo","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2018","Svizzera orientale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2018","Svizzera orientale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2018","Svizzera orientale","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2018","Svizzera orientale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2018","Svizzera orientale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2018","Svizzera orientale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2018","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2018","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2018","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2018","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Donne")="( )";
+DATANOTECELL("2018","Svizzera centrale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2018","Svizzera centrale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2018","Svizzera centrale","Altre persone non attive disponibili","Uomini")="( )";
+DATANOTECELL("2018","Svizzera centrale","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2018","Svizzera centrale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2018","Svizzera centrale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2018","Ticino","Apprendisti","Uomini")="( )";
+DATANOTECELL("2018","Ticino","Apprendisti","Donne")="( )";
+DATANOTECELL("2018","Ticino","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2018","Ticino","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2018","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2018","Ticino","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2018","Ticino","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2018","Ticino","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2018","Ticino","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2018","Ticino","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2018","Ticino","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2019","Svizzera","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2019","Regione del lemano","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2019","Regione del lemano","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2019","Regione del lemano","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2019","Regione del lemano","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2019","Espace Mittelland","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2019","Espace Mittelland","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2019","Espace Mittelland","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2019","Svizzera nordoccidentale","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2019","Svizzera nordoccidentale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2019","Svizzera nordoccidentale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2019","Svizzera nordoccidentale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2019","Svizzera nordoccidentale","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2019","Svizzera nordoccidentale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2019","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2019","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2019","Zurigo","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2019","Zurigo","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2019","Zurigo","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2019","Zurigo","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2019","Zurigo","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2019","Svizzera orientale","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2019","Svizzera orientale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2019","Svizzera orientale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2019","Svizzera orientale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2019","Svizzera orientale","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2019","Svizzera orientale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2019","Svizzera orientale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2019","Svizzera orientale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2019","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Totale")="( )";
+DATANOTECELL("2019","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2019","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2019","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2019","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Donne")="( )";
+DATANOTECELL("2019","Svizzera centrale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2019","Svizzera centrale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2019","Svizzera centrale","Altre persone non attive disponibili","Uomini")="( )";
+DATANOTECELL("2019","Svizzera centrale","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2019","Svizzera centrale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2019","Svizzera centrale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2019","Ticino","Apprendisti","Donne")="( )";
+DATANOTECELL("2019","Ticino","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2019","Ticino","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2019","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2019","Ticino","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2019","Ticino","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2019","Ticino","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2019","Ticino","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2019","Ticino","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2019","Ticino","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2020","Svizzera","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2020","Regione del lemano","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2020","Regione del lemano","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2020","Regione del lemano","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2020","Regione del lemano","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2020","Espace Mittelland","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2020","Espace Mittelland","Persone scoraggiate","Uomini")="( )";
+DATANOTECELL("2020","Espace Mittelland","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2020","Espace Mittelland","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2020","Espace Mittelland","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2020","Svizzera nordoccidentale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2020","Svizzera nordoccidentale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2020","Svizzera nordoccidentale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2020","Svizzera nordoccidentale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2020","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2020","Svizzera nordoccidentale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2020","Zurigo","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2020","Zurigo","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2020","Zurigo","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2020","Zurigo","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2020","Svizzera orientale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2020","Svizzera orientale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2020","Svizzera orientale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2020","Svizzera orientale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2020","Svizzera orientale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2020","Svizzera orientale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2020","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Uomini")="( )";
+DATANOTECELL("2020","Svizzera centrale","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2020","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2020","Svizzera centrale","Disoccupati ai sensi dell'ILO non iscritti","Donne")="( )";
+DATANOTECELL("2020","Svizzera centrale","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2020","Svizzera centrale","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2020","Svizzera centrale","Altre persone non attive disponibili","Uomini")="( )";
+DATANOTECELL("2020","Svizzera centrale","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2020","Svizzera centrale","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2020","Svizzera centrale","Persone non attive che cercano lavoro","Donne")="( )";
+DATANOTECELL("2020","Ticino","Apprendisti","Donne")="( )";
+DATANOTECELL("2020","Ticino","Disoccupati ai sensi dell'ILO iscritti","Donne")="( )";
+DATANOTECELL("2020","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Uomini")="( )";
+DATANOTECELL("2020","Ticino","Disoccupati ai sensi dell'ILO non iscritti","Donne")="( )";
+DATANOTECELL("2020","Ticino","Persone scoraggiate","Totale")="( )";
+DATANOTECELL("2020","Ticino","Persone scoraggiate","Donne")="( )";
+DATANOTECELL("2020","Ticino","Persone non attive che cercano lavoro","Totale")="( )";
+DATANOTECELL("2020","Ticino","Persone non attive che cercano lavoro","Uomini")="( )";
+DATANOTECELL("2020","Ticino","Persone non attive che cercano lavoro","Donne")="( )";
+DATA=
+6597297.60150926
+3222749.20543716
+3374548.3960721
+2555761.873302
+1853400.04082929
+702361.832472714
+223016.471072673
+128521.538356808
+94494.9327158648
+1161006.59088653
+247619.96854948
+913386.622337052
+267821.80587832
+59180.4773792601
+208641.32849906
+115762.557315168
+64405.5641261807
+51356.9931889876
+96755.1166965488
+42925.5906147677
+53829.5260817811
+5407.17327541397
+1209.32285749165
+4197.85041792232
+161081.479101526
+61545.2753760307
+99536.2037254954
+55107.0251644226
+24131.7231113529
+30975.3020530697
+1955577.50881665
+739809.704236503
+1215767.80458015
+1211191.72129024
+584147.613275414
+627044.108014824
+454804.205634981
+322429.017546433
+132375.188088547
+32457.481443738
+18988.2741529298
+13469.2072908082
+181212.983504166
+36191.9501890753
+145021.033315091
+50197.1569514565
+12722.85471822
+37474.3022332365
+31616.5984441405
+16572.1492929443
+15044.4491511961
+24177.4224469041
+11314.8857753403
+12862.5366715638
+990.64098728535
+245.3513991949
+745.28958809045
+42692.8762226354
+17203.4848655306
+25489.3913571049
+9015.3011013106
+4010.51728392218
+5004.78381738842
+384027.05455362
+144469.128051823
+239557.926501797
+1478974.17905443
+718829.741845572
+760144.437208853
+554125.914904162
+407582.907481669
+146543.007422493
+58035.6632614187
+32985.0557055725
+25050.6075558461
+278655.590205859
+59926.3552325396
+218729.23497332
+58221.7608858529
+11289.6198967609
+46932.140989092
+24189.2791262291
+12895.1434452819
+11294.1356809473
+20920.9110524722
+10259.3587109326
+10661.5523415396
+944.167341597125
+".."
+767.912402940125
+34627.096889561
+14557.2269237
+20069.869965861
+12392.5077893138
+5671.0498279099
+6721.45796140392
+436861.287597959
+163486.769682549
+273374.51791541
+907460.490770753
+443493.042370512
+463967.448400242
+341758.182470558
+252323.07430989
+89435.1081606681
+27678.3757524136
+16669.6280086567
+11008.7477437569
+170476.037540718
+35297.2692451947
+135178.768295524
+38839.2552112071
+8134.76668165142
+30704.4885295557
+15568.8103765799
+8699.2129329565
+6869.59744362342
+12898.7341139901
+5945.13120395138
+6953.60291003872
+856.465296233925
+463.954903171475
+392.51039306245
+21568.8868561891
+6898.18216514888
+14670.7046910402
+9139.81306099678
+4465.70519865993
+4674.10786233685
+268675.930091866
+104596.117721231
+164079.812370635
+1158309.17440538
+568023.558217666
+590285.616187711
+466914.185827876
+331018.293281357
+135895.892546519
+33200.1895010153
+18534.1090939617
+14666.0804070537
+214094.805979986
+50369.0722991614
+163725.733680824
+52667.5012863227
+14165.7860076896
+38501.715278633
+17811.5256982513
+10462.2944231833
+7349.23127506797
+17505.5332135831
+6378.5055100151
+11127.027703568
+608.294661563875
+".."
+552.00746849175
+22967.0777890041
+8731.64289356342
+14235.4348954406
+9913.32401798212
+4185.90147653993
+5727.4225414422
+322626.736429792
+124121.666039123
+198505.07039067
+929976.437154445
+459669.692867194
+470306.744287251
+370218.965008672
+272707.0481799
+97511.9168287719
+42069.9972448738
+24359.3169354197
+17710.6803094542
+167663.735154581
+34285.4819699041
+133378.253184677
+33975.7434458893
+6752.31420856763
+27223.4292373217
+12734.3846820233
+7815.48222320658
+4918.90245881672
+11370.8285610523
+4719.4768335845
+6651.35172746778
+919.956434979425
+".."
+823.254041431125
+17343.2799426754
+6609.11727638145
+10734.1626662939
+8921.62700677905
+3508.80027674355
+5412.8267300355
+264757.91967292
+98815.9525699381
+165941.967102982
+626567.214338372
+311816.624078047
+314750.590260325
+262105.072860473
+192789.961920075
+69315.1109403979
+22722.2700935005
+12282.45080934
+10439.8192841604
+114670.970062007
+24876.3498307559
+89794.6202312516
+22012.3029657382
+3654.93242465243
+18357.3705410858
+7108.86397160937
+3627.38218604248
+3481.4817855669
+6578.41940905117
+3149.12974653727
+3429.2896625139
+755.276421394725
+".."
+584.504391546875
+12516.913266392
+4267.66649758145
+8249.24676881058
+4169.71547973517
+1415.95889063935
+2753.75658909582
+173927.409808471
+65582.0197425756
+108345.390065895
+284818.384495647
+136768.932782754
+148049.451712892
+105835.346595278
+74549.7381099618
+31285.608485316
+6852.4937757127
+4702.70365092737
+2149.79012478533
+34232.4684392143
+6673.4897828491
+27558.9786563652
+11908.0851318537
+2460.20344171802
+9447.8816901357
+6733.0950163349
+4333.89962256572
+2399.19539376918
+3303.26789949585
+1159.10283440648
+2144.16506508937
+332.37213235955
+"..."
+332.37213235955
+9365.34813506913
+3277.95475412492
+6087.3933809442
+1554.736708305
+873.79015693805
+680.94655136695
+104701.170662024
+38738.0504292629
+65963.1202327608
+6665604.35787772
+3258900.78496786
+3406703.57290986
+2623563.89935129
+1889800.62924169
+733763.2701096
+221131.399997669
+124999.972093091
+96131.4279045776
+1177455.37060735
+254940.134151344
+922515.236456002
+275902.202161771
+64955.3062576919
+210946.895904079
+95363.6867438759
+53205.9922357146
+42157.6945081613
+102895.860666047
+46098.7669043803
+56797.0937616672
+5609.0216451036
+1827.57906280775
+3781.44258229585
+150886.932781364
+61578.3007451919
+89308.632036172
+47783.0957268527
+19807.5745544353
+27975.5211724174
+1965012.88819641
+741686.529721518
+1223326.35847489
+1226991.54672592
+592341.021820405
+634650.524905517
+471649.774091684
+329838.046097565
+141811.727994119
+29864.0051914115
+16233.9691797125
+13630.036011699
+180848.940955782
+37728.612582642
+143120.32837314
+54763.4279661388
+15522.307346627
+39241.1206195118
+28555.3192552737
+15635.32696868
+12919.9922865938
+27462.5363975983
+11682.2694089447
+15780.2669886536
+772.872326612225
+201.01357402545
+571.858752586775
+36334.17955149
+16336.6985054025
+19997.4810460875
+8574.48058889058
+3165.19599839293
+5409.28459049765
+388166.01040104
+145997.582158413
+242168.428242628
+1491038.86071848
+725085.690546738
+765953.170171745
+572605.489165638
+418845.85534647
+153759.633819168
+55714.159172153
+33596.1380010647
+22118.0211710883
+280695.445874508
+57875.2420985865
+222820.203775921
+60457.9585351505
+14483.6878880702
+45974.2706470803
+17135.1226899264
+9867.13419882405
+7267.98849110232
+21075.2006039781
+8419.80445267608
+12655.396151302
+1055.18983618155
+344.766283700775
+710.423552480775
+33268.1495175636
+12982.3532968331
+20285.7962207305
+10933.017630843
+4482.7024546362
+6450.31517620685
+438099.127692542
+164188.006525876
+273911.121166665
+915699.575946704
+447716.484011442
+467983.091935261
+351909.112492904
+254629.856118781
+97279.2563741235
+28733.5308021482
+16376.1280058863
+12357.4027962619
+171373.645285754
+37051.2058048552
+134322.439480898
+38299.7039776376
+8394.89604854528
+29904.8079290923
+11846.6098739825
+7024.80092396865
+4821.80895001385
+14346.4867604468
+7372.4424164187
+6974.04434402808
+1309.68750946178
+513.052168474425
+796.63534098735
+18384.7809388891
+7130.94973518535
+11253.8312037038
+5972.53450367457
+2476.66186644595
+3495.87263722863
+273523.483801805
+106746.490922882
+166776.992878923
+1171601.03772447
+575003.194617256
+596597.843107211
+471365.773918189
+338033.733193494
+133332.040724695
+36360.1511307863
+19595.7739659067
+16764.3771648797
+223535.24647921
+53025.2812895013
+170509.965189709
+49853.3918259624
+10564.8613892624
+39288.5304367
+15949.508242936
+8697.16945048328
+7252.33879245273
+17029.1693091528
+9200.87479721583
+7828.294511937
+583.957165925825
+254.104658267825
+329.852507658
+24482.551896715
+9882.27449213635
+14600.2774045786
+9837.99966935242
+4549.88893363038
+5288.11073572205
+322603.288086237
+121199.232447357
+201404.055638879
+938880.083550685
+464819.987051526
+474060.096499158
+379588.916584963
+278647.325061196
+100941.591523767
+41652.5277136583
+23011.7036895752
+18640.824024083
+167601.069699309
+36873.9493296153
+130727.120369693
+36413.8606998919
+7407.90498409757
+29005.9557157943
+10840.2431975739
+5601.37345649485
+5238.86974107907
+12203.6685390961
+4326.58681335472
+7877.0817257414
+758.909585657525
+".."
+616.6433124248
+16075.9327083621
+5823.22273556645
+10252.7099727957
+6723.36099126587
+2894.78450504272
+3828.57648622315
+267021.593830907
+100090.870203351
+166930.723627557
+633539.41446227
+315600.927682278
+317938.486779991
+267775.497888739
+194398.611727162
+73376.8861615766
+22198.5371457938
+12208.5309814217
+9990.00616437213
+119813.557187319
+24091.3223513602
+95722.2348359588
+22848.3893927384
+5281.72386124868
+17566.6655314898
+5483.7329532806
+3379.2178334059
+2104.5151198747
+5953.1168116539
+2722.8310799707
+3230.2857316832
+392.332314866375
+".."
+281.0247891539
+11738.5264789887
+4127.50349359468
+7611.02298539407
+4539.4676386946
+1777.66890686177
+2761.79873183283
+172796.256650195
+67502.2099215401
+105294.046728655
+287853.838749196
+138333.479238217
+149520.359510979
+108669.335209169
+75407.2016970187
+33262.1335121508
+6608.48884171788
+3977.72826952423
+2630.76057219365
+33587.465125465
+8294.52069478365
+25292.9444306814
+13265.4697642518
+3299.92473984083
+9965.54502441095
+5553.15053090273
+3000.96940385788
+2552.18112704485
+4825.68224412148
+2373.9579357996
+2451.72430832188
+736.072906398325
+261.068579394075
+475.00432700425
+10602.8116893554
+5295.29848647345
+5307.51320288195
+1202.2347041316
+460.671889425325
+741.562814706275
+102803.127733682
+35962.1375420991
+66840.9901915831
+6747313.35136941
+3302531.45418429
+3444781.89718513
+2636127.66085247
+1899490.25728566
+736637.403566807
+218815.777810462
+127887.450146482
+90928.3276639796
+1204659.72921823
+252905.337412629
+951754.391805597
+291788.876675202
+74632.861545479
+217156.015129723
+96896.9722300366
+54945.9218800308
+41951.0503500058
+107732.124134409
+50396.2386497257
+57335.8854846837
+5970.60998762712
+1937.8053221491
+4032.80466547803
+158596.156734415
+63106.9299306073
+95489.2268038078
+53482.3066418293
+21251.1876716875
+32231.1189701417
+1973243.13708473
+755977.464339833
+1217265.6727449
+1244664.61261083
+601572.507422045
+643092.10518879
+475359.251193204
+329438.798420495
+145920.45277271
+29789.3679872972
+16158.2055384596
+13631.1624488376
+180513.782666001
+36326.1132602901
+144187.66940571
+62028.940254129
+18171.0857439374
+43857.8545101916
+27700.1609189467
+16538.8553644822
+11161.3055544645
+29327.1486335009
+14756.4443844249
+14570.704249076
+651.214110150325
+".."
+517.51661004755
+38734.386679779
+16440.2599297975
+22294.1267499815
+9430.91571451817
+4149.09291504443
+5281.82279947375
+391129.444453309
+149459.954365011
+241669.490088298
+1506649.7018383
+733300.661312543
+773349.040525757
+569811.714274679
+417486.906475343
+152324.807799336
+55647.9666414965
+34685.7179171737
+20962.2487243228
+289317.78131611
+56627.2845328517
+232690.496783259
+65391.0225300465
+18090.468199533
+47300.5543305135
+18007.3904627434
+9670.85113225328
+8336.53933049012
+21627.1656893485
+9146.4545616721
+12480.7111276764
+1156.22766631622
+".."
+995.744205615275
+34392.7562526584
+13416.6124000786
+20976.1438525797
+11629.8119478151
+5225.82545955622
+6403.98648825888
+439667.865057085
+168790.057173381
+270877.807883705
+925207.346377073
+452791.721079359
+472415.625297714
+357461.021847544
+258198.468548325
+99262.5532992194
+29373.2752486265
+17677.1601799174
+11696.1150687092
+169123.703922027
+34836.2561364968
+134287.44778553
+37779.0959256581
+8664.07473209082
+29115.0211935673
+11989.8388975728
+7300.560344647
+4689.27855292575
+15689.6100500674
+8233.12819218155
+7456.48185788587
+1595.93629160213
+681.754791202
+914.181500400125
+18798.6952230714
+7044.22795476477
+11754.4672683066
+7904.8658432209
+2895.0569722357
+5009.8088709852
+275491.303127682
+107261.033227498
+168230.269900184
+1188404.40118661
+584129.682804844
+604274.718381762
+481602.74533527
+344805.270914967
+136797.474420303
+34191.6625590955
+20637.6835975258
+13553.9789615696
+229022.412978192
+52708.4069248763
+176314.006053315
+51067.6409552817
+12244.7871731522
+38822.8537821295
+15022.8000779632
+8127.1974220985
+6895.6026558647
+16496.9981386922
+6724.86605431075
+9772.13208438142
+1281.8638432351
+814.505348302125
+467.358494932975
+24269.6280511563
+10024.0514016283
+14245.576649528
+11692.6975242277
+4184.28473435917
+7508.41278986857
+323755.951723493
+123858.629233624
+199897.322489869
+949401.125687085
+470841.817059521
+478559.308627564
+379277.816312177
+277327.528449248
+101950.287862928
+41442.1863849408
+23091.306115943
+18350.8802689978
+176624.380783356
+39268.9211395578
+137355.459643798
+36575.1029774097
+8221.4947101051
+28353.6082673046
+10819.7329927142
+6364.6559346945
+4455.07705801967
+12307.0270966161
+5719.06701101882
+6587.96008559732
+398.949087233425
+"..."
+398.949087233425
+20460.8382919936
+7107.29085789765
+13353.547434096
+7624.72618127457
+2546.01262994605
+5078.71355132852
+263870.36557937
+101195.54021111
+162674.82536826
+641688.462623692
+319909.290927231
+321779.17169646
+267634.579197001
+198374.557543741
+69260.0216532601
+21865.7309920987
+11540.3345215436
+10325.3964705551
+125171.285641452
+24474.7799002818
+100696.505741171
+25652.4886020586
+5578.91955253035
+20073.5690495282
+6407.3734930785
+3311.6311861249
+3095.7423069536
+6425.51736136415
+2904.27675039817
+3521.24061096598
+390.003371450925
+".."
+327.432218603575
+11746.9476013787
+5307.33528084715
+6439.6123205316
+3836.42413226328
+1351.19708286853
+2485.22704939475
+172558.112231546
+67003.6879560487
+105554.424275497
+291297.701045823
+139985.773578745
+151311.927467078
+104980.532692596
+73858.7269335455
+31121.8057590503
+6505.58799690665
+4097.04227591923
+2408.54572098742
+34886.381911088
+8663.57551827435
+26222.8063928136
+13294.5854306183
+3662.03143413015
+9632.55399648818
+6949.6753870179
+3632.17049573045
+3317.50489128745
+5858.65716482008
+2912.00169571938
+2946.6554691007
+496.415617639
+".."
+411.6225486451
+10192.9046343777
+3767.15210559332
+6425.75252878437
+1362.86529850947
+899.7178776774
+463.147420832075
+106770.09491225
+38408.562173161
+68361.5327390888
+6828705.24161758
+3346606.62606558
+3482098.615552
+2643886.41471915
+1902573.38738769
+741313.027331458
+217266.593915143
+123711.478320814
+93555.1155943286
+1234827.63198055
+266634.705698907
+968192.92628164
+296989.396021959
+75670.5430790745
+221318.852942885
+103202.838107582
+61529.7218553569
+41673.1162522253
+115710.918096385
+52680.3702007507
+63030.5478956342
+5636.08348726238
+1470.79017482805
+4165.29331243433
+168047.486020773
+67875.6429671712
+100171.843053601
+56302.1642935525
+24624.5967271341
+31677.5675664184
+1986835.71497522
+769835.389653853
+1217000.32532137
+1263538.865008
+611645.219531462
+651893.645476542
+477844.53758695
+334053.734567264
+143790.803019687
+34326.2069153362
+20645.0556227752
+13681.151292561
+184865.231974146
+35608.8958701446
+149256.336104001
+57490.6503724886
+15515.836377011
+41974.8139954776
+28918.354896304
+16086.6951851452
+12831.6597111589
+30976.7275371267
+15409.7681338509
+15566.9594032758
+1085.6796105046
+330.129186357825
+755.550424146775
+44360.3073333474
+17902.968174499
+26457.3391588485
+11415.3471375637
+4115.39187440437
+7299.9552631593
+392255.821644237
+151976.744540011
+240279.077104226
+1523422.2611194
+742547.282432311
+780874.978687088
+569691.163738264
+417242.48970181
+152448.674036454
+51405.3068897098
+27784.3316475448
+23620.975242165
+300235.799898333
+64916.3647371953
+235319.435161137
+65345.7224504149
+16850.0496826094
+48495.6727678055
+19799.6827756193
+10364.3284036572
+9435.35437196218
+22648.2581460017
+11264.3923644831
+11383.8657815186
+781.939432990925
+".."
+627.83261447165
+35084.1523577194
+14723.8348858702
+20360.3174718492
+13181.5565758981
+6053.89015872775
+7127.6664171703
+445248.678854448
+173193.494031894
+272055.184822554
+935189.663709303
+458015.949527274
+477173.71418203
+358232.058796399
+257995.336328793
+100236.722467606
+28324.1604445726
+17115.88705998
+11208.2733845927
+175484.313310039
+38549.1642945966
+136935.149015443
+39727.0056569826
+10920.1391521215
+28806.866504861
+12804.3326878498
+7811.08113613775
+4993.25155171207
+14628.2390296793
+7155.74543386617
+7472.49359581317
+1122.18943592277
+451.98650820485
+670.202927717925
+21475.5456458158
+9472.95378615965
+12002.5918596562
+8714.47377004035
+4153.9461499994
+4560.52762004095
+274677.344932002
+104389.709677415
+170287.635254587
+1201810.95201585
+591334.521781572
+610476.430234281
+479648.722284756
+341223.204022597
+138425.51826216
+34305.7336982327
+19420.4589515059
+14885.2747467268
+232307.906955791
+55122.3362000435
+177185.570755747
+56199.5326743205
+14804.4210079039
+41395.1116664166
+17958.7249896976
+12223.6272585133
+5735.0977311843
+18888.6564840228
+8523.62812654175
+10365.028357481
+1089.05597961262
+236.258172740775
+852.79780687185
+25659.9070480468
+9116.58091843103
+16543.3261296158
+11048.2456981929
+5098.2572317255
+5949.98846646745
+324704.46620318
+125565.74989157
+199138.716311609
+958981.598591291
+476412.314597618
+482569.283993673
+384733.861166258
+279903.120205629
+104830.740960629
+37912.4922618047
+20818.382231793
+17094.1100300118
+176510.273187841
+37699.3132619094
+138810.959925931
+37655.7284207929
+8262.00548402062
+29393.7229367722
+11464.8316592056
+6908.77551297097
+4556.0561462346
+14138.4493821018
+5483.04465318117
+8655.40472892065
+694.6658644331
+".."
+584.1938821529
+18803.9424693976
+8137.38055363295
+10666.5619157647
+6624.58915643497
+3459.93817052425
+3164.65098591073
+270442.765023021
+105629.882541676
+164812.882481345
+649787.287762564
+324210.524357256
+325576.763405308
+267690.201151621
+197140.633969576
+70549.5671820453
+25817.9929949369
+14270.9820745279
+11547.010920409
+130786.168693804
+27103.0178452709
+103683.150848533
+25256.1294851786
+4974.06657129138
+20282.0629138872
+5445.03222203223
+3365.68986698675
+2079.34235504547
+7713.89671578373
+2514.21853441737
+5199.67818136635
+208.429947085775
+".."
+171.99273775995
+12763.939270122
+5014.72238328205
+7749.21688683995
+3742.80913106215
+1364.45062928275
+2378.3585017794
+170362.688150938
+68426.3052732953
+101936.382877642
+295974.613411166
+142440.813838091
+153533.799573076
+106045.869994904
+75014.8685920265
+31031.0014028774
+5174.7007105497
+3656.3807326874
+1518.3199778623
+34637.9379605935
+7635.61348974695
+27002.3244708465
+15314.6269617815
+4344.02480411673
+10970.6021576647
+6811.87887687347
+4769.5244919457
+2042.35438492778
+6716.69080166887
+2329.57295441023
+4387.11784725865
+654.123216712575
+151.4002973993
+502.722919313275
+9899.69189632363
+3507.20226529638
+6392.48963102725
+1575.14282436035
+378.72251247005
+1196.4203118903
+109143.950167399
+40653.5036979915
+68490.4464694075
+6914538.02730568
+3392636.78693188
+3521901.2403738
+2642987.05861265
+1887548.52309338
+755438.535519267
+213120.021702835
+126808.647230276
+86311.3744725591
+1302131.70556248
+301018.346724733
+1001113.35883774
+310761.928380471
+82142.6435989681
+228619.284781503
+107094.307018838
+61185.6604885239
+45908.6465303142
+119512.743573042
+56723.5002528237
+62789.2433202184
+6798.79924903065
+1075.25501506158
+5723.54423396908
+172866.756714056
+70994.0487806569
+101872.707933399
+52708.1023735525
+24527.8845555357
+28180.2178180168
+1986556.60411873
+780612.277191918
+1205944.32692681
+1284928.59464132
+622641.09698154
+662287.497659776
+477330.294784563
+330549.299138819
+146780.995645743
+32692.1286730167
+19894.1531960284
+12797.9754769883
+193325.994900247
+41295.0765003967
+152030.918399851
+62039.8740619393
+18497.0664915531
+43542.8075703863
+28238.5199563742
+15074.8496637377
+13163.6702926365
+33380.7862763462
+16824.4603292907
+16556.3259470555
+1692.72383629613
+187.84621054635
+1504.87762574978
+47707.3402962823
+19088.8823873061
+28618.4579089761
+9204.52478268448
+4112.27892347762
+5092.24585920685
+399316.407073567
+157117.184140385
+242199.222933183
+1540302.39618954
+751808.117957969
+788494.278231567
+566298.96148894
+409672.059700664
+156626.901788276
+52148.7380077745
+32787.0094407518
+19361.7285670228
+319760.256143209
+74788.9142788032
+244971.341864406
+66710.0046415467
+17875.9209543442
+48834.0836872025
+22032.5358252953
+12550.652411131
+9481.88341416423
+25429.1401832433
+11175.4577180469
+14253.6824651964
+1496.80173318178
+413.587037156675
+1083.2146960251
+33973.0055412323
+14145.0441359585
+19827.9614052739
+10751.9495095095
+5151.3324487312
+5600.6170607783
+441701.003115603
+173248.139832381
+268452.863283222
+946321.705030927
+464015.934434407
+482305.770596519
+355035.832965884
+254632.667884723
+100403.165081162
+26877.363444688
+16166.163828012
+10711.1996166759
+180709.100651863
+42398.227140267
+138310.873511596
+42637.3937164579
+10449.399576679
+32187.9941397789
+13498.4324475804
+8689.9909302894
+4808.44151729102
+15583.111534885
+8281.62816735238
+7301.48336753263
+1371.88444653165
+".."
+1266.76570953715
+21137.9097553665
+8789.03546561445
+12348.874289752
+9105.5344564837
+3466.09504625572
+5639.43941022797
+280365.141611186
+111037.60765822
+169327.533952966
+1216553.86066061
+599313.667538285
+617240.193122325
+475582.22082054
+335882.466744561
+139699.754075979
+36369.6439974452
+19697.3963981151
+16672.2475993301
+253857.220039677
+62634.0474028561
+191223.172636821
+58683.0845923741
+17501.0439818012
+41182.040610573
+17340.6394882907
+10384.6261648642
+6956.01332342652
+17634.4191376851
+9862.01621251935
+7772.4029251658
+1184.54535564513
+192.64665103935
+991.898704605775
+26826.4550887434
+11281.196141544
+15545.2589471993
+9402.45973697512
+4993.5875168049
+4408.87222017022
+319673.172403235
+126884.64032418
+192788.532079054
+968991.082647487
+481921.83130402
+487069.251343467
+389630.490229385
+283649.484114869
+105981.006114516
+34104.4780045056
+19057.6073547406
+15046.8706497649
+186186.008828823
+41904.0276531533
+144281.981175669
+39140.0359820551
+8121.11894993648
+31018.9170321186
+12510.3424757215
+6175.35006633928
+6334.99240938218
+11162.9631672777
+4680.94004550688
+6482.02312177085
+569.637371068975
+".."
+415.310749342525
+20737.0956897812
+8646.7615768266
+12090.3341129546
+7219.2884369952
+3724.00002870558
+3495.28840828962
+267730.742461875
+105808.214892217
+161922.527569658
+657572.848367843
+328405.421016781
+329167.427351061
+271677.476103011
+196921.623522004
+74755.8525810069
+24969.8458368372
+15563.7167423422
+9406.1290944951
+133057.673082794
+29261.9381794589
+103795.734903335
+26664.0630740635
+5812.76224176387
+20851.3008322997
+7367.66349950688
+4701.43411115983
+2666.22938834705
+9961.99415510008
+3197.49288354008
+6764.50127156
+250.918162048925
+"..."
+250.918162048925
+11835.5338076849
+4822.85390138472
+7012.67990630015
+4651.40363733088
+2201.7343997004
+2449.66923763047
+167136.277009465
+65921.8650354273
+101214.411974038
+299867.539767957
+144530.717698875
+155336.822069083
+107431.782220325
+76240.9219877415
+31190.8602325839
+5957.8237385679
+3642.60027028595
+2315.22346828195
+35235.4519158632
+8736.11556979808
+26499.3363460651
+14887.4723120345
+3885.33140289038
+11002.1409091442
+6106.17332606925
+3608.7571410025
+2497.41618506675
+6360.32911850465
+2701.50489656745
+3658.8242219372
+232.288344258075
+".."
+210.558586659825
+10649.4165349658
+4220.2751720225
+6429.14136294328
+2372.94181357365
+878.85619186025
+1494.0856217134
+110633.860443795
+40594.6253091076
+70039.235134687
+6995497.32238294
+3435998.76657715
+3559498.55580579
+2682087.178649
+1907663.55033376
+774423.62831524
+212565.73840704
+122057.466271634
+90508.2721354066
+1299621.5408689
+310100.485003774
+989521.055865131
+344120.585612859
+90529.3068311362
+253591.278781723
+102849.016305551
+60087.0761679047
+42761.9401376463
+126013.054657087
+59867.9658846718
+66145.0887724148
+8438.2232897431
+1887.05010830795
+6551.17318143515
+188463.926830892
+74999.8684950329
+113464.058335859
+55692.4939720546
+24819.6186526768
+30872.8753193778
+1975645.56378981
+783986.378828258
+1191659.18496155
+1306431.77947905
+633482.837636628
+672948.941842422
+491060.179709561
+333698.674794729
+157361.504914833
+29964.9560070067
+18563.0655244925
+11401.8904825142
+192015.861226263
+44191.2569455699
+147824.604280693
+68357.9144967793
+19625.1589516925
+48732.7555450868
+28582.7790913641
+15520.6012137192
+13062.1778776449
+34779.0880588537
+18129.2808594501
+16649.8071994036
+1970.56635737255
+493.454189008325
+1477.11216836422
+50195.6401357058
+21682.2120856672
+28513.4280500386
+12169.180684917
+5413.58892690445
+6755.59175801253
+397335.613711226
+156165.544145395
+241170.069565831
+1554797.66613138
+759492.951606025
+795304.714525356
+570824.138115349
+411495.843053085
+159328.295062264
+55242.5451040563
+31459.412370165
+23783.1327338912
+318710.405549235
+77492.2631595525
+241218.142389682
+71374.6690868039
+17201.6388113651
+54173.0302754387
+22372.4152317192
+13594.3473555963
+8778.0678761229
+24340.5874875572
+11767.5016861487
+12573.0858014084
+1417.69330122875
+269.533582736325
+1148.15971849243
+42385.044897831
+16540.3176031342
+25844.7272946968
+11551.217756969
+4507.68164161943
+7043.53611534953
+436578.949600632
+175164.412342622
+261414.53725801
+956355.435323186
+469764.286526433
+486591.148796753
+359868.078256696
+257338.138161013
+102529.940095683
+28053.9997798812
+16732.882385738
+11321.1173941432
+181463.680734683
+41688.1384370075
+139775.542297676
+48179.8183529414
+14204.0114096586
+33975.8069432827
+12383.1121779591
+7241.82101846817
+5141.29115949092
+15353.9117250114
+7550.2169987337
+7803.6947262777
+1467.25129727687
+463.237562819325
+1004.01373445755
+21131.7719209264
+7889.59336852178
+13242.1785524046
+8311.5796901008
+4361.13874615705
+3950.44094394375
+280142.231387709
+112295.108438316
+167847.122949393
+1232874.36784202
+608085.145999064
+624789.221842955
+491216.974647774
+350909.895494981
+140307.079152793
+34800.4372408301
+18151.4109798538
+16649.0262609764
+247882.931988491
+60812.8097836511
+187070.12220484
+63920.2728146191
+16436.6673908225
+47483.6054237966
+15889.2732556521
+9185.58511632855
+6703.68813932355
+19695.3602693591
+9582.92637148847
+10112.4338978707
+1489.05001241908
+357.26912275255
+1131.78088966652
+28250.1973936494
+11249.253980562
+17000.9434130874
+10520.2226509115
+5386.10860493235
+5134.11404597912
+319209.647568314
+126013.219153692
+193196.428414622
+977148.104774403
+486415.648918355
+490732.455856048
+385825.683812685
+280426.144337594
+105399.539475092
+34887.2623229402
+19159.8040624679
+15727.4582604722
+188127.194148263
+43230.0611382436
+144897.133010019
+45777.162093835
+11736.226533453
+34040.935560382
+12682.7107777176
+7566.555873598
+5116.15490411965
+14178.1689562096
+5320.8338621969
+8857.33509401273
+896.108859201875
+".."
+647.638222857775
+21376.7275451921
+8225.7171661997
+13151.0103789924
+7062.91043252947
+3004.64298033293
+4058.26745219655
+266334.175825829
+107497.192327926
+158836.983497904
+664853.1524621
+332444.109001793
+332409.043460308
+274890.798545788
+197750.839379983
+77139.9591658051
+23647.3382541743
+14728.4812076288
+8918.85704654542
+135123.782670794
+33281.383243697
+101842.399427097
+29027.6606905128
+5982.47294735187
+23045.1877431609
+5772.83877995355
+4024.24182758618
+1748.59695236738
+10391.9161865602
+4075.72130827707
+6316.19487828315
+396.692777302425
+".."
+367.78994248555
+13123.3776020663
+4406.20198945477
+8717.17561261157
+3566.23955927167
+1052.34257863002
+2513.89698064165
+168912.507395676
+67113.5216843667
+101798.98571131
+303036.816370799
+146313.786888854
+156723.029481945
+108401.325561142
+76044.0151123717
+32357.3104487707
+5969.19969815147
+3262.40974128767
+2706.7899568638
+36297.6845511757
+9404.57229605193
+26893.1122551238
+17483.0880773675
+5343.13078679245
+12139.9572905751
+5165.88699118528
+2953.92376260827
+2211.963228577
+7274.02197353537
+3441.48479837685
+3832.53717515852
+800.86068494155
+".."
+774.6785051111
+12001.1673355207
+5006.57230149322
+6994.59503402745
+2511.14319735525
+1094.11517410055
+1417.0280232547
+107132.438300424
+39737.380735941
+67395.0575644825
+7062357.92066652
+3471025.88124474
+3591332.03942177
+2711860.28597502
+1916257.75085185
+795602.535123169
+211643.081397747
+123156.043894049
+88487.0375036979
+1335834.84653239
+329069.582906101
+1006765.26362629
+345072.507367546
+92232.5450352896
+252839.962332256
+114744.055139074
+66327.470346554
+48416.5847925199
+123406.611316822
+58847.1179139817
+64559.4934028405
+6606.33260474952
+1586.78781046745
+5019.54479428207
+194672.978800594
+83623.1400655841
+111049.83873501
+63659.6506452476
+30121.6026710509
+33538.0479741968
+1954857.57088733
+769803.839749817
+1185053.73113751
+1322882.88921524
+641746.437643196
+681136.451572045
+492176.958223796
+336258.657596756
+155918.30062704
+31580.322131789
+20319.6964890498
+11260.6256427392
+196999.029156775
+45303.5271009494
+151695.502055826
+73656.0086058255
+21402.5516127086
+52253.456993117
+29708.9222423905
+16575.9241637705
+13132.99807862
+35418.4463671167
+18559.5581224935
+16858.8882446232
+1923.98969979757
+610.490907112075
+1313.4987926855
+56844.0735801687
+24941.3950510208
+31902.6785291479
+12677.4600087702
+5698.30281426263
+6979.1571945076
+391897.679198812
+152076.333785072
+239821.34541374
+1566621.95331626
+765772.790987741
+800849.162328515
+576415.110518836
+413243.576657366
+163171.53386147
+51928.8728715992
+28781.444095095
+23147.4287765043
+322214.999575711
+79999.3127275653
+242215.686848145
+74189.4019085981
+20469.3730760645
+53720.0288325337
+25253.8983855198
+15624.8076430644
+9629.09074245542
+23712.7975650328
+10291.4371875155
+13421.3603775173
+674.846846069925
+".."
+402.5693882228
+41307.3605468327
+18906.0043288518
+22401.3562179809
+12983.8695119834
+5049.8865181999
+7933.9829937835
+437940.795586074
+173134.671296172
+264806.124289902
+965107.635968484
+474570.665858527
+490536.970109958
+355320.663554151
+255993.321364605
+99327.3421895462
+27419.2203519925
+16684.9723744737
+10734.2479775188
+199105.799633913
+50610.8788786279
+148494.920755285
+46463.0129716701
+13178.7648394957
+33284.2481321744
+15579.0441528363
+8652.52368460945
+6926.52046822685
+17090.6085467127
+7578.2150369149
+9512.39350979785
+1268.4446545516
+".."
+1239.827664204
+21824.8817409534
+8622.81624728368
+13202.0654936697
+10496.7765551765
+5443.42273000078
+5053.35382517577
+270539.183806526
+107777.133712168
+162762.050094359
+1248032.28401543
+615850.78184391
+632181.502171524
+508049.597923382
+357102.88385819
+150946.714065192
+35327.2297997932
+20536.6158971315
+14790.6139026616
+251071.057450882
+62970.2353275971
+188100.822123285
+60101.885925398
+15853.7909491205
+44248.0949762774
+18192.2534915784
+9827.39925089157
+8364.85424068685
+16378.3692869324
+7999.80742158203
+8378.56186535042
+942.42417637975
+".."
+827.8932167675
+28453.7071046945
+12507.9836375977
+15945.7234670968
+11823.316391511
+5657.08783492205
+6166.2285565889
+317692.442464883
+123280.446707265
+194411.995757618
+983735.137605573
+490006.45472982
+493728.682875753
+387949.85082659
+280109.169942693
+107840.680883896
+35324.6860606722
+19435.579457008
+15889.1066036642
+193001.165825922
+46966.4993876365
+146034.666438286
+45656.8805033456
+9605.13861492032
+36051.7418884252
+14035.4856743453
+8429.59148467477
+5605.89418967052
+13638.2300867081
+5987.1274352535
+7651.10265145457
+893.414299348
+".."
+619.325024065075
+21922.9476484209
+9208.32306221343
+12714.6245862075
+8752.7113330343
+5185.16175749095
+3567.54957554335
+262559.765347187
+104805.774312646
+157753.991034541
+671373.593761928
+335858.12221811
+335515.471543819
+283052.769955719
+197982.772447852
+85069.9975078677
+23106.9964678697
+13126.8916964322
+9980.10477143745
+134473.839986976
+33922.2599809903
+100551.580005986
+28313.3768528648
+6446.73367374247
+21866.6431791223
+6386.61733155355
+3945.92739509885
+2440.6899364547
+10077.1470003857
+5087.33147773935
+4989.81552264633
+288.426696212075
+".."
+".."
+12322.9601440815
+5067.40033455322
+7255.55980952825
+4883.38539640485
+2318.56850492787
+2564.81689147697
+168468.073929861
+67837.663394288
+100630.410535573
+304604.426783599
+147220.62796344
+157383.798820159
+108895.334972544
+75567.3689843869
+33327.9659881571
+6955.75371403095
+4270.8438848588
+2684.90982917215
+38968.9549022095
+9296.86950273427
+29672.0853994752
+16691.9405998438
+5276.19226923757
+11415.7483306062
+5587.83386084995
+3271.29672444442
+2316.53713640552
+7091.01246393372
+3343.64123248285
+3747.37123145087
+614.7862323906
+".."
+450.577324610575
+11997.048035442
+4369.2174040635
+7627.8306313785
+2042.13144836735
+769.1725112467
+1272.95893712065
+105759.630553987
+40891.8165422048
+64867.8140117823
+7115812.90487509
+3499032.10367847
+3616780.80119662
+2732588.46443403
+1926083.03092824
+806505.433505796
+209308.892699065
+125847.822482412
+83461.0702166532
+1338329.75100008
+334719.84754198
+1003609.9034581
+356510.448280048
+100129.127937928
+256381.32034212
+108887.832016061
+60244.2696949049
+48643.5623211563
+124729.437027216
+58833.2034762234
+65896.2335509925
+9412.99407891335
+1772.7482226219
+7640.24585629145
+189058.730125274
+75158.1336950421
+113900.596430232
+63030.1100308047
+27597.1026288363
+35433.0074019684
+1983956.2451836
+788646.817070281
+1195309.42811331
+1336199.14667062
+648688.135590305
+687511.011080313
+498670.193635575
+340335.784990136
+158334.408645438
+28073.5903863738
+18184.0280273985
+9889.56235897532
+200303.465885059
+44487.899425856
+155815.566459203
+72987.7046512139
+20546.4871293633
+52441.2175218506
+30552.776332292
+16248.9550644979
+14303.8212677941
+37432.475211015
+18179.7396763838
+19252.7355346312
+2466.19600212425
+366.001250023675
+2100.19475210057
+53942.6609519922
+21462.1391882815
+32480.5217637107
+13611.6295944906
+7457.94842778118
+6153.6811667094
+398158.454020483
+161419.152410582
+236739.3016099
+1575201.16446784
+770515.046376886
+804686.118090956
+585779.201082884
+417492.441733955
+168286.75934893
+51645.180704668
+30626.4600929568
+21018.7206117111
+325449.571070911
+87783.5166906034
+237666.054380307
+75219.8086602902
+19954.8728434528
+55264.9358168374
+21340.3193896773
+11325.8423905152
+10014.4769991621
+24427.5189515092
+9631.59488943445
+14795.9240620747
+1805.187580236
+450.051025957925
+1355.13655427807
+38302.734665573
+13542.8736163722
+24759.8610492008
+14106.9936711004
+6165.24711310518
+7941.74655799522
+437124.648690993
+173542.145980533
+263582.50271046
+972928.828489277
+478724.823273802
+494204.005215475
+361684.119618267
+254126.6115049
+107557.508113366
+28952.8663899472
+18227.9815415044
+10724.8848484428
+191706.986287096
+50909.276238433
+140797.710048663
+51448.9552757933
+15658.9001973254
+35790.0550784679
+12301.6303529979
+6995.70352693822
+5305.92682605963
+16680.6412793919
+8445.92722353335
+8234.71405585857
+1500.1212626954
+".."
+1286.81490954427
+23145.5521355639
+10284.095589031
+12861.4565465329
+8908.49498824585
+3878.26531744625
+5030.2296707996
+276599.460899278
+109984.755781538
+166614.70511774
+1260954.4661132
+622225.554026368
+638728.912086833
+501968.173977544
+351618.282570447
+150349.891407097
+34861.1085600625
+19963.164585787
+14897.9439742755
+257269.397624167
+69455.4566020458
+187813.941022121
+63021.8092927369
+20233.3377448503
+42788.4715478867
+19311.5516164246
+11953.6944914725
+7357.8571249521
+20467.8087766015
+10657.4118563586
+9810.3969202429
+1106.61635443533
+383.682473737025
+722.9338806983
+28747.7785418276
+11268.4791845894
+17479.2993572382
+12984.1960729807
+4131.8305656523
+8852.36550732838
+321216.025296421
+122560.213951428
+198655.811344993
+988622.440951023
+492623.179317989
+495999.261633034
+392664.510789943
+284163.708774684
+108500.802015259
+34055.5074629482
+19579.5273554377
+14475.9801075105
+194840.609798314
+44589.4042385735
+150251.20555974
+45586.6137410381
+11686.7014994291
+33899.9122416091
+13350.7057012844
+7831.72371173588
+5518.9819895485
+12601.6433291944
+7035.30913488077
+5566.33419431365
+1124.84603041798
+".."
+1036.29504816797
+20027.3139620549
+8775.58023987433
+11251.7337221806
+6921.59965129753
+3075.05546826538
+3846.54418303215
+267449.09048453
+105797.617912858
+161651.472571672
+676528.308601857
+338596.290594435
+337932.018007422
+280601.391251575
+202228.324646528
+78373.0666050468
+26022.8571442577
+15411.0732184737
+10611.783925784
+129907.236205286
+27884.1772845155
+102023.058920771
+29856.5421293256
+6288.19067391638
+23568.3514554092
+6991.01562335452
+3481.16126517388
+3509.85435818065
+7032.1511393637
+1945.61323785877
+5086.53790150492
+566.091395005175
+".."
+438.4477820051
+11897.9544881451
+4725.7390985807
+7172.21538956443
+4996.59434949935
+2162.45646947463
+2834.13788002472
+178656.474876044
+74341.9110869126
+104314.563789132
+305378.549581272
+147659.074498684
+157719.475082588
+111220.874078245
+76117.8767075866
+35102.9973706583
+5697.7820508081
+3855.58766085412
+1842.19438995398
+38852.4841292459
+9610.11706195243
+29242.3670672935
+18389.0145296494
+5760.63784959045
+12628.376680059
+5039.83300003063
+2407.18924457133
+2632.6437554593
+6087.19834014022
+2937.60745777372
+3149.5908823665
+843.935453999225
+".."
+700.42292949715
+12994.7353801171
+5099.2267783129
+7895.50860180422
+1500.6017031903
+726.299267111425
+774.302436078875
+104752.090915846
+41001.0199464287
+63751.0709694176
+7164550.94459608
+3524214.28317998
+3640336.6614161
+2740861.8457698
+1939449.23038958
+801412.615380225
+212415.7387052
+122977.882696775
+89437.856008425
+1365846.95282133
+345501.91046675
+1020345.04235458
+356198.951157875
+94153.8084766
+262045.142681275
+101143.084844475
+55200.895531125
+45942.18931335
+130120.375991325
+59053.973812175
+71066.40217915
+7689.1912309
+1488.11999375
+6201.07123715
+177435.5316814
+74518.142221725
+102917.389459675
+57646.682522175
+24941.874641325
+32704.80788085
+2015192.5898716
+806928.444950175
+1208264.14492143
+1347563.70085443
+654438.49902405
+693125.201830375
+510100.13999395
+346586.117614425
+163514.022379525
+30076.948831475
+19254.905163175
+10822.0436683
+203550.73011695
+47526.598447225
+156024.131669725
+73039.439545175
+21404.4820114
+51634.957533775
+28799.2501577
+16637.230328325
+12162.019829375
+37410.921706525
+18033.255715125
+19377.6659914
+1650.0201783
+".."
+1500.780282575
+47956.011701525
+19080.036582275
+28875.97511925
+13246.511255125
+5826.600647425
+7419.9106077
+401733.7273677
+159940.03261895
+241793.69474875
+1582192.68424495
+774228.555032875
+807964.129212075
+580027.869199575
+414821.78582845
+165206.083371125
+54001.259699825
+31238.057585475
+22763.20211435
+328847.10068605
+84977.38340865
+243869.7172774
+73518.380195675
+16980.6148186
+56537.765377075
+20244.744391575
+11091.261518625
+9153.48287295
+26437.91539255
+11579.10185125
+14858.8135413
+1609.821995775
+355.098934925
+1254.72306085
+36835.8292428
+15866.55698055
+20969.27226225
+12086.515101575
+5669.420796025
+6417.09430555
+448583.24833955
+181649.273310325
+266933.975029225
+980067.31124355
+482391.070347925
+497676.240895625
+364898.0201863
+258034.1835638
+106863.8366225
+28129.138581775
+15920.1375776
+12209.001004175
+193691.0931869
+51656.30099125
+142034.79219565
+47973.361424075
+13065.26727935
+34908.094144725
+12283.4908961
+6257.473720175
+6026.017175925
+15837.8746731
+7067.554980875
+8770.319692225
+1220.3169332
+".."
+1004.029072325
+22603.3526515
+10787.51610285
+11815.83654865
+7625.300254375
+3235.009602
+4390.290652375
+285805.362456225
+116151.33866915
+169654.023787075
+1273316.45309498
+628629.5593672
+644686.893727775
+506818.021416975
+354613.898586675
+152204.1228303
+35248.882755525
+19285.086406525
+15963.796349
+258214.713244425
+72888.1910565
+185326.522187925
+66892.387009025
+18811.357221325
+48081.0297877
+17336.633680125
+9686.7743402
+7649.859339925
+21590.124441475
+9845.707200325
+11744.41724115
+880.73611195
+".."
+794.58768985
+25803.21175915
+10386.114550525
+15417.097208625
+10419.09273895
+4477.658211525
+5941.434527425
+330112.649937375
+128548.6233715
+201564.026565875
+993855.025609025
+495344.8582464
+498510.167362625
+392670.5612445
+287302.260344375
+105368.300900125
+36633.305058075
+19941.60424755
+16691.700810525
+199439.23491335
+45960.874180625
+153478.360732725
+45309.7895152
+10776.55853455
+34533.23098065
+11225.443837375
+5693.3029851
+5532.140852275
+14004.060072
+6393.618339525
+7610.441732475
+873.89123125
+261.0272137
+612.86401755
+19451.724269975
+8211.24455395
+11240.479716025
+7243.981387975
+2685.796129625
+4558.18525835
+267003.034079325
+108118.5717174
+158884.462361925
+682304.593714
+341660.03228755
+340644.56142645
+278563.90043915
+203447.84015185
+75116.0602873
+23056.728489125
+14159.5790825
+8897.149406625
+142464.85232325
+32282.5610466
+110182.29127665
+32026.2898619
+7946.952452325
+24079.337409575
+5806.19275105
+2773.057947575
+3033.134803475
+8228.033675825
+3287.107521325
+4940.9261545
+488.173812675
+".."
+414.9992143
+12309.760929425
+5325.61966705
+6984.141262375
+4696.335556425
+2142.516959275
+2553.81859715
+174664.325875175
+70221.622860675
+104442.7030145
+305251.17583515
+147521.708873975
+157729.466961175
+107783.33328935
+74643.1443
+33140.18898935
+5269.4752894
+3178.51263395
+2090.96265545
+39639.2283504
+10210.0013359
+29429.2270145
+17439.303606825
+5168.57615905
+12270.727447775
+5447.32913055
+3061.794691125
+2385.534439425
+6611.44602985
+2847.62820375
+3763.8178261
+966.23096775
+347.14306805
+619.0878997
+12475.641127025
+4861.053784525
+7614.5873425
+2328.94622775
+904.87229545
+1424.0739323
+107290.24181625
+42298.982402175
+64991.259414075
+7213792.9300541
+3550232.53065412
+3663560.39939997
+2748635.40157038
+1945761.19586285
+802874.205707525
+198059.461389825
+118005.404061425
+80054.0573284
+1402161.15162083
+350248.813655225
+1051912.3379656
+356926.4545675
+93081.702243375
+263844.752324125
+95032.63049295
+52464.24641975
+42568.3840732
+121247.31040145
+55113.2727089
+66134.03769255
+10037.900322925
+2385.123623125
+7652.7766998
+173789.356266225
+70271.730250275
+103517.62601595
+61274.490152775
+28233.95585675
+33040.534296025
+2046628.77326925
+834667.08597245
+1211961.6872968
+1357814.59470577
+659439.594396925
+698375.00030885
+507496.117571625
+345672.195993175
+161823.92157845
+27436.691802625
+16816.183805525
+10620.5079971
+208440.801396
+47419.350170575
+161021.451225425
+73567.854745925
+21625.7246346
+51942.130111325
+27546.121564725
+15602.019383825
+11944.1021809
+38223.15292905
+18576.729331075
+19646.423597975
+2023.1549107
+526.844965275
+1496.309945425
+48565.052357925
+22132.317325225
+26432.7350327
+11847.91425065
+4622.06875205
+7225.8454986
+412667.73317655
+166446.1600356
+246221.57314095
+1589341.98657715
+778086.168026125
+811255.818551025
+569921.4503059
+410274.7008282
+159646.7494777
+50794.16990985
+31081.10611045
+19713.0637994
+343718.993513075
+87061.0366958
+256657.956817275
+78235.57176685
+21018.367079625
+57217.204687225
+19823.03470805
+11996.3190154
+7826.71569265
+21560.4838427
+10247.972548825
+11312.511293875
+1669.6539314
+".."
+1543.1283318
+34500.432571475
+13987.778278425
+20512.65429305
+12764.14742225
+6866.2619498
+5897.88547245
+456354.0486056
+185426.09992
+270927.9486856
+987481.779770475
+486399.67483255
+501082.104937925
+371651.797919925
+270802.03675735
+100849.761162575
+26914.185139625
+15251.518613
+11662.666526625
+199639.87730305
+49084.759050825
+150555.118252225
+46265.7194592
+10956.65522215
+35309.06423705
+11304.666025825
+5713.60125825
+5591.064767575
+11755.577283375
+4731.552994875
+7024.0242885
+1299.95097285
+289.30612055
+1010.6448523
+22452.249393475
+8825.9720274
+13626.277366075
+9561.6425813
+5123.320515975
+4438.322065325
+286636.11369185
+115620.952272175
+171015.161419675
+1287339.9513943
+636319.533568575
+651020.417825725
+522460.2336685
+361570.544023175
+160889.689645325
+32113.108875875
+18576.473148325
+13536.63572755
+264020.6205779
+72797.307607925
+191223.312969975
+63617.94245145
+16158.032224675
+47459.910226775
+16026.459944225
+7813.5690611
+8212.890883125
+20630.953144075
+8449.1975057
+12181.755638375
+1753.450864275
+472.417941425
+1281.03292285
+24876.9430693
+9028.293343325
+15848.649725975
+12517.9093051
+5842.343771175
+6675.565533925
+329322.3294936
+135611.35494175
+193710.97455185
+999587.85138005
+498415.722166275
+501172.129213775
+391196.62329925
+282330.434478725
+108866.188820525
+33354.066347475
+18598.30270945
+14755.763638025
+197075.82095885
+46369.30859885
+150706.51236
+46594.849276125
+11052.8517714
+35541.997504725
+10683.12168715
+6226.1082805
+4457.01340665
+13126.3486324
+5502.5042781
+7623.8443543
+1201.941884075
+441.37056235
+760.571321725
+20418.1370615
+8125.8070068
+12292.3300547
+7280.61742415
+3000.589085275
+4280.028338875
+278656.324809075
+116768.445394825
+161887.87941425
+687564.721628675
+344438.5074203
+343126.214208375
+281334.193668375
+201229.862070625
+80104.33159775
+22401.873975725
+14270.95110945
+8130.922866275
+149821.2610912
+37244.2464493
+112577.0146419
+30880.026285925
+7505.6989413
+23374.327344625
+4941.889624125
+2546.5607099
+2395.328914225
+8427.75654495
+4183.99347405
+4243.7630709
+359.1265661
+".."
+329.3159199
+11052.964039775
+4017.533419325
+7035.43062045
+4584.088813825
+1496.6634477
+3087.425366125
+173761.541018675
+71913.18715245
+101848.353866225
+304662.044597675
+147133.330243375
+157528.7143543
+104574.9851368
+73881.4217116
+30693.5634252
+5045.36533865
+3410.868565225
+1634.496773425
+39443.77678075
+10272.80508195
+29170.9716988
+17764.490582025
+4764.372369625
+13000.1182124
+4707.33693885
+2566.068710775
+2141.268228075
+7523.0380249
+3421.322576275
+4101.715448625
+1730.621193525
+498.847787725
+1231.7734058
+11923.577772775
+4154.028849775
+7769.548923
+2718.1703555
+1282.708334775
+1435.462020725
+109230.6824739
+42880.88625565
+66349.79621825
+7269897.47498078
+3579310.11768827
+3690587.3572925
+2738893.9563564
+1925877.1080929
+813016.8482635
+202919.17862795
+120021.180447575
+82897.998180375
+1382305.86002448
+355861.430707625
+1026444.42931685
+372014.794011275
+102676.1790666
+269338.614944675
+124193.7755747
+70391.79978935
+53801.97578535
+113446.321826375
+51908.614338825
+61537.70748755
+8537.738731725
+2326.590496
+6211.148235725
+194873.2603228
+76946.77654515
+117926.48377765
+54014.832248175
+25439.8111889
+28575.021059275
+2078697.7572569
+847860.62701535
+1230837.13024155
+1370906.75572065
+665865.989123175
+705040.766597475
+500818.17439475
+342516.7389789
+158301.43541585
+28324.485269675
+17045.4710312
+11279.014238475
+207649.178228625
+50755.44238855
+156893.735840075
+73744.31218305
+20017.546137475
+53726.766045575
+33212.597935575
+19016.9234941
+14195.674441475
+33746.8330415
+16958.627703
+16788.2053385
+1709.75678125
+376.539854125
+1333.216927125
+52706.1055659
+23292.1021228
+29414.0034431
+10831.13616575
+4058.52217535
+6772.6139904
+428164.176154575
+171828.075237675
+256336.1009169
+1597459.49149978
+782365.97970695
+815093.511792825
+567409.059102775
+407178.26625605
+160230.792846725
+52044.300295625
+31829.887817475
+20214.41247815
+330799.9979488
+89220.346856275
+241579.651092525
+80501.763552075
+20855.705742125
+59646.05780995
+24607.889264075
+13402.418356825
+11205.47090725
+21323.220429825
+11211.154859825
+10112.06557
+1580.968172
+920.3146086
+660.6535634
+40371.989439675
+16423.623653575
+23948.3657861
+9316.6193723
+4555.401673525
+4761.217698775
+469503.683922625
+186768.859882675
+282734.82403995
+996140.7589683
+490977.115747375
+505163.643220925
+365888.61145055
+266499.2718147
+99389.33963585
+27843.601935425
+16039.660810325
+11803.9411251
+204767.923539675
+51233.75308375
+153534.170455925
+49647.9203657
+13726.172366925
+35921.747998775
+16394.40378155
+9508.8468334
+6885.55694815
+15733.255432075
+5723.047928
+10010.207504075
+1146.461265625
+".."
+1022.850617075
+23318.4029737
+8745.4980387
+14572.904935
+8007.944255275
+4019.920899575
+3988.0233557
+283392.233968725
+115357.33332345
+168034.900645275
+1302114.14892735
+644252.052217875
+657862.096709475
+527855.9882607
+359142.97992845
+168713.00833225
+31604.2178093
+16005.957292775
+15598.260516525
+262639.332645775
+71247.46324145
+191391.869404325
+66321.9003563
+21502.25189045
+44819.64846585
+22570.404049575
+12687.223280225
+9883.18076935
+17433.247175725
+6939.9595734
+10493.287602325
+1344.2305622
+".."
+1134.504123875
+31483.299828875
+11223.4737555
+20259.826073375
+11922.691796
+6402.177220875
+5520.514575125
+328938.8364429
+138890.839596425
+190047.996846475
+1006446.39463628
+502007.902092425
+504438.49254385
+394866.258122525
+280763.216458525
+114103.041664
+33640.162905325
+19789.356497575
+13850.80640775
+193269.3649017
+48525.9956416
+144743.3692601
+51394.656641825
+13133.67425565
+38260.982386175
+13668.595999475
+8425.422375425
+5243.17362405
+13100.6496576
+5836.261619725
+7264.388037875
+856.9958596
+".."
+700.25280775
+21636.865332775
+8128.483270575
+13508.3820622
+7517.580941575
+3046.017792975
+4471.5631486
+276495.264273875
+114202.731128525
+162292.53314535
+693144.2418927
+347322.702395675
+345821.539497025
+279061.4709938
+197134.491083825
+81926.979909975
+23866.8447997
+15349.911381475
+8516.933418225
+145879.993762275
+35090.554743175
+110789.4390191
+32992.869406975
+8148.041069225
+24844.82833775
+7707.107777425
+4159.657287975
+3547.45048945
+6760.946952575
+2711.99736955
+4048.949583025
+863.73335915
+".."
+548.068743825
+13198.907643625
+4411.316648225
+8787.5909954
+4370.0333837
+2576.280419075
+1793.752964625
+178442.333813475
+77424.787777825
+101017.54603565
+303685.683335725
+146518.3764048
+157167.306930925
+102994.3940313
+72642.14357245
+30352.25045885
+5595.5656129
+3960.93561675
+1634.62999615
+37300.068997625
+9787.874752825
+27512.1942448
+17411.37150535
+5292.78760475
+12118.5839006
+6032.776767025
+3191.3081614
+2841.468605625
+5348.169137075
+2527.565285325
+2820.60385175
+1035.5927319
+".."
+811.601452675
+12157.68953825
+4722.279055775
+7435.410482475
+2048.826333575
+781.491007525
+1267.33532605
+113761.228680725
+43388.000068775
+70373.22861195
+;

@@ -1,0 +1,242 @@
+[
+ {
+  "c": "SBA_01",
+  "status": 200,
+  "size": 3617,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 20\ndrwxr-xr-x 2 runner runner 4096 Nov 17 08:14 .\ndrwxr-xr-x 3 runner runner 4096 Nov 17 08:14 ..\n-rw-rw-rw- 1 runner runner 8951 Sep 30 14:30 cubi_SBA_01.px\n"
+ },
+ {
+  "c": "SBA_02",
+  "status": 200,
+  "size": 10329,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 200\ndrwxr-xr-x 2 runner runner   4096 Nov 17 08:14 .\ndrwxr-xr-x 4 runner runner   4096 Nov 17 08:14 ..\n-rw-rw-rw- 1 runner runner 193228 Sep 30 15:14 cubi_SBA_02.px\n"
+ },
+ {
+  "c": "SFPI_01",
+  "status": 200,
+  "size": 41733,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 616\ndrwxr-xr-x 2 runner runner   4096 Nov 17 08:14 .\ndrwxr-xr-x 5 runner runner   4096 Nov 17 08:14 ..\n-rw-rw-rw- 1 runner runner 619897 Sep 30 15:25 cubi_SFPI_01.px\n"
+ },
+ {
+  "c": "SEA_E_01",
+  "status": 200,
+  "size": 912570,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 5688\ndrwxr-xr-x 2 runner runner    4096 Nov 17 08:14 .\ndrwxr-xr-x 6 runner runner    4096 Nov 17 08:14 ..\n-rw-r--r-- 1 runner runner 5816027 Sep  4 08:28 cubi_SEA_E_01.px\n"
+ },
+ {
+  "c": "SEA_A_02",
+  "status": 200,
+  "size": 717584,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 3048\ndrwxr-xr-x 2 runner runner    4096 Nov 17 08:14 .\ndrwxr-xr-x 7 runner runner    4096 Nov 17 08:14 ..\n-rw-r--r-- 1 runner runner 3111378 Sep 10 09:16 cubi_SEA_A_02.px\n"
+ },
+ {
+  "c": "SEA_A_03",
+  "status": 200,
+  "size": 877248,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 2860\ndrwxr-xr-x 2 runner runner    4096 Nov 17 08:14 .\ndrwxr-xr-x 8 runner runner    4096 Nov 17 08:14 ..\n-rw-r--r-- 1 runner runner 2917271 Sep  4 08:48 cubi_SEA_A_03.px\n"
+ },
+ {
+  "c": "SEA_A_04",
+  "status": 200,
+  "size": 923520,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 2948\ndrwxr-xr-x 2 runner runner    4096 Nov 17 08:14 .\ndrwxr-xr-x 9 runner runner    4096 Nov 17 08:14 ..\n-rw-r--r-- 1 runner runner 3006577 Sep  7 11:10 cubi_SEA_A_04.px\n"
+ },
+ {
+  "c": "SEA_A_05",
+  "status": 200,
+  "size": 992532,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 3720\ndrwxr-xr-x  2 runner runner    4096 Nov 17 08:14 .\ndrwxr-xr-x 10 runner runner    4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 3799261 Sep  4 09:02 cubi_SEA_A_05.px\n"
+ },
+ {
+  "c": "SEA_A_07",
+  "status": 200,
+  "size": 522670,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 2080\ndrwxr-xr-x  2 runner runner    4096 Nov 17 08:14 .\ndrwxr-xr-x 11 runner runner    4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 2118799 Sep  4 09:13 cubi_SEA_A_07.px\n"
+ },
+ {
+  "c": "STATPOP_01",
+  "status": 200,
+  "size": 661329,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 2880\ndrwxr-xr-x  2 runner runner    4096 Nov 17 08:14 .\ndrwxr-xr-x 12 runner runner    4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 2938878 Sep 11 15:21 cubi_STATPOP_01.px\n"
+ },
+ {
+  "c": "STATPOP_02",
+  "status": 200,
+  "size": 477747,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 2404\ndrwxr-xr-x  2 runner runner    4096 Nov 17 08:14 .\ndrwxr-xr-x 13 runner runner    4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 2450958 Sep 11 15:21 cubi_STATPOP_02.px\n"
+ },
+ {
+  "c": "STATENT_01",
+  "status": 200,
+  "size": 632021,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 9300\ndrwxr-xr-x  2 runner runner    4096 Nov 17 08:14 .\ndrwxr-xr-x 14 runner runner    4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 9511664 Aug 17 08:16 cubi_STATENT_01.px\n"
+ },
+ {
+  "c": "STATENT_02",
+  "status": 200,
+  "size": 330779,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 1304\ndrwxr-xr-x  2 runner runner    4096 Nov 17 08:14 .\ndrwxr-xr-x 15 runner runner    4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 1324936 Aug 17 08:15 cubi_STATENT_02.px\n"
+ },
+ {
+  "c": "STATENT_03",
+  "status": 200,
+  "size": 764224,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 5220\ndrwxr-xr-x  2 runner runner    4096 Nov 17 08:14 .\ndrwxr-xr-x 16 runner runner    4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 5333303 Aug 17 08:16 cubi_STATENT_03.px\n"
+ },
+ {
+  "c": "STATENT_04",
+  "status": 200,
+  "size": 360431,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 1700\ndrwxr-xr-x  2 runner runner    4096 Nov 17 08:14 .\ndrwxr-xr-x 17 runner runner    4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 1730117 Aug 17 08:16 cubi_STATENT_04.px\n"
+ },
+ {
+  "c": "SHIS_01",
+  "status": 200,
+  "size": 3524,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 16\ndrwxr-xr-x  2 runner runner 4096 Nov 17 08:14 .\ndrwxr-xr-x 18 runner runner 4096 Nov 17 08:14 ..\n-rw-rw-rw-  1 runner runner 7849 Jul 21 07:30 cubi_SHIS_01.px\n"
+ },
+ {
+  "c": "SHIS_02",
+  "status": 200,
+  "size": 2744,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 16\ndrwxr-xr-x  2 runner runner 4096 Nov 17 08:14 .\ndrwxr-xr-x 19 runner runner 4096 Nov 17 08:14 ..\n-rw-rw-rw-  1 runner runner 6016 Jul 23 10:01 cubi_SHIS_02.px\n"
+ },
+ {
+  "c": "UDSC_01",
+  "status": 200,
+  "size": 17525,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 68\ndrwxr-xr-x  2 runner runner  4096 Nov 17 08:14 .\ndrwxr-xr-x 20 runner runner  4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 60052 Jul  7 09:08 cubi_UDSC_01.px\n"
+ },
+ {
+  "c": "UDSC_02",
+  "status": 200,
+  "size": 80370,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 208\ndrwxr-xr-x  2 runner runner   4096 Nov 17 08:14 .\ndrwxr-xr-x 21 runner runner   4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 203713 Jul  7 09:13 cubi_UDSC_02.px\n"
+ },
+ {
+  "c": "RSS_01",
+  "status": 200,
+  "size": 253682,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 2456\ndrwxr-xr-x  2 runner runner    4096 Nov 17 08:14 .\ndrwxr-xr-x 22 runner runner    4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 2505877 Jun 26 08:36 cubi_RSS_01.px\n"
+ },
+ {
+  "c": "RSS_02",
+  "status": 200,
+  "size": 976839,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 13900\ndrwxr-xr-x  2 runner runner     4096 Nov 17 08:14 .\ndrwxr-xr-x 23 runner runner     4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 14224746 Jun 26 08:36 cubi_RSS_02.px\n"
+ },
+ {
+  "c": "RSS_03",
+  "status": 200,
+  "size": 223296,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 2652\ndrwxr-xr-x  2 runner runner    4096 Nov 17 08:14 .\ndrwxr-xr-x 24 runner runner    4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 2704984 Jun 26 08:36 cubi_RSS_03.px\n"
+ },
+ {
+  "c": "SDL_01",
+  "status": 200,
+  "size": 15986,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 52\ndrwxr-xr-x  2 runner runner  4096 Nov 17 08:14 .\ndrwxr-xr-x 25 runner runner  4096 Nov 17 08:14 ..\n-rw-rw-rw-  1 runner runner 44980 May  7  2026 cubi_SDL_01.px\n"
+ },
+ {
+  "c": "RIFOS_01",
+  "status": 200,
+  "size": 1039011,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 7276\ndrwxr-xr-x  2 runner runner    4096 Nov 17 08:14 .\ndrwxr-xr-x 26 runner runner    4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 7441968 Mar 12  2026 cubi_RIFOS_01.px\n"
+ },
+ {
+  "c": "SCEN_01",
+  "status": 200,
+  "size": 133418,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 544\ndrwxr-xr-x  2 runner runner   4096 Nov 17 08:14 .\ndrwxr-xr-x 27 runner runner   4096 Nov 17 08:14 ..\n-rw-rw-rw-  1 runner runner 545373 Mar 11  2025 cubi_SCEN_01.px\n"
+ },
+ {
+  "c": "RIFOS_02",
+  "status": 200,
+  "size": 28104,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 104\ndrwxr-xr-x  2 runner runner  4096 Nov 17 08:14 .\ndrwxr-xr-x 28 runner runner  4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 96985 Mar 14  2022 cubi_RIFOS_02.px\n"
+ },
+ {
+  "c": "POL_04",
+  "status": 200,
+  "size": 3341,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 32\ndrwxr-xr-x  2 runner runner  4096 Nov 17 08:14 .\ndrwxr-xr-x 29 runner runner  4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 24510 Oct  4  2021 cubi_POL_04.px\n"
+ },
+ {
+  "c": "POL_03",
+  "status": 200,
+  "size": 2680,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 28\ndrwxr-xr-x  2 runner runner  4096 Nov 17 08:14 .\ndrwxr-xr-x 30 runner runner  4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 17720 Oct  4  2021 cubi_POL_03.px\n"
+ },
+ {
+  "c": "POL_02",
+  "status": 200,
+  "size": 24812,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 72\ndrwxr-xr-x  2 runner runner  4096 Nov 17 08:14 .\ndrwxr-xr-x 31 runner runner  4096 Nov 17 08:14 ..\n-rw-r--r--  1 runner runner 63054 Dec  4  2020 cubi_POL_02.px\n"
+ },
+ {
+  "c": "POL_01",
+  "status": 200,
+  "size": 33822,
+  "acao": "*",
+  "type": "application/zip",
+  "files": "total 104\ndrwxr-xr-x  2 runner runner  4096 Nov 17 08:14 .\ndrwxr-xr-x 32 runner runner  4096 Nov 17 08:14 ..\n-rwxrwxrwx  1 runner runner 96330 Dec  4  2020 cubi_POL_01.px\n"
+ }
+]
