@@ -1,0 +1,150 @@
+Bacini transfrontalieri di fiumi e laghi con un accordo operativo di cooperazione idrica (%)
+Popolazione urbana che vive in abitazioni inadeguate (%)
+Popolazione urbana che vive in baraccopoli (%)
+Diritti di voto dei Paesi in via di sviluppo nelle organizzazioni internazionali, per organizzazione (%)
+Acque reflue trattate in sicurezza, per attività e luogo (%)
+Acque reflue trattate, per attività e luogo (%)
+Donne di 15-49 anni con anemia (%)
+Donne di 15-49 anni con anemia, non incinte (%)
+Donne di 15-49 anni con anemia, incinte (%)
+Donne di 20-24 anni sposate o in unione prima dei 15 anni (%)
+Donne di 20-24 anni sposate o in unione prima dei 18 anni (%)
+Donne e ragazze di 15 anni e più che hanno subito violenza sessuale da persone diverse dal partner negli ultimi 12 mesi (%)
+Donne in posizioni dirigenziali - 13a ICLS (%)
+Donne in posizioni dirigenziali - 19a ICLS (%)
+Donne in posizioni dirigenziali di alto e medio livello - 13a ICLS (%)
+Donne in posizioni dirigenziali di alto e medio livello - 19a ICLS (%)
+Donne in età fertile (15-49 anni) il cui bisogno di pianificazione familiare è soddisfatto con metodi moderni (% delle donne di 15-49 anni)
+Donne che hanno subito violenza fisica e/o sessuale negli ultimi 12 mesi (% delle donne di 15-49 anni che hanno avuto un partner)
+Donne che decidono in modo autonomo e informato sull'uso dei contraccettivi (% delle donne di 15-49 anni)
+Donne che decidono in modo autonomo e informato sulle cure per la salute riproduttiva (% delle donne di 15-49 anni)
+Donne che decidono in modo autonomo e informato sui rapporti sessuali (% delle donne di 15-49 anni)
+Donne che decidono in modo autonomo e informato su rapporti sessuali, contraccezione e salute riproduttiva (% delle donne di 15-49 anni)
+Giovani e adulti con competenze informatiche (TIC), per sesso e tipo di competenza (%)
+Giovani in parlamento: camera bassa o unica (%)
+Giovani in parlamento: camera alta (%)
+Giovani che non studiano, non lavorano e non sono in formazione (NEET), per sesso ed età - 13a ICLS (%)
+Giovani che non studiano, non lavorano e non sono in formazione (NEET), per sesso ed età - 19a ICLS (%)
+Posti nella magistratura rispetto alla composizione della popolazione (rapporto)
+Posti nella magistratura rispetto alla composizione della popolazione: corte costituzionale (rapporto)
+Posti nella magistratura rispetto alla composizione della popolazione: tribunali superiori (rapporto)
+Posti nella magistratura rispetto alla composizione della popolazione: tribunali inferiori (rapporto)
+Posti nella pubblica amministrazione rispetto alla composizione della popolazione (rapporto)
+Divario di prosperità (scarto medio da uno standard di prosperità di 28 $ al giorno)
+Servizio del debito pubblico e garantito dallo Stato (% del RNL)
+Servizio del debito pubblico e garantito dallo Stato (% delle esportazioni di beni, servizi e redditi primari)
+Investimenti in partenariati pubblico-privati nelle TIC (US$ correnti)
+Investimenti in partenariati pubblico-privati nell'energia (US$ correnti)
+Investimenti in partenariati pubblico-privati nei trasporti (US$ correnti)
+Investimenti in partenariati pubblico-privati in acqua e servizi igienici (US$ correnti)
+Allievi per docente, secondario inferiore
+Allievi per docente, scuola dell'infanzia
+Allievi per docente, primaria
+Allievi per docente, secondaria
+Studenti per docente, terziaria
+Allievi per docente, secondario superiore
+Allievi sotto il livello minimo di lettura a fine primaria (%), soglia GAML bassa
+Rete ferroviaria (km di linee)
+Ferrovie, merci trasportate (milioni di tonnellate-km)
+Ferrovie, passeggeri trasportati (milioni di passeggeri-km)
+Rapporto per le donne in parlamento (quota di donne in parlamento rispetto alla quota di donne nella popolazione in età eleggibile): camera bassa o unica
+Rapporto per le donne in parlamento (quota di donne in parlamento rispetto alla quota di donne nella popolazione in età eleggibile): camera alta
+Rapporto tra tasso di attività femminile e maschile (%) (stima modellata ILO)
+Rapporto tra tasso di attività femminile e maschile (%) (stima nazionale)
+Rapporto tra consumo di suolo e crescita della popolazione
+Rapporto per i giovani in parlamento (quota di giovani in parlamento rispetto alla quota nella popolazione in età eleggibile): camera bassa o unica
+Rapporto per i giovani in parlamento (quota di giovani in parlamento rispetto alla quota nella popolazione in età eleggibile): camera alta
+Indice del tasso di cambio effettivo reale (2010 = 100)
+Tasso d'interesse reale (%)
+Paesi beneficiari con accesso ai meccanismi finanziari globali per progetti sulle specie esotiche invasive (1 = sì, 0 = no)
+Indice della Lista rossa
+Effetto redistributivo della politica fiscale, indice di Gini (%)
+Rifugiati sotto il mandato dell'UNHCR, per Paese o territorio di asilo
+Rifugiati sotto il mandato dell'UNHCR, per Paese o territorio di origine
+Rifugiati sotto il mandato dell'UNRWA, per Paese o territorio di asilo
+Rifugiati sotto il mandato dell'UNRWA, per Paese o territorio di origine
+Qualità della regolamentazione - stima (da circa -2,5 a +2,5)
+Qualità della regolamentazione - punteggio (0-100)
+Qualità della regolamentazione - limite inferiore dell'intervallo di confidenza al 90% del punteggio
+Qualità della regolamentazione - numero di fonti
+Qualità della regolamentazione - errore standard della stima
+Qualità della regolamentazione - limite superiore dell'intervallo di confidenza al 90% del punteggio
+Capitale di base regolamentare (Tier 1) rispetto alle attività ponderate per il rischio (%)
+Capitale regolamentare rispetto alle attività (%)
+Produzione di elettricità rinnovabile (% della produzione totale di elettricità)
+Consumo di energia rinnovabile (% del consumo finale totale di energia)
+Quota di energia rinnovabile nel consumo finale totale di energia (%)
+Risorse interne rinnovabili di acqua dolce pro capite (m³)
+Risorse interne rinnovabili di acqua dolce, totale (miliardi di m³)
+Ripetenti, primaria, femmine (% delle iscritte)
+Ripetenti, primaria, maschi (% degli iscritti)
+Ripetenti, primaria, totale (% degli iscritti)
+Spesa per ricerca e sviluppo (% del PIL)
+Spesa per ricerca e sviluppo in proporzione al PIL (%)
+Ricercatori (equivalenti a tempo pieno) per milione di abitanti
+Ricercatori in R&S (per milione di abitanti)
+Riserve e voci correlate (bilancia dei pagamenti, US$ correnti)
+Superficie massima dei bacini artificiali (% della superficie terrestre)
+Superficie massima dei bacini artificiali (km²)
+Superficie minima dei bacini artificiali (% della superficie terrestre)
+Superficie minima dei bacini artificiali (km²)
+Variazione della superficie minima dei bacini artificiali (%)
+Rendimento delle attività (%)
+Entrate, esclusi i doni (% del PIL)
+Entrate, esclusi i doni (valuta locale corrente)
+Rischio di spese catastrofiche per cure chirurgiche (% delle persone a rischio)
+Rischio di spese impoverenti per cure chirurgiche (% delle persone a rischio)
+Premio di rischio sui prestiti (tasso sui prestiti meno tasso dei buoni del Tesoro, %)
+Portata massima dei fiumi (m³/s)
+Portata minima dei fiumi (m³/s)
+Stato di diritto - stima (da circa -2,5 a +2,5)
+Stato di diritto - punteggio (0-100)
+Stato di diritto - limite inferiore dell'intervallo di confidenza al 90% del punteggio
+Stato di diritto - numero di fonti
+Stato di diritto - errore standard della stima
+Stato di diritto - limite superiore dell'intervallo di confidenza al 90% del punteggio
+Superficie rurale (km²)
+Superficie rurale sotto i 5 metri di altitudine (% della superficie terrestre)
+Superficie rurale sotto i 5 metri di altitudine (km²)
+Popolazione rurale
+Popolazione rurale (% della popolazione totale)
+Crescita della popolazione rurale (% annua)
+Popolazione rurale che vive sotto i 5 metri di altitudine (% della popolazione totale)
+Indici azionari S&P Global (variazione annua %)
+Tasso di scolarizzazione, scuola dell'infanzia (% lordo)
+Tasso di scolarizzazione, scuola dell'infanzia, femmine (% lordo)
+Tasso di scolarizzazione, scuola dell'infanzia, maschi (% lordo)
+Tasso di scolarizzazione, primaria (% lordo)
+Tasso di scolarizzazione, primaria (% netto)
+Tasso di scolarizzazione, primaria (lordo), indice di parità di genere (IPG)
+Tasso di scolarizzazione, primaria e secondaria (lordo), indice di parità di genere (IPG)
+Tasso di scolarizzazione, primaria, femmine (% lordo)
+Tasso di scolarizzazione, primaria, femmine (% netto)
+Tasso di scolarizzazione, primaria, maschi (% lordo)
+Tasso di scolarizzazione, primaria, maschi (% netto)
+Iscritti alla primaria in scuole private (% del totale della primaria)
+Tasso di scolarizzazione, secondaria (% lordo)
+Tasso di scolarizzazione, secondaria (% netto)
+Tasso di scolarizzazione, secondaria (lordo), indice di parità di genere (IPG)
+Tasso di scolarizzazione, secondaria, femmine (% lordo)
+Tasso di scolarizzazione, secondaria, femmine (% netto)
+Tasso di scolarizzazione, secondaria, maschi (% lordo)
+Tasso di scolarizzazione, secondaria, maschi (% netto)
+Iscritti alla secondaria in scuole private (% del totale della secondaria)
+Tasso di scolarizzazione, terziaria (% lordo)
+Tasso di scolarizzazione, terziaria (lordo), indice di parità di genere (IPG)
+Tasso di scolarizzazione, terziaria, femmine (% lordo)
+Tasso di scolarizzazione, terziaria, maschi (% lordo)
+Articoli su riviste scientifiche e tecniche
+Punteggio di attuazione dell'UNCLOS e dei due accordi di attuazione (%)
+Punteggio di ratifica e adesione all'UNCLOS e ai due accordi di attuazione (%)
+Punteggio di adozione e attuazione delle strategie nazionali di riduzione del rischio di catastrofi secondo il Quadro di Sendai
+Punteggio dell'educazione ambientale sulla biodiversità (%)
+Punteggio dell'educazione ambientale sul cambiamento climatico (%)
+Punteggio dell'educazione ambientale su ambiente e sostenibilità (%)
+Punteggio dell'educazione ambientale su ambiente e sostenibilità, cambiamento climatico e biodiversità (%)
+Scuola secondaria, durata (anni)
+Scuola secondaria generale, allievi
+Scuola secondaria generale, allievi (% femmine)
+Scuola secondaria, allievi
+Scuola secondaria, allievi (% femmine)
