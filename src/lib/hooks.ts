@@ -100,7 +100,8 @@ export interface SeriesStats {
   suggestedYear?: number;
 }
 
-export function computeStats(obs: Observation[], territories?: TerritoryIndex): SeriesStats {
+/** `projectionFrom`: dal quell'anno i valori sono proiezioni; l'anno suggerito resta prima. */
+export function computeStats(obs: Observation[], territories?: TerritoryIndex, projectionFrom?: number): SeriesStats {
   const perYear = new Map<number, number>();
   const geos = new Set<string>();
   let first: number | undefined;
@@ -115,10 +116,10 @@ export function computeStats(obs: Observation[], territories?: TerritoryIndex): 
   }
   const years = [...perYear.keys()].sort((a, b) => a - b);
   const max = Math.max(0, ...perYear.values());
-  const suggestedYear = [...years].reverse().find((y) => (perYear.get(y) ?? 0) >= max * 0.8);
+  const suggestedYear = [...years].reverse().find((y) => (projectionFrom == null || y < projectionFrom) && (perYear.get(y) ?? 0) >= max * 0.8);
   return { firstYear: first, lastYear: last, years, countriesPerYear: perYear, countriesWithData: geos.size, suggestedYear };
 }
 
 export function useSeriesStats(series: SeriesData | undefined, territories: TerritoryIndex | undefined) {
-  return useMemo(() => (series ? computeStats(series.observations, territories) : undefined), [series, territories]);
+  return useMemo(() => (series ? computeStats(series.observations, territories, series.projectionFrom) : undefined), [series, territories]);
 }

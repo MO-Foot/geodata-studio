@@ -3,7 +3,7 @@ import itLocale from 'i18n-iso-countries/langs/it.json';
 import { unzipSync } from 'fflate';
 import { cached, DAY } from '../../lib/cache';
 import type { GeoLevel } from '../../geo/levels';
-import type { DataProvider, IndicatorDetails, IndicatorMeta, Observation, SeriesData } from '../types';
+import type { DataProvider, DimSpec, IndicatorDetails, IndicatorMeta, Observation, SeriesData } from '../types';
 import { USTAT_CUBES, type UstatCubeInfo } from './cubes';
 import { decodePx, flatIndex, parsePx, type PxCube } from './px';
 
@@ -114,6 +114,7 @@ export function parseCode(code: string): { cube: string; sel?: number[] } {
 export const makeCode = (cube: string, sel: number[]) => `${cube}~${sel.join('.')}`;
 
 const memory = new Map<string, Promise<CubeShape>>();
+const memoryShape = new Map<string, CubeShape>();
 
 export function loadCube(cubeCode: string): Promise<CubeShape> {
   let p = memory.get(cubeCode);
@@ -132,7 +133,9 @@ export function loadCube(cubeCode: string): Promise<CubeShape> {
         if (!name) throw new Error(`USTAT: l’archivio ${cubeCode} non contiene un file px.`);
         return decodePx(files[name]);
       });
-      return shapeOf(parsePx(text));
+      const shape = shapeOf(parsePx(text));
+      memoryShape.set(cubeCode, shape);
+      return shape;
     })();
     memory.set(cubeCode, p);
     p.catch(() => memory.delete(cubeCode));
@@ -229,6 +232,26 @@ export const ustatProvider: DataProvider = {
       methodology: s.cube.source || undefined,
       rawMetadata: {},
     };
+  },
+
+  dims: {
+    async load(code: string): Promise<DimSpec[]> {
+      const { cube, sel } = parseCode(code);
+      const s = await loadCube(cube);
+      const chosen = sel ?? s.defaults;
+      return s.free.map((d, k) => ({
+        label: dimLabel(s.cube.dims[d].name),
+        value: String(chosen[k] ?? 0),
+        options: s.cube.dims[d].values.map((v, i) => ({ value: String(i), label: v.replace(/_/g, ' ') })),
+      }));
+    },
+    set(code: string, index: number, value: string) {
+      const { cube, sel } = parseCode(code);
+      const s = memoryShape.get(cube);
+      const next = [...(sel ?? s?.defaults ?? [])];
+      next[index] = Number(value);
+      return makeCode(cube, next);
+    },
   },
 
   async getData(code: string): Promise<SeriesData> {

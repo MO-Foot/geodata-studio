@@ -31,7 +31,7 @@ function frame(c: Common, bottomExtra = 0): Partial<EChartsCoreOption> {
 }
 
 export function lineOption(
-  c: Common & { years: number[]; series: { name: string; values: (number | null)[] }[]; unit?: string },
+  c: Common & { years: number[]; series: { name: string; values: (number | null)[] }[]; unit?: string; projectionFrom?: number },
 ): EChartsCoreOption {
   return {
     ...frame(c),
@@ -41,7 +41,7 @@ export function lineOption(
       valueFormatter: (v: unknown) => (typeof v === 'number' ? fmtNumber(v) : '—'),
     },
     legend: { type: 'scroll', top: !c.title ? 4 : c.subtitle ? 64 : 46, left: 16, right: 16, textStyle },
-    grid: { left: 70, right: 30, top: !c.title ? 52 : c.subtitle ? 104 : 86, bottom: 40 + c.sourceLines.length * 15 + 10, containLabel: false },
+    grid: { left: 70, right: 30, top: !c.title ? 52 : c.subtitle ? 122 : 104, bottom: 40 + c.sourceLines.length * 15 + 10, containLabel: false },
     xAxis: { type: 'category', data: c.years.map(String), boundaryGap: false, axisLine: { lineStyle: { color: '#9aa6b2' } } },
     yAxis: {
       type: 'value',
@@ -51,7 +51,7 @@ export function lineOption(
       axisLabel: { formatter: (v: number) => fmtCompact(v) },
       splitLine: { lineStyle: { color: '#e6eaee' } },
     },
-    series: c.series.map((s) => ({
+    series: c.series.map((s, i) => ({
       name: s.name,
       type: 'line',
       data: s.values,
@@ -59,6 +59,11 @@ export function lineOption(
       connectNulls: false,
       lineStyle: { width: 2 },
       emphasis: { focus: 'series' },
+      // proiezioni (es. ONU-WPP dal 2024): fascia grigia con etichetta
+      ...(i === 0 && c.projectionFrom != null && c.years.some((y) => y >= c.projectionFrom!)
+        ? { markArea: { silent: true, itemStyle: { color: 'rgba(120,135,150,0.10)' }, label: { show: true, position: 'insideTop', color: '#5b6876', fontSize: 11, formatter: 'Proiezioni' },
+            data: [[{ xAxis: String(Math.max(c.projectionFrom, c.years[0])) }, { xAxis: String(c.years.at(-1)) }]] } }
+        : {}),
     })),
   };
 }

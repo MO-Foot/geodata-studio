@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Empty, ErrorBox, Loading } from '../components/Feedback';
 import { IconDownload, IconSave } from '../components/Icons';
 import { IndicatorPicker } from '../components/IndicatorPicker';
-import { UstatDims } from '../providers/ustat/UstatDims';
+import { ProviderDims, hasDims } from '../components/ProviderDims';
 import { InfoButton } from '../components/InfoButton';
 import { trackProject, useTrackIndicator } from '../store/stats';
 import { PageHeader } from '../components/Layout';
@@ -89,7 +89,7 @@ export function MapLab() {
     return series.data.observations.filter((o) => featureKeys.has(o.geo));
   }, [series.data, isWorld, featureKeys]);
   const stats = useMemo(
-    () => (levelObs && (!isWorld || terr.data) ? computeStats(levelObs, isWorld ? terr.data : undefined) : undefined),
+    () => (levelObs && (!isWorld || terr.data) ? computeStats(levelObs, isWorld ? terr.data : undefined, series.data?.projectionFrom) : undefined),
     [levelObs, isWorld, terr.data],
   );
 
@@ -140,7 +140,8 @@ export function MapLab() {
 
   const unit = details.data ? details.data.unit ?? details.data.unitFromName : undefined;
   const title = cfg?.title.trim() || details.data?.name || cfg?.indicator.name || '';
-  const subtitle = cfg?.subtitle.trim() || [cfg?.year, unit].filter(Boolean).join(', ');
+  const isProjection = cfg?.year != null && series.data?.projectionFrom != null && cfg.year >= series.data.projectionFrom;
+  const subtitle = cfg?.subtitle.trim() || [cfg?.year ? (isProjection ? `${cfg.year} (proiezione ONU)` : cfg.year) : null, unit].filter(Boolean).join(', ');
   const lines = cfg ? [...sourceLines(cfg.indicator, series.data, settings.author, false, details.data?.dataset), ...(geo.data ? [geo.data.attribution] : [])] : [];
 
   // Paesi presenti nei dati ma senza geometria corrispondente (piccoli stati, territori)
@@ -194,8 +195,9 @@ export function MapLab() {
               }}
             />
           </div>
-          {cfg?.indicator.provider === 'ustat' && (
-            <UstatDims
+          {cfg && hasDims(cfg.indicator.provider) && (
+            <ProviderDims
+              provider={cfg.indicator.provider}
               code={cfg.indicator.code}
               onChange={(code) => {
                 const ind = { ...cfg.indicator, code };

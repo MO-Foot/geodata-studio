@@ -6,7 +6,7 @@
 
 import type { GeoLevel } from '../geo/levels';
 
-export type ProviderId = 'worldbank' | 'rsf' | 'epi' | 'eurostat' | 'bfs' | 'sdg' | 'ustat';
+export type ProviderId = 'worldbank' | 'rsf' | 'epi' | 'eurostat' | 'bfs' | 'sdg' | 'ustat' | 'fao' | 'wpp';
 
 /** Voce del catalogo: ciò che la fonte dichiara di avere. Nessun dato inventato. */
 export interface IndicatorMeta {
@@ -22,6 +22,8 @@ export interface IndicatorMeta {
   /** Unità ricavata dal nome ufficiale (testo tra parentesi), se la fonte non la dichiara. */
   unitFromName?: string;
   topics: string[];
+  /** Parole utili alla ricerca, non mostrate (es. i prodotti selezionabili di una tabella FAO). */
+  keywords?: string[];
   /** Organizzazione che produce il dato originale. */
   organization?: string;
   /** Banca dati / dataset di appartenenza. */
@@ -62,6 +64,8 @@ export interface SeriesData {
   observations: Observation[];
   /** Data di aggiornamento dichiarata dalla fonte. */
   lastUpdated?: string;
+  /** Primo anno di proiezione (i valori da quell'anno non sono osservazioni). */
+  projectionFrom?: number;
   /** Momento in cui GeoData Studio ha scaricato i dati (ISO). */
   retrievedAt: string;
 }
@@ -89,4 +93,16 @@ export interface DataProvider {
   /** Solo alcuni territori: più rapido quando non serve la serie completa. */
   getDataFor?(code: string, geos: string[]): Promise<SeriesData>;
   getTerritories?(): Promise<Territory[]>;
+  /** Categorie da scegliere (tabelle multidimensionali: USTAT, FAO, OCSE…). */
+  dims?: {
+    load(code: string): Promise<DimSpec[]>;
+    /** Nuovo codice dopo aver scelto `value` per la dimensione `index`. */
+    set(code: string, index: number, value: string): string;
+  };
+}
+
+export interface DimSpec {
+  label: string;
+  value: string;
+  options: { value: string; label: string }[];
 }

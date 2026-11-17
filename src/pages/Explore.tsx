@@ -6,7 +6,7 @@ import { Empty, ErrorBox, Loading } from '../components/Feedback';
 import { IconDownload, IconSearch } from '../components/Icons';
 import { PageHeader } from '../components/Layout';
 import { MetaCard, unitLabel } from '../components/MetaCard';
-import { UstatDims } from '../providers/ustat/UstatDims';
+import { ProviderDims, hasDims } from '../components/ProviderDims';
 import { exportCsv, slug } from '../lib/export';
 import { useCatalog, useDetails, useSeries, useSeriesStats, useTerritories } from '../lib/hooks';
 import { indParam, parseIndParam } from '../lib/indicatorRef';
@@ -184,10 +184,10 @@ const PREVIEW_SWISS = ['CH', 'ct:21', 'mun:5192', 'mun:5002', 'mun:5113'];
 
 function IndicatorDetailSel({ provider, code }: { provider: ProviderId; code: string }) {
   const [cur, setCur] = useState(code);
-  if (provider !== 'ustat') return <IndicatorDetail provider={provider} code={code} />;
+  if (!hasDims(provider)) return <IndicatorDetail provider={provider} code={code} />;
   return (
     <>
-      <div className="panel"><div className="panel-title">Categorie della tabella</div><UstatDims code={cur} onChange={setCur} /></div>
+      <div className="panel"><div className="panel-title">Categorie della tabella</div><ProviderDims provider={provider} code={cur} onChange={setCur} /></div>
       <IndicatorDetail provider={provider} code={cur} />
     </>
   );

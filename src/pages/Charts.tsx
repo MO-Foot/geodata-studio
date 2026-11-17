@@ -5,7 +5,8 @@ import { barOption, lineOption } from '../charts/options';
 import { Empty, ErrorBox, Loading } from '../components/Feedback';
 import { IconDownload, IconSave } from '../components/Icons';
 import { IndicatorPicker } from '../components/IndicatorPicker';
-import { UstatDims } from '../providers/ustat/UstatDims';
+import { ProviderDims, hasDims } from '../components/ProviderDims';
+import { WPP_LAST_ESTIMATE } from '../providers/wpp/provider';
 import { InfoButton } from '../components/InfoButton';
 import { trackProject, useTrackIndicator } from '../store/stats';
 import { PageHeader } from '../components/Layout';
@@ -121,7 +122,7 @@ export function Charts() {
         return { code: g, name: nameOf(g), values: years.map((y) => m.get(y) ?? null) };
       });
       return {
-        option: lineOption({ title, subtitle: [`${cfg.fromYear}–${cfg.toYear}`, unit].filter(Boolean).join(', '), sourceLines: lines, years, series: ser, unit }),
+        option: lineOption({ title, subtitle: [`${cfg.fromYear}–${cfg.toYear}`, unit].filter(Boolean).join(', '), sourceLines: lines, years, series: ser, unit, projectionFrom: cfg.indicator.provider === 'wpp' ? WPP_LAST_ESTIMATE + 1 : undefined }),
         csv: [['anno', ...ser.map((s) => s.name)], ...years.map((y, i) => [y, ...ser.map((s) => s.values[i])])],
         empty: ser.length === 0,
       };
@@ -194,8 +195,9 @@ export function Charts() {
               }}
             />
           </div>
-          {cfg?.indicator.provider === 'ustat' && (
-            <UstatDims
+          {cfg && hasDims(cfg.indicator.provider) && (
+            <ProviderDims
+              provider={cfg.indicator.provider}
               code={cfg.indicator.code}
               onChange={(code) => {
                 const ind = { ...cfg.indicator, code };

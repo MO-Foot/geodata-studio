@@ -3,6 +3,8 @@ import { epiProvider } from './epi/provider';
 import { bfsProvider } from './bfs/provider';
 import { sdgProvider } from './sdg/provider';
 import { ustatProvider } from './ustat/provider';
+import { faoProvider } from './fao/provider';
+import { wppProvider } from './wpp/provider';
 import { eurostatProvider } from './eurostat/provider';
 import { rsfProvider } from './rsf/provider';
 import { worldBankProvider } from './worldbank/provider';
@@ -16,6 +18,8 @@ export const providers: Record<ProviderId, DataProvider> = {
   bfs: bfsProvider,
   sdg: sdgProvider,
   ustat: ustatProvider,
+  fao: faoProvider,
+  wpp: wppProvider,
 };
 
 export const activeProviders = Object.values(providers);
@@ -96,6 +100,15 @@ export const sourceCatalog: SourceInfo[] = [
     status: 'prevista',
   },
   {
+    id: 'wpp',
+    name: 'World Population Prospects 2024',
+    organization: 'ONU, Divisione della popolazione',
+    scope: 'Popolazione, natalità, fecondità, mortalità, speranza di vita, migrazioni: stime dal 1950 e proiezioni fino al 2100.',
+    url: 'https://population.un.org/wpp/',
+    status: 'attiva',
+    notes: '54 indicatori per 237 Paesi e territori. Dal 2024 i valori sono proiezioni (variante media). Dati preparati in anticipo dal file ufficiale CSV.',
+  },
+  {
     id: 'sdg',
     name: 'UN SDG Global Database',
     organization: 'Nazioni Unite',
@@ -107,7 +120,7 @@ export const sourceCatalog: SourceInfo[] = [
   },
   { id: 'oecd', name: 'OECD Data Explorer', organization: 'OCSE', scope: 'Economia, società, ambiente nei paesi OCSE. Necessario per i risultati PISA 2022 e 2025.', url: 'https://data-explorer.oecd.org/', status: 'prevista' },
   { id: 'owid', name: 'Our World in Data', organization: 'Global Change Data Lab / Università di Oxford', scope: 'Raccolte tematiche con serie storiche lunghe.', url: 'https://ourworldindata.org/', status: 'da valutare' },
-  { id: 'fao', name: 'FAOSTAT', organization: 'FAO', scope: 'Agricoltura, alimentazione, uso del suolo.', url: 'https://www.fao.org/faostat/', status: 'da valutare' },
+  { id: 'fao', name: 'FAOSTAT', organization: 'FAO', scope: 'Agricoltura, alimentazione, uso del suolo.', url: 'https://www.fao.org/faostat/', status: 'attiva', notes: 'Produzione agricola (260 prodotti, dal 1961), uso del suolo e foreste, sicurezza alimentare e nutrizione, commercio agricolo (150 prodotti principali). Nomi tradotti in italiano. Dati preparati in anticipo dai pacchetti completi FAOSTAT (l’API richiede un token): si aggiornano rilanciando la preparazione dei dati.' },
   { id: 'who', name: 'WHO Global Health Observatory', organization: 'Organizzazione mondiale della sanità', scope: 'Salute.', url: 'https://www.who.int/data/gho', status: 'da valutare' },
   { id: 'uis', name: 'UNESCO Institute for Statistics', organization: 'UNESCO', scope: 'Istruzione e alfabetizzazione.', url: 'https://uis.unesco.org/', status: 'da valutare' },
   { id: 'ilo', name: 'ILOSTAT', organization: 'Organizzazione internazionale del lavoro', scope: 'Lavoro e occupazione.', url: 'https://ilostat.ilo.org/', status: 'da valutare' },

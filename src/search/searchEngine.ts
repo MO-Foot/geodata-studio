@@ -51,7 +51,7 @@ export function buildIndex(catalog: IndicatorMeta[]): IndexedIndicator[] {
     meta,
     core: prep(meta.name.replace(/\([^)]*\)/g, ' ')),
     name: prep(meta.name),
-    topics: prep(meta.topics.join(' ')),
+    topics: prep([...meta.topics, ...(meta.keywords ?? [])].join(' ')),
     desc: prep(meta.description),
   }));
 }
