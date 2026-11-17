@@ -203,11 +203,14 @@ async function syb() {
     }
     console.log('  ', table, n);
   }
-  let i = 0;
   for (const [name, s] of series) {
     const geos = Object.keys(s.geo).length;
-    if (geos < 20) continue;
-    const code = `S${String(++i).padStart(3, '0')}`;
+    // i «principali partner commerciali» sono quote senza il nome del partner: non utili su una carta
+    if (geos < 20 || /^Major trading partner/.test(name)) continue;
+    // codice stabile ricavato dal nome della serie (FNV-1a)
+    let h = 0x811c9dc5;
+    for (const ch of name) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+    const code = `U${h.toString(16).padStart(8, '0')}`;
     const years = [...new Set(Object.values(s.geo).flatMap((g) => Object.keys(g).map(Number)))].sort((a, b) => a - b);
     // anni sparsi (es. 2010, 2015, 2022): si salvano come elenco esplicito
     writeFileSync(`${dir}/${code}.json`, JSON.stringify({ years, geo: Object.fromEntries(Object.entries(s.geo).map(([g, byY]) => [g, years.map((y) => byY[y] ?? null)])) }));

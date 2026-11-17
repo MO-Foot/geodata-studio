@@ -31,6 +31,6 @@ out.push({ u: 'fao-datasets', list: fao.Datasets.Dataset.map((d) => ({ code: d.D
 try {
   const r = await fetch('https://sdmx.oecd.org/public/rest/dataflow/all', { headers: { Accept: SJ, 'Accept-Language': 'en' } });
   const j = await r.json();
-  out.push({ u: 'oecd-dataflows', list: j.data.dataflows.filter((d) => !(d.annotations ?? []).some((a) => a.type === 'NonProductionDataflow' && a.text === 'true')).map((d) => [d.agencyID, d.id, d.version, d.name]) });
+  out.push({ u: 'oecd-dataflows', n: j.data.dataflows.length, keys: Object.keys(j.data), list: j.data.dataflows.map((d) => [d.agencyID, d.id, d.version, d.name, (d.annotations ?? []).map((a) => a.type + '=' + (a.text ?? '')).join(';').slice(0, 80)]) });
 } catch (e) { out.push({ u: 'oecd-dataflows', error: String(e) }); }
 writeFileSync('sonda.json', JSON.stringify(out, null, 1));
