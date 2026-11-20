@@ -14,14 +14,15 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node scripts/sonda.mjs
+      - run: cd /tmp && (unzip -o unpop.zip -d unpop >/dev/null 2>&1 && ls -la unpop && head -c 3000 unpop/* > $GITHUB_WORKSPACE/unpop_head.txt && wc -l unpop/* >> $GITHUB_WORKSPACE/unpop_head.txt) || true
       - name: Salva nel ramo sonda
         run: |
-          mv sonda.json /tmp/ && (mv oecd /tmp/oecd || true)
+          mv sonda.json /tmp/ && (mv oecd /tmp/oecd || true) && (mv unpop_head.txt /tmp/ || true)
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git checkout --orphan sonda
           git rm -rfq .
-          cp /tmp/sonda.json . && (cp -r /tmp/oecd oecd || true)
-          git add sonda.json oecd 2>/dev/null || git add sonda.json
+          cp /tmp/sonda.json . && (cp -r /tmp/oecd oecd || true) && (cp /tmp/unpop_head.txt . || true)
+          git add sonda.json oecd unpop_head.txt 2>/dev/null || git add sonda.json
           git commit -qm "Sonda $(date -u +%FT%T)"
           git push -f origin sonda
