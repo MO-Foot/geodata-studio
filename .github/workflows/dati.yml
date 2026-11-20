@@ -3,7 +3,7 @@ name: Dati statici
 on:
   workflow_dispatch:
   push:
-    paths: ['scripts/build_data.mjs', '.github/workflows/dati.yml']
+    paths: ['scripts/build_data.mjs', 'scripts/build_lingue.py', '.github/workflows/dati.yml']
 permissions:
   contents: write
 jobs:
@@ -16,6 +16,7 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci --ignore-scripts
       - run: node --max-old-space-size=6000 scripts/build_data.mjs
+      - run: pip install openpyxl && python3 scripts/build_lingue.py
       - name: Salva nel ramo dati
         run: |
           mv dati /tmp/dati
