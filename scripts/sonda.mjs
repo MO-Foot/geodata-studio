@@ -1,18 +1,10 @@
-// Sonda: pagine per trovare i download (UNdata POP lingue; tabelle UST lingue per Cantone; regioni linguistiche).
+// Sonda: script UNdata per il download; file Excel UST sulle lingue.
 import { writeFileSync, mkdirSync } from 'node:fs';
 mkdirSync('pagine', { recursive: true });
-const pages = {
-  undata: 'https://data.un.org/Data.aspx?d=POP&f=tableCode%3a27',
-  ust_cantoni: 'https://www.bfs.admin.ch/asset/it/31085877',
-  ust_cantoni2: 'https://www.bfs.admin.ch/asset/it/31085939',
-  ust_lingue: 'https://www.bfs.admin.ch/bfs/it/home/statistiche/popolazione/lingue-religioni/lingue.assetdetail.html',
-  ust_tema: 'https://www.bfs.admin.ch/bfs/it/home/statistiche/popolazione/lingue-religioni/lingue.html',
-  dam: 'https://dam-api.bfs.admin.ch/hub/api/dam/assets?orderNr=su-i-40.02.01.08.07',
-  dyb: 'https://unstats.un.org/unsd/demographic-social/products/dyb/dybcensusdata.cshtml',
-};
+const get = async (u, f) => { try { const r = await fetch(u); const b = Buffer.from(await r.arrayBuffer()); writeFileSync(f, b); return { u, f, status: r.status, bytes: b.length, type: r.headers.get('content-type') }; } catch (e) { return { u, error: String(e) }; } };
 const log = [];
-for (const [k, u] of Object.entries(pages)) {
-  try { const r = await fetch(u, { redirect: 'follow' }); const t = await r.text(); writeFileSync(`pagine/${k}.html`, t); log.push({ k, u, final: r.url, status: r.status, bytes: t.length }); }
-  catch (e) { log.push({ k, u, error: String(e) }); }
-}
+for (const s of ['SeriesActions.js', 'DataCommon.js', 'PopupLibrary.js', 'Data.js']) log.push(await get(`https://data.un.org/_Scripts/${s}`, `pagine/${s}`));
+log.push(await get('https://dam-api.bfs.admin.ch/hub/api/dam/assets/36399479/master', '/tmp/serie.xlsx'));
+log.push(await get('https://dam-api.bfs.admin.ch/hub/api/dam/assets/36399527/master', '/tmp/anno.xlsx'));
+log.push(await get('https://dam-api.bfs.admin.ch/hub/api/dam/assets/36399479', 'pagine/serie.json'));
 writeFileSync('sonda.json', JSON.stringify(log, null, 1));

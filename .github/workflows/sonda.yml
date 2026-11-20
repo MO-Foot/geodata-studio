@@ -14,6 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node scripts/sonda.mjs
+      - run: pip install openpyxl && python3 scripts/sonda_xlsx.py || true
       - run: cd /tmp && (unzip -o unpop.zip -d unpop >/dev/null 2>&1 && ls -la unpop && head -c 3000 unpop/* > $GITHUB_WORKSPACE/unpop_head.txt && wc -l unpop/* >> $GITHUB_WORKSPACE/unpop_head.txt) || true
       - name: Salva nel ramo sonda
         run: |
