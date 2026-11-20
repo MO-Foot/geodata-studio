@@ -24,6 +24,8 @@ export interface ChoroplethProps {
   names: Map<string, string>;
   breaks: number[];
   colors: string[];
+  /** Dati per categoria (es. regioni linguistiche): colori e legenda fissi al posto delle classi. */
+  categories?: { value: number; label: string; color: string }[];
   title: string;
   /** Elemento HTML accanto al titolo (es. il pulsante «?»): non entra nelle esportazioni né nella stampa. */
   titleAction?: ReactNode;
@@ -122,6 +124,7 @@ export const ChoroplethMap = forwardRef<ChoroplethHandle, ChoroplethProps>(funct
 
   const colorFor = (key: string) => {
     const v = p.values.get(key);
+    if (v != null && p.categories) return p.categories.find((c) => c.value === v)?.color ?? NO_DATA;
     if (v == null || p.breaks.length < 2) return NO_DATA;
     return p.colors[Math.min(classOf(v, p.breaks), p.colors.length - 1)];
   };
@@ -140,7 +143,7 @@ export const ChoroplethMap = forwardRef<ChoroplethHandle, ChoroplethProps>(funct
     return () => window.removeEventListener('resize', place);
   }, [p.title]);
 
-  const nClasses = Math.max(0, p.breaks.length - 1);
+  const nClasses = p.categories ? p.categories.length : Math.max(0, p.breaks.length - 1);
   const legendY = BOTTOM + 30;
   const boxW = Math.min(150, (MAP_W - 2 * PAD - 190) / Math.max(1, nClasses));
   const hoverValue = hover ? p.values.get(hover.key) : undefined;
@@ -196,9 +199,9 @@ export const ChoroplethMap = forwardRef<ChoroplethHandle, ChoroplethProps>(funct
         )}
         {Array.from({ length: nClasses }, (_, i) => (
           <g key={i} transform={`translate(${PAD + i * boxW}, ${legendY})`}>
-            <rect width={boxW - 2} height={14} fill={p.colors[i]} />
+            <rect width={boxW - 2} height={14} fill={p.categories ? p.categories[i].color : p.colors[i]} />
             <text y={32} fontSize={14} fill="#1d2a30">
-              {fmtCompact(p.breaks[i])}–{fmtCompact(p.breaks[i + 1])}
+              {p.categories ? p.categories[i].label : `${fmtCompact(p.breaks[i])}–${fmtCompact(p.breaks[i + 1])}`}
             </text>
           </g>
         ))}
@@ -218,7 +221,7 @@ export const ChoroplethMap = forwardRef<ChoroplethHandle, ChoroplethProps>(funct
       {hover && (
         <div className="map-tooltip" style={{ left: hover.x + 14, top: hover.y + 10 }}>
           <strong>{p.names.get(hover.key) || hover.name}</strong>
-          <span>{hoverValue != null ? fmtNumber(hoverValue) : 'Dati non disponibili'}</span>
+          <span>{hoverValue != null ? (p.categories?.find((c) => c.value === hoverValue)?.label ?? fmtNumber(hoverValue)) : 'Dati non disponibili'}</span>
         </div>
       )}
     </div>

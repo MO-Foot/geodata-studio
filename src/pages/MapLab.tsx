@@ -343,6 +343,7 @@ export function MapLab() {
                     names={names}
                     breaks={breaks}
                     colors={colors}
+                    categories={details.data?.categories}
                     title={title}
                     titleAction={<InfoButton details={details.data} />}
                     subtitle={subtitle}

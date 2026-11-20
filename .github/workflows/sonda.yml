@@ -23,6 +23,6 @@ jobs:
           git checkout --orphan sonda
           git rm -rfq .
           cp /tmp/sonda.json . && (cp -r /tmp/oecd oecd || true) && (cp /tmp/unpop_head.txt . || true) && (cp -r /tmp/pagine pagine || true)
-          git add sonda.json; git add oecd 2>/dev/null; git add unpop_head.txt 2>/dev/null; git add pagine 2>/dev/null; true
+          git add sonda.json && (git add oecd 2>/dev/null || true) && (git add unpop_head.txt 2>/dev/null || true) && (git add pagine 2>/dev/null || true)
           git commit -qm "Sonda $(date -u +%FT%T)"
           git push -f origin sonda

@@ -40,6 +40,8 @@ export interface IndicatorMeta {
 
 /** Metadati estesi, letti dalle API di metadati della fonte. */
 export interface IndicatorDetails extends IndicatorMeta {
+  /** Dati per categoria (codici numerici con etichetta e colore): la carta usa questi al posto delle classi. */
+  categories?: { value: number; label: string; color: string }[];
   periodicity?: string;
   limitations?: string;
   longDefinition?: string;
