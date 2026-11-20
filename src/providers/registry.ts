@@ -7,6 +7,7 @@ import { faoProvider } from './fao/provider';
 import { wppProvider } from './wpp/provider';
 import { undataProvider } from './undata/provider';
 import { oecdProvider } from './oecd/provider';
+import { ustLingueProvider } from './ustlingue/provider';
 import { eurostatProvider } from './eurostat/provider';
 import { rsfProvider } from './rsf/provider';
 import { worldBankProvider } from './worldbank/provider';
@@ -24,6 +25,7 @@ export const providers: Record<ProviderId, DataProvider> = {
   wpp: wppProvider,
   undata: undataProvider,
   oecd: oecdProvider,
+  ustlingue: ustLingueProvider,
 };
 
 export const activeProviders = Object.values(providers);
@@ -83,7 +85,7 @@ export const sourceCatalog: SourceInfo[] = [
     scope: 'Statistiche europee nazionali e regionali (NUTS), incluse Svizzera ed EFTA per molti temi.',
     url: 'https://ec.europa.eu/eurostat',
     status: 'attiva',
-    notes: 'Collegata una raccolta di indicatori regionali (NUTS 0–3) su popolazione, età e migrazioni, economia e lavoro, territorio. Confini: GISCO, © EuroGeographics.',
+    notes: 'Collegata una raccolta di indicatori regionali (NUTS 0–3) su popolazione, età e migrazioni, economia e lavoro, territorio; per Paese anche le lingue straniere (conoscenza degli adulti, lingue studiate a scuola). Confini: GISCO, © EuroGeographics.',
   },
   {
     id: 'bfs',
@@ -93,7 +95,7 @@ export const sourceCatalog: SourceInfo[] = [
     url: 'https://www.bfs.admin.ch/',
     apiUrl: 'https://www.pxweb.bfs.admin.ch/',
     status: 'attiva',
-    notes: 'Collegati indicatori per Cantoni e Comuni: popolazione, densità, superficie, stranieri, nati all\'estero, classi d\'età, impieghi per settore. Confini: UST GEOSTAT 2026.',
+    notes: 'Collegati indicatori per Cantoni e Comuni: popolazione, densità, superficie, stranieri, nati all\'estero, classi d\'età, impieghi per settore. Lingue: lingue principali per Cantone dal 2010 (rilevazione strutturale) e regioni linguistiche dei Comuni (2020). Confini: UST GEOSTAT 2026.',
   },
   {
     id: 'unsd',

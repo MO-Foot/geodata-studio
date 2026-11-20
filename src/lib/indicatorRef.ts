@@ -7,6 +7,6 @@ export function indParam(provider: ProviderId, code: string): string {
 
 export function parseIndParam(v: string | null): { provider: ProviderId; code: string } | null {
   if (!v) return null;
-  const m = v.match(/^(rsf|epi|eurostat|bfs|sdg|ustat|fao|wpp|undata|oecd):(.+)$/);
+  const m = v.match(/^(rsf|epi|eurostat|bfs|sdg|ustat|fao|wpp|undata|oecd|ustlingue):(.+)$/);
   return m ? { provider: m[1] as ProviderId, code: m[2] } : { provider: 'worldbank', code: v };
 }

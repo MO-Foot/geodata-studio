@@ -24,6 +24,9 @@ export interface Tile {
 }
 
 export const THEME_TILES: Tile[] = [
+  { id: 'lingue', group: 'temi', label: 'Lingue', hint: 'Lingue in Svizzera, lingue straniere in Europa',
+    featured: ['ustlingue:REGIONI', 'ustlingue:L0~pct', 'ustlingue:L1~pct', 'ustlingue:L2~pct', 'ustlingue:L3~pct', 'ustlingue:L4~pct', 'eurostat:ES.LANG0', 'eurostat:ES.LANG3', 'eurostat:ES.LANG.ENG', 'eurostat:ES.LANGAVG2'],
+    filter: (m) => m.topics.includes('Lingue') },
   { id: 'popolazione', group: 'temi', label: 'Popolazione e demografia', hint: 'Abitanti, crescita, fecondità, età',
     featured: ['SP.POP.TOTL', 'SP.POP.GROW', 'EN.POP.DNST', 'SP.DYN.TFRT.IN', 'SP.DYN.LE00.IN', 'SP.POP.65UP.TO.ZS', 'SP.POP.0014.TO.ZS', 'SP.DYN.CBRT.IN', 'SP.DYN.CDRT.IN', 'eurostat:ES.DENS', 'bfs:BFS.POP', 'bfs:BFS.Y65', 'wpp:TPopulation1July', 'wpp:TFR', 'wpp:MedianAgePop', 'wpp:LEx'],
     queries: ['popolazione', 'natalità', 'mortalità', 'fecondità', 'età'] },
@@ -81,7 +84,7 @@ export const SCALE_TILES: Tile[] = [
     filter: (m) => levels(m).includes('paesi') },
   { id: 'europa', group: 'scala', label: 'Europa', hint: 'Regioni NUTS (Eurostat) e regioni OCSE', featured: ['oecd:REG_DENS', 'oecd:REG_GDP', 'oecd:REG_LAB', 'oecd:REG_EDU', 'oecd:REG_GHG'],
     filter: (m) => levels(m).some((l) => l.startsWith('nuts')) },
-  { id: 'svizzera', group: 'scala', label: 'Svizzera', hint: 'Cantoni e Comuni (UST)', featured: [],
+  { id: 'svizzera', group: 'scala', label: 'Svizzera', hint: 'Cantoni e Comuni (UST)', featured: ['ustlingue:REGIONI', 'ustlingue:L2~pct'],
     filter: (m) => levels(m).includes('cantoni') || levels(m).includes('comuni') },
   { id: 'ticino', group: 'scala', label: 'Ticino', hint: 'Tabelle USTAT e Comuni ticinesi (UST)',
     featured: ['ustat:STATPOP_01', 'ustat:SCEN_01', 'ustat:STATENT_02', 'ustat:SEA_A_02', 'ustat:RSS_01', 'ustat:SDL_01', 'ustat:UDSC_02', 'ustat:POL_01'],
@@ -126,4 +129,4 @@ function computeTileContent(tile: Tile, catalog: IndicatorMeta[], index: Indexed
   return { featured, others, total: featured.length + others.length };
 }
 
-export const PROVIDER_ORDER: ProviderId[] = ['worldbank', 'sdg', 'wpp', 'undata', 'oecd', 'fao', 'eurostat', 'bfs', 'ustat', 'epi', 'rsf'];
+export const PROVIDER_ORDER: ProviderId[] = ['worldbank', 'sdg', 'wpp', 'undata', 'oecd', 'fao', 'eurostat', 'bfs', 'ustlingue', 'ustat', 'epi', 'rsf'];

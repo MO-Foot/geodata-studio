@@ -10,7 +10,7 @@ import { geoLabels, readCells, type JsonStat } from './jsonstat';
  */
 const API = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/';
 
-type Theme = 'Popolazione e densità' | 'Età e migrazioni' | 'Economia e lavoro' | 'Territorio e ambiente';
+type Theme = 'Popolazione e densità' | 'Età e migrazioni' | 'Economia e lavoro' | 'Territorio e ambiente' | 'Lingue';
 
 interface EsDef {
   code: string;
@@ -29,7 +29,41 @@ interface EsDef {
 const NUTS_ALL: GeoLevel[] = ['nuts0', 'nuts1', 'nuts2', 'nuts3'];
 const NUTS_TO2: GeoLevel[] = ['nuts0', 'nuts1', 'nuts2'];
 
+const NUTS0: GeoLevel[] = ['nuts0'];
+
 export const EUROSTAT_DEFS: EsDef[] = [
+  // ---- Lingue straniere (indagine sull'educazione degli adulti; statistiche scolastiche UOE), solo per Paese ----
+  { code: 'ES.LANG0', dataset: 'edat_aes_l21', filters: { n_lang: '0', sex: 'T', age: 'Y25-64', unit: 'PC' }, theme: 'Lingue', levels: NUTS0,
+    name: 'Adulti che non conoscono nessuna lingua straniera', unit: '% delle persone di 25–64 anni',
+    description: 'Persons knowing foreign languages by number of foreign languages: quota di adulti (25–64 anni) che dichiarano di non conoscere lingue straniere.',
+    notes: 'Indagine sull’educazione degli adulti (AES): rilevazioni 2007, 2011, 2016 e 2022. Conoscenza dichiarata dagli intervistati, non misurata con un test.' },
+  { code: 'ES.LANG1', dataset: 'edat_aes_l21', filters: { n_lang: '1', sex: 'T', age: 'Y25-64', unit: 'PC' }, theme: 'Lingue', levels: NUTS0,
+    name: 'Adulti che conoscono una lingua straniera', unit: '% delle persone di 25–64 anni',
+    description: 'Persons knowing foreign languages by number of foreign languages: quota di adulti (25–64 anni) che conoscono esattamente una lingua straniera.',
+    notes: 'Indagine sull’educazione degli adulti (AES): rilevazioni 2007, 2011, 2016 e 2022. Conoscenza dichiarata.' },
+  { code: 'ES.LANG2', dataset: 'edat_aes_l21', filters: { n_lang: '2', sex: 'T', age: 'Y25-64', unit: 'PC' }, theme: 'Lingue', levels: NUTS0,
+    name: 'Adulti che conoscono due lingue straniere', unit: '% delle persone di 25–64 anni',
+    description: 'Persons knowing foreign languages by number of foreign languages: quota di adulti (25–64 anni) che conoscono due lingue straniere.',
+    notes: 'Indagine sull’educazione degli adulti (AES): rilevazioni 2007, 2011, 2016 e 2022. Conoscenza dichiarata.' },
+  { code: 'ES.LANG3', dataset: 'edat_aes_l21', filters: { n_lang: 'GE3', sex: 'T', age: 'Y25-64', unit: 'PC' }, theme: 'Lingue', levels: NUTS0,
+    name: 'Adulti che conoscono tre o più lingue straniere', unit: '% delle persone di 25–64 anni',
+    description: 'Persons knowing foreign languages by number of foreign languages: quota di adulti (25–64 anni) che conoscono tre o più lingue straniere.',
+    notes: 'Indagine sull’educazione degli adulti (AES): rilevazioni 2007, 2011, 2016 e 2022. Conoscenza dichiarata.' },
+  { code: 'ES.LANGAVG2', dataset: 'educ_uoe_lang03', filters: { isced11: 'ED2', unit: 'NR' }, theme: 'Lingue', levels: NUTS0,
+    name: 'Lingue straniere studiate per allievo, scuola media (secondario inferiore)', unit: 'numero medio di lingue per allievo',
+    description: 'Average number of foreign languages studied per pupil, lower secondary education (ISCED 2).',
+    notes: 'Statistiche scolastiche UOE: Paesi dell’UE e alcuni altri; la Svizzera non è compresa.' },
+  { code: 'ES.LANGAVG1', dataset: 'educ_uoe_lang03', filters: { isced11: 'ED1', unit: 'NR' }, theme: 'Lingue', levels: NUTS0,
+    name: 'Lingue straniere studiate per allievo, scuola elementare (primaria)', unit: 'numero medio di lingue per allievo',
+    description: 'Average number of foreign languages studied per pupil, primary education (ISCED 1).',
+    notes: 'Statistiche scolastiche UOE: Paesi dell’UE e alcuni altri; la Svizzera non è compresa.' },
+  ...([['ENG', 'l’inglese'], ['FRE', 'il francese'], ['GER', 'il tedesco'], ['ITA', 'l’italiano'], ['SPA', 'lo spagnolo']] as const).map(([lang, it]): EsDef => ({
+    code: `ES.LANG.${lang}`, dataset: 'educ_uoe_lang01', filters: { language: lang, isced11: 'ED2', unit: 'PC' }, theme: 'Lingue', levels: NUTS0,
+    name: `Allievi della scuola media che studiano ${it} come lingua straniera`, unit: '% degli allievi del secondario inferiore',
+    description: `Pupils by education level and modern foreign language studied: quota degli allievi del secondario inferiore (ISCED 2) che studiano ${it}.`,
+    notes: 'Statistiche scolastiche UOE (lingue studiate come lingue straniere moderne): Paesi dell’UE e alcuni altri; la Svizzera non è compresa.',
+  })),
+
   // Popolazione e densità
   { code: 'ES.DENS', dataset: 'demo_r_d3dens', filters: { unit: 'PER_KM2' }, theme: 'Popolazione e densità', levels: NUTS_ALL,
     name: 'Densità di popolazione (regioni europee)', unit: 'abitanti per km²',
@@ -109,7 +143,7 @@ function meta(d: EsDef): IndicatorMeta {
     name: d.name,
     description: d.description,
     unit: d.unit,
-    topics: ['Regioni europee', d.theme],
+    topics: d.theme === 'Lingue' ? ['Lingue', 'Istruzione', 'Europa'] : ['Regioni europee', d.theme],
     organization: 'Eurostat, Ufficio statistico dell\'Unione europea',
     dataset: `Eurostat ${d.dataset}`,
     datasetId: d.dataset,

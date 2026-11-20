@@ -234,6 +234,9 @@ export function MapLab() {
 
           {cfg && (
             <>
+              {details.data?.categories ? (
+                <p className="muted small">Dati per categoria: colori e legenda sono fissi ({details.data.categories.map((c) => c.label).join(', ')}).</p>
+              ) : (<>
               <div className="field">
                 <label>Classificazione</label>
                 <select value={cfg.method} onChange={(e) => set({ method: e.target.value as ClassMethod })}>
@@ -258,6 +261,7 @@ export function MapLab() {
                 {paletteColors(cfg.palette, cfg.classes, cfg.reverse).map((c) => <span key={c} style={{ background: c }} />)}
                 <label className="check"><input type="checkbox" checked={cfg.reverse} onChange={(e) => set({ reverse: e.target.checked })} /> inverti</label>
               </div>
+              </>)}
               {levels.length > 1 && (
                 <div className="field">
                   <label>Livello geografico</label>
@@ -358,7 +362,7 @@ export function MapLab() {
                   </div>
                 </div>
               )}
-              {values.size > 0 && (
+              {values.size > 0 && !details.data?.categories && (
                 <div className="below-map">
                   <div className="panel">
                     <div className="panel-title">Valori più alti ({cfg.year})</div>
