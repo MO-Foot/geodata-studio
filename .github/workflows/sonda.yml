@@ -17,12 +17,12 @@ jobs:
       - run: cd /tmp && (unzip -o unpop.zip -d unpop >/dev/null 2>&1 && ls -la unpop && head -c 3000 unpop/* > $GITHUB_WORKSPACE/unpop_head.txt && wc -l unpop/* >> $GITHUB_WORKSPACE/unpop_head.txt) || true
       - name: Salva nel ramo sonda
         run: |
-          mv sonda.json /tmp/ && (mv oecd /tmp/oecd || true) && (mv unpop_head.txt /tmp/ || true)
+          mv sonda.json /tmp/ && (mv oecd /tmp/oecd || true) && (mv unpop_head.txt /tmp/ || true) && (mv pagine /tmp/pagine || true)
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git checkout --orphan sonda
           git rm -rfq .
-          cp /tmp/sonda.json . && (cp -r /tmp/oecd oecd || true) && (cp /tmp/unpop_head.txt . || true)
-          git add sonda.json oecd unpop_head.txt 2>/dev/null || git add sonda.json
+          cp /tmp/sonda.json . && (cp -r /tmp/oecd oecd || true) && (cp /tmp/unpop_head.txt . || true) && (cp -r /tmp/pagine pagine || true)
+          git add sonda.json; git add oecd 2>/dev/null; git add unpop_head.txt 2>/dev/null; git add pagine 2>/dev/null; true
           git commit -qm "Sonda $(date -u +%FT%T)"
           git push -f origin sonda
