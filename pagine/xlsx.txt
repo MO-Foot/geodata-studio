@@ -1,0 +1,2 @@
+/tmp/serie.xlsx ERR [Errno 2] No such file or directory: '/tmp/serie.xlsx'
+/tmp/anno.xlsx ERR [Errno 2] No such file or directory: '/tmp/anno.xlsx'
