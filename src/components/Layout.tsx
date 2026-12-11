@@ -2,15 +2,14 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../firebase/auth';
 import { useSettings } from '../store/settings';
 import {
-  IconArchive, IconChart, IconRank, IconDashboard, IconMap, IconSearch, IconSettings, IconSources, IconTime, IconUsers,
+  IconArchive, IconChart, IconRank, IconDashboard, IconMap, IconSearch, IconSettings, IconSources, IconUsers,
 } from './Icons';
 
 const NAV = [
   { to: '/', label: 'Dashboard', icon: IconDashboard, end: true },
   { to: '/esplora', label: 'Esplora dati', icon: IconSearch },
   { to: '/carte', label: 'Laboratorio cartografico', icon: IconMap },
-  { to: '/atlante', label: 'Atlante Svizzera', icon: IconMap },
-  { to: '/evoluzione', label: 'Evoluzione temporale', icon: IconTime },
+  // Atlante Svizzera (/atlante) ed Evoluzione temporale (/evoluzione) nascosti dal menu per ora (richiesta di Mo, 11.12.2026)
   { to: '/grafici', label: 'Grafici', icon: IconChart },
   { to: '/profilo', label: 'Profilo paese', icon: IconRank },
   { to: '/archivio', label: 'Archivio', icon: IconArchive },
