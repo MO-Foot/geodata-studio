@@ -23,10 +23,15 @@ const DEFAULT_TERRITORIES = ['WLD', 'CHE', 'ITA', 'DEU', 'FRA'];
 const DEFAULT_EUROPE = ['CH', 'IT', 'DE', 'FR', 'EU27_2020'];
 const DEFAULT_SWISS = ['CH', 'ct:21', 'ct:1', 'ct:25', 'ct:3'];
 const DEFAULT_TICINO = ['ct:21', 'mun:5192', 'mun:5002', 'mun:5113', 'mun:5250'];
+const DEFAULT_TI_REGIONS = ['ct:21', 'ti-reg:tre-valli', 'ti-reg:locarnese-e-vallemaggia', 'ti-reg:bellinzonese', 'ti-reg:luganese', 'ti-reg:mendrisiotto'];
+/** Livelli delle tabelle USTAT per regione (classifica a barre). */
+const TI_RANK_LEVELS: [string, string][] = [['ti-reg:', 'Regioni'], ['ti-sub:', 'Sub-regioni'], ['ti-comp:', 'Comprensori'], ['ti-dist:', 'Distretti'], ['mun:', 'Comuni']];
 const DEFAULT_PARTNERS = ['ITA', 'DEU', 'FRA', 'USA', 'CHN'];
 
+const tiRankLevel = (cfg: ChartConfig) => cfg.rankLevel ?? 'ti-sub:';
+
 function defaults(ind: IndicatorRef): ChartConfig {
-  return { indicator: ind, kind: 'linea', territories: ind.provider === 'eurostat' ? DEFAULT_EUROPE : ind.provider === 'bfs' ? DEFAULT_SWISS : ind.provider === 'ustat' ? (ind.code.startsWith('UDSC') ? DEFAULT_PARTNERS : DEFAULT_TICINO) : DEFAULT_TERRITORIES, fromYear: null, toYear: null, year: null, topN: 15, rankingMode: 'primi', title: '' };
+  return { indicator: ind, kind: 'linea', territories: ind.provider === 'eurostat' ? DEFAULT_EUROPE : ind.provider === 'bfs' ? DEFAULT_SWISS : ind.provider === 'ustat' ? (ind.code.startsWith('UDSC') ? DEFAULT_PARTNERS : ind.code.startsWith('T_') ? DEFAULT_TI_REGIONS : DEFAULT_TICINO) : DEFAULT_TERRITORIES, fromYear: null, toYear: null, year: null, topN: 15, rankingMode: 'primi', title: '' };
 }
 
 export function Charts() {
@@ -83,7 +88,8 @@ export function Charts() {
     const p: Partial<ChartConfig> = {};
     if (cfg.fromYear == null) p.fromYear = stats.firstYear;
     if (cfg.toYear == null) p.toYear = stats.lastYear;
-    if (cfg.year == null) p.year = stats.suggestedYear ?? stats.lastYear;
+    // tabelle USTAT per regione: il numero di Comuni cambia con le aggregazioni, conta l'anno più recente
+    if (cfg.year == null) p.year = cfg.indicator.code.startsWith('T_') ? stats.lastYear : stats.suggestedYear ?? stats.lastYear;
     if (cfg.indicator.provider === 'ustat' && available.size && !cfg.territories.some((t) => available.has(t))) p.territories = [...available].slice(0, 5);
     if (Object.keys(p).length) setCfg((c) => (c ? { ...c, ...p } : c));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -140,6 +146,9 @@ export function Charts() {
       if (cfg.indicator.provider === 'bfs') {
         const pfx = rows.some((r) => r.code.startsWith('ct:')) ? 'ct:' : 'mun:';
         rows = rows.filter((r) => r.code.startsWith(pfx));
+      } else if (cfg.indicator.provider === 'ustat' && rows.some((r) => r.code.startsWith('ti-'))) {
+        const pfx = tiRankLevel(cfg);
+        rows = rows.filter((r) => r.code.startsWith(pfx)).map((r) => ({ ...r, name: r.name.replace(/^(Regione|Sub-regione|Comprensorio|Distretto di) /, '') }));
       } else if (cfg.indicator.provider === 'ustat') {
         rows = rows.some((r) => r.code.startsWith('mun:')) ? rows.filter((r) => r.code.startsWith('mun:')) : rows.filter((r) => r.code !== 'ct:21' && r.code !== 'CH');
       } else if (regional && rows.some((r) => r.code.length === 4)) rows = rows.filter((r) => r.code.length === 4);
@@ -250,6 +259,14 @@ export function Charts() {
                       </div>
                     )}
                   </div>
+                  {cfg.indicator.provider === 'ustat' && cfg.indicator.code.startsWith('T_') && cfg.rankingMode !== 'selezione' && (
+                    <div className="field">
+                      <label>Livello</label>
+                      <select value={tiRankLevel(cfg)} onChange={(e) => set({ rankLevel: e.target.value })}>
+                        {TI_RANK_LEVELS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                      </select>
+                    </div>
+                  )}
                   <div className="field">
                     <label>Paesi mostrati</label>
                     <select value={cfg.rankingMode} onChange={(e) => set({ rankingMode: e.target.value as ChartConfig['rankingMode'] })}>

@@ -41,6 +41,8 @@ export interface ChartConfig {
   year: number | null;
   topN: number;
   rankingMode: 'selezione' | 'primi' | 'ultimi';
+  /** Tabelle USTAT: livello territoriale della classifica (prefisso del codice, es. «ti-sub:»). */
+  rankLevel?: string;
   title: string;
 }
 

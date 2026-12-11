@@ -86,8 +86,8 @@ export const SCALE_TILES: Tile[] = [
     filter: (m) => levels(m).some((l) => l.startsWith('nuts')) },
   { id: 'svizzera', group: 'scala', label: 'Svizzera', hint: 'Cantoni e Comuni (UST)', featured: ['ustlingue:REGIONI', 'ustlingue:L2~pct'],
     filter: (m) => levels(m).includes('cantoni') || levels(m).includes('comuni') },
-  { id: 'ticino', group: 'scala', label: 'Ticino', hint: 'Tabelle USTAT e Comuni ticinesi (UST)',
-    featured: ['ustat:STATPOP_01', 'ustat:SCEN_01', 'ustat:STATENT_02', 'ustat:SEA_A_02', 'ustat:RSS_01', 'ustat:SDL_01', 'ustat:UDSC_02', 'ustat:POL_01'],
+  { id: 'ticino', group: 'scala', label: 'Ticino', hint: 'Tabelle USTAT: regioni, comprensori e Comuni',
+    featured: ['ustat:T_010202_030~stranieri~pct', 'ustat:T_010202_020~65_e_più~pct', 'ustat:T_010202_040~totale~n', 'ustat:STATPOP_01', 'ustat:SCEN_01', 'ustat:STATENT_02', 'ustat:SEA_A_02', 'ustat:RSS_01', 'ustat:SDL_01', 'ustat:UDSC_02', 'ustat:POL_01'],
     filter: (m) => m.provider === 'ustat' || levels(m).includes('comuni') },
 ];
 

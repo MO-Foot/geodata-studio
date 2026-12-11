@@ -4,6 +4,7 @@ import { unzipSync } from 'fflate';
 import { cached, DAY } from '../../lib/cache';
 import type { GeoLevel } from '../../geo/levels';
 import type { DataProvider, DimSpec, IndicatorDetails, IndicatorMeta, Observation, SeriesData } from '../types';
+import { isTable, tableCatalog, tableData, tableDetails, tableDims, tableSetDim } from './tabelle';
 import { USTAT_CUBES, type UstatCubeInfo } from './cubes';
 import { decodePx, flatIndex, parsePx, type PxCube } from './px';
 
@@ -209,10 +210,11 @@ export const ustatProvider: DataProvider = {
 
   async getCatalog() {
     // le dimensioni non sono note senza scaricare i cubi: il catalogo usa il codice del cubo con le categorie predefinite
-    return USTAT_CUBES.map((c) => meta(c, c.code));
+    return [...tableCatalog(), ...USTAT_CUBES.map((c) => meta(c, c.code))];
   },
 
   async getDetails(code: string): Promise<IndicatorDetails> {
+    if (isTable(code)) return tableDetails(code);
     const { cube, sel } = parseCode(code);
     const i = info(cube);
     const s = await loadCube(cube);
@@ -236,6 +238,7 @@ export const ustatProvider: DataProvider = {
 
   dims: {
     async load(code: string): Promise<DimSpec[]> {
+      if (isTable(code)) return tableDims(code);
       const { cube, sel } = parseCode(code);
       const s = await loadCube(cube);
       const chosen = sel ?? s.defaults;
@@ -246,6 +249,7 @@ export const ustatProvider: DataProvider = {
       }));
     },
     set(code: string, index: number, value: string) {
+      if (isTable(code)) return tableSetDim(code, index, value);
       const { cube, sel } = parseCode(code);
       const s = memoryShape.get(cube);
       const next = [...(sel ?? s?.defaults ?? [])];
@@ -255,6 +259,7 @@ export const ustatProvider: DataProvider = {
   },
 
   async getData(code: string): Promise<SeriesData> {
+    if (isTable(code)) return tableData(code);
     const { cube, sel } = parseCode(code);
     const s = await loadCube(cube);
     const chosen = sel ?? s.defaults;

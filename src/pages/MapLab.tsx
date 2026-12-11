@@ -84,10 +84,11 @@ export function MapLab() {
 
   // Osservazioni del livello scelto (per le regioni: solo i codici presenti nella geometria)
   const levelObs = useMemo(() => {
-    if (!series.data) return undefined;
+    // senza i metadati il livello non è ancora noto (eviterebbe un anno iniziale sbagliato)
+    if (!series.data || !details.data) return undefined;
     if (isWorld) return series.data.observations;
     return series.data.observations.filter((o) => featureKeys.has(o.geo));
-  }, [series.data, isWorld, featureKeys]);
+  }, [series.data, details.data, isWorld, featureKeys]);
   const stats = useMemo(
     () => (levelObs && (!isWorld || terr.data) ? computeStats(levelObs, isWorld ? terr.data : undefined, series.data?.projectionFrom) : undefined),
     [levelObs, isWorld, terr.data],

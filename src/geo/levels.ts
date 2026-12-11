@@ -1,6 +1,7 @@
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
-import { feature } from 'topojson-client';
-import type { Topology } from 'topojson-specification';
+import { feature, merge } from 'topojson-client';
+import { TI_UNITS, type TiLevel } from './ticino-units';
+import type { GeometryCollection, Topology } from 'topojson-specification';
 import { cached, DAY } from '../lib/cache';
 import { loadWorld } from '../map/worldGeo';
 
@@ -8,7 +9,7 @@ import { loadWorld } from '../map/worldGeo';
  * Livelli geografici disponibili per le carte.
  * paesi: Natural Earth; nuts0–3: regioni europee Eurostat/GISCO; cantoni e comuni: UST/BFS GEOSTAT (swiss-maps).
  */
-export type GeoLevel = 'paesi' | 'nuts0' | 'nuts1' | 'nuts2' | 'nuts3' | 'cantoni' | 'comuni';
+export type GeoLevel = 'paesi' | 'nuts0' | 'nuts1' | 'nuts2' | 'nuts3' | 'cantoni' | 'comuni' | 'ti-reg' | 'ti-sub' | 'ti-comp' | 'ti-dist';
 
 export const LEVEL_LABELS: Record<GeoLevel, string> = {
   paesi: 'Paesi del mondo',
@@ -18,6 +19,10 @@ export const LEVEL_LABELS: Record<GeoLevel, string> = {
   nuts3: 'Europa: province e Cantoni (NUTS 3)',
   cantoni: 'Svizzera: Cantoni',
   comuni: 'Svizzera: Comuni',
+  'ti-reg': 'Ticino: regioni',
+  'ti-sub': 'Ticino: sub-regioni',
+  'ti-comp': 'Ticino: comprensori',
+  'ti-dist': 'Ticino: distretti',
 };
 
 export type MapFeature = Feature<Geometry, { key: string; name: string }>;
@@ -47,6 +52,7 @@ export function framesFor(level: GeoLevel): Frame[] {
   if (level === 'paesi') return [];
   if (level === 'cantoni') return [FRAMES.svizzera];
   if (level === 'comuni') return [FRAMES.svizzera, FRAMES.ticino];
+  if (level.startsWith('ti-')) return [FRAMES.ticino];
   return [FRAMES.europa, FRAMES.svizzera];
 }
 
@@ -58,6 +64,9 @@ export const CANTONS: Record<number, [string, string]> = {
   16: ['AI', 'Appenzello Interno'], 17: ['SG', 'San Gallo'], 18: ['GR', 'Grigioni'], 19: ['AG', 'Argovia'], 20: ['TG', 'Turgovia'],
   21: ['TI', 'Ticino'], 22: ['VD', 'Vaud'], 23: ['VS', 'Vallese'], 24: ['NE', 'Neuchâtel'], 25: ['GE', 'Ginevra'], 26: ['JU', 'Giura'],
 };
+
+/** Comunanze ticinesi (numero UST). */
+const TI_COMUNANZE: [number, string][] = [[5391, 'Comunanza Cadenazzo/Monteceneri'], [5394, 'Comunanza Capriasca/Lugano']];
 
 let swissPromise: Promise<Topology> | null = null;
 function loadSwiss(): Promise<Topology> {
@@ -95,6 +104,26 @@ export async function loadLevel(level: GeoLevel): Promise<LevelGeometry> {
       lakes,
       attribution: SWISS_ATTR,
     };
+  }
+  if (level.startsWith('ti-')) {
+    // regioni, sub-regioni, comprensori e distretti ticinesi: unione dei poligoni comunali
+    const topo = await loadSwiss();
+    const munObj = topo.objects.municipalities as GeometryCollection;
+    const byId = new Map(munObj.geometries.map((g) => [Number(g.id), g]));
+    const lakes = (feature(topo, topo.objects.lakes) as unknown as FeatureCollection<Geometry>).features;
+    const units = TI_UNITS[level.slice(3) as TiLevel];
+    const features: MapFeature[] = units.map((u) => ({
+      type: 'Feature',
+      id: u.key,
+      geometry: merge(topo, u.communes.map((c) => byId.get(c)).filter(Boolean) as never) as Geometry,
+      properties: { key: u.key, name: u.name },
+    }));
+    // comunanze (territori comuni a più Comuni, senza abitanti): restano grigie
+    for (const [id, name] of TI_COMUNANZE) {
+      const g = byId.get(id);
+      if (g) features.push({ type: 'Feature', id: `ti-com:${id}`, geometry: merge(topo, [g] as never) as Geometry, properties: { key: `ti-com:${id}`, name } });
+    }
+    return { features, lakes, attribution: `${SWISS_ATTR} Regioni, sub-regioni e comprensori: USTAT (stato 06.04.2025).` };
   }
   const lv = level.slice(4);
   const topo = await cached<Topology>(`gisco:nuts2024:20M:${lv}`, 60 * DAY, async () => {
