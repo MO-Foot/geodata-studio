@@ -1,30 +1,55 @@
-# Prepara i dati statici (FAO, ONU-WPP) e li salva nel ramo «dati».
+# Prepara i dati statici (FAO, ONU-WPP, UNdata, UST lingue).
+# Ogni mese (e su richiesta) li riscarica dalle fonti; se sono cambiati e superano i controlli,
+# li salva in public/data sul ramo main e ripubblica il sito GitHub Pages.
 name: Dati statici
 on:
+  schedule:
+    - cron: '17 3 5 * *'   # il 5 di ogni mese, 03:17 UTC
   workflow_dispatch:
   push:
     paths: ['scripts/build_data.mjs', 'scripts/build_lingue.py', '.github/workflows/dati.yml']
 permissions:
   contents: write
+  actions: write
+concurrency:
+  group: dati-statici
+  cancel-in-progress: false
 jobs:
   dati:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci --ignore-scripts
       - run: node --max-old-space-size=6000 scripts/build_data.mjs
       - run: pip install openpyxl && python3 scripts/build_lingue.py
-      - name: Salva nel ramo dati
+      - name: Controlla i dati nuovi
+        # niente sostituzioni se una fonte ha risposto male: catalogo leggibile, stessi file, dimensione non crollata
         run: |
-          mv dati /tmp/dati
+          for d in fao wpp syb ustlingue; do
+            test -f "dati/$d/catalog.json" || { echo "::error::$d: catalogo mancante"; exit 1; }
+            node -e "JSON.parse(require('fs').readFileSync('dati/$d/catalog.json','utf8'))" || { echo "::error::$d: catalogo non valido"; exit 1; }
+            new=$(ls "dati/$d" | wc -l); old=$(ls "public/data/$d" | wc -l)
+            [ "$new" -ge $(( old * 9 / 10 )) ] || { echo "::error::$d: $new file invece di $old"; exit 1; }
+            ns=$(du -sk "dati/$d" | cut -f1); os=$(du -sk "public/data/$d" | cut -f1)
+            [ "$ns" -ge $(( os * 7 / 10 )) ] || { echo "::error::$d: $ns kB invece di $os kB"; exit 1; }
+            echo "$d: $new file, $ns kB (prima: $old file, $os kB)"
+          done
+      - name: Aggiorna public/data e ripubblica
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for d in fao wpp syb ustlingue; do rm -rf "public/data/$d"; cp -r "dati/$d" "public/data/$d"; done
+          rm -rf dati
+          git add public/data
+          if git diff --cached --quiet; then echo "Nessun dato cambiato."; exit 0; fi
+          git diff --cached --stat | tail -5
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git checkout --orphan dati
-          git rm -rfq .
-          cp -r /tmp/dati dati
-          git add dati
-          git commit -qm "Dati statici $(date -u +%F)"
-          git push -f origin dati
+          git commit -qm "Dati statici aggiornati $(date -u +%F)"
+          git push origin HEAD:main
+          # un push fatto dal workflow non avvia da solo la pubblicazione: la si avvia qui
+          gh workflow run deploy.yml --ref main
