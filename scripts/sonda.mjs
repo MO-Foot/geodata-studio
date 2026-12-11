@@ -1,28 +1,23 @@
-// Sonda: verifica degli indicatori Eurostat sulle lingue (stessa richiesta dell'app).
-import { writeFileSync } from 'node:fs';
-const API = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/';
-const DEFS = [
-  ['ES.LANG0', 'edat_aes_l21', { n_lang: '0', sex: 'T', age: 'Y25-64', unit: 'PC' }],
-  ['ES.LANG3', 'edat_aes_l21', { n_lang: 'GE3', sex: 'T', age: 'Y25-64', unit: 'PC' }],
-  ['ES.LANGAVG2', 'educ_uoe_lang03', { isced11: 'ED2', unit: 'NR' }],
-  ['ES.LANG.ENG', 'educ_uoe_lang01', { language: 'ENG', isced11: 'ED2', unit: 'PC' }],
-  ['ES.LANG.ITA', 'educ_uoe_lang01', { language: 'ITA', isced11: 'ED2', unit: 'PC' }],
-];
+// Sonda: tabelle USTAT «Regioni e comuni» (popolazione) e definizione di regioni, sub-regioni e comprensori.
+import { writeFileSync, mkdirSync } from 'node:fs';
+const BASE = 'https://www3.ti.ch/DFE/DR/USTAT/';
+mkdirSync('pagine', { recursive: true });
 const out = [];
-for (const [code, ds, f] of DEFS) {
-  const q = new URLSearchParams({ format: 'JSON', lang: 'EN', sinceTimePeriod: '2000' });
-  for (const [k, v] of Object.entries(f)) q.append(k, v);
-  const r = await fetch(`${API}${ds}?${q}`);
-  const j = await r.json();
-  if (j.error) { out.push({ code, error: j.error }); continue; }
-  const geos = Object.keys(j.dimension.geo.category.index);
-  const times = Object.keys(j.dimension.time.category.index);
-  const size = j.size; const ids = j.id;
-  const gi = ids.indexOf('geo'), ti = ids.indexOf('time');
-  const stride = (k) => size.slice(k + 1).reduce((a, b) => a * b, 1);
-  const val = (g, t) => j.value[String(j.dimension.geo.category.index[g] * stride(gi) + j.dimension.time.category.index[t] * stride(ti))];
-  const last = times.at(-1);
-  const pick = ['CH', 'IT', 'DE', 'FR', 'AT', 'LU'].map((g) => [g, geos.includes(g) ? times.map((t) => val(g, t)).filter((v) => v != null).slice(-2) : 'n.d.']);
-  out.push({ code, n: Object.keys(j.value).length, geos: geos.length, times, last, pick });
+for (const t of ['T_010202_020', 'T_010202_030', 'T_010202_040']) {
+  const r = await fetch(`${BASE}allegati/tabella/${t}.xlsx`);
+  const b = Buffer.from(await r.arrayBuffer());
+  writeFileSync(`pagine/${t}.xlsx`, b);
+  out.push({ t, status: r.status, bytes: b.length, cors: r.headers.get('access-control-allow-origin') });
+}
+for (const reg of [1, 2, 3, 4, 5]) {
+  const r = await fetch(`${BASE}index.php?fuseaction=definizioni.comuni-regioni&regione=${reg}`);
+  const h = await r.text();
+  writeFileSync(`pagine/regione_${reg}.html`, h);
+  out.push({ reg, status: r.status, bytes: h.length });
+}
+// pagina con l'elenco delle tabelle (per trovare altre tabelle «Regioni e comuni»)
+for (const [p2, p3, pro] of [[61, 65, 64], [61, 66, 65], [62, 68, 67]]) {
+  const r = await fetch(`${BASE}index.php?fuseaction=temi.dati&p1=33&p2=${p2}&p3=${p3}&proId=${pro}&t=1`);
+  writeFileSync(`pagine/temi_${p2}_${p3}_${pro}.html`, await r.text());
 }
 writeFileSync('sonda.json', JSON.stringify(out, null, 1));
